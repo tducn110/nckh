@@ -67,3 +67,4 @@ Not started. See [plan](PLAN.md).
 - 2026-12-24 · Opened D1–D2 from plan v3; separated preliminary gap search from experiment approval.
 - 2026-12-24 · Read nine full texts in D1–D2 and reviewed gap prior art. Recomputed ties in eight VIBES CSVs. No model was run.
 - 2026-12-24 · Translated active research package and plan into English; prepared, compiled, and inspected LaTeX report.
+- 2026-12-24 · Checked Yang et al. (2023) against the PMLR paper and narrowed the preliminary gap to finite-sample ties and tie-breaking.
