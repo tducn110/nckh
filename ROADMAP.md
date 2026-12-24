@@ -77,7 +77,7 @@ Not started. See [plan](PLAN.md).
 
 - [x] Correct the search-log location in the review protocol. [Updated protocol](notes/review-protocol.md).
 - [x] Clarify the exploratory G2-to-G1 screening history without claiming an approved scope change. [Plan note](PLAN.md).
-- [x] Replace the stale link in the local archive with an availability note. The local Markdown link audit found no missing files. The archive stays outside the published repository.
+- [x] Replace the stale link in the archived historical draft with an availability note. [Archived draft](PLAN.v1.private.md).
 - [x] Reconcile the progress summary with completed checklists and record the generator wording limitation. [Progress block](ROADMAP.md).
 
 ## Feature 3: Literature review and self-assignment
@@ -111,3 +111,4 @@ Not started. See [plan](PLAN.md).
 - 2026-12-24 · Mapped earlier assignments to the new board and linked it from the plan, README and layout.
 - 2026-12-24 · Checked table structure, open claims, handoff order and internal link targets before publication review.
 - 2026-12-24 · User approved publication of Feature 3 and its linked documentation updates.
+- 2026-12-24 · Published the archived historical draft because the user requested all reviewed files be uploaded.
