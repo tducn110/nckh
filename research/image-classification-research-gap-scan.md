@@ -43,8 +43,8 @@ Không nên gọi mọi kỹ thuật xử lý ảnh là image classification. C�
 3. **David Lowe, “Distinctive Image Features from Scale-Invariant Keypoints” (IJCV, 2004).** Paper gốc về SIFT: trích keypoint/descriptor bất biến một phần với scale, rotation, illumination và viewpoint; recognition pipeline dùng nearest-neighbor matching, Hough transform và kiểm chứng hình học. Đây là ví dụ tốt về feature thủ công + matching, nhưng là object recognition/matching chứ không nên gắn nhãn tất cả là classification.  
    [PDF toàn văn](https://www-inst.eecs.berkeley.edu/~ee225b/sp14/readings/sift-lowe.pdf) · [DOI](https://doi.org/10.1023/B:VISI.0000029664.99615.94)
 
-4. **Survey về image retrieval (arXiv:1907.02821).** Phần feature thủ công mô tả global color/shape/texture/histogram và local SIFT/SURF; hữu ích để tìm ngược references. Cần lưu ý survey này chủ yếu về content-based image retrieval, không phải tổng quan đầy đủ về classification.  
-   [arXiv:1907.02821](https://arxiv.org/abs/1907.02821)
+4. **Morra & Lamberti, “Benchmarking unsupervised near-duplicate image detection” (arXiv:1907.02821).** Paper so sánh descriptor cho near-duplicate detection, mô tả feature thủ công và CNN descriptors, đồng thời nhấn mạnh benchmark cần specificity rất cao và negative examples đủ lớn. Đây là matching/near-duplicate detection, không phải survey image retrieval hay multi-class classification.  
+   [arXiv full text](https://arxiv.org/html/1907.02821) · [Journal DOI](https://doi.org/10.1016/j.eswa.2019.05.002)
 
 ### CNN và các mốc mô hình
 
