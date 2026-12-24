@@ -1,47 +1,47 @@
-# Máy tính học nhận diện ảnh từ đâu?
+# How did computers learn to recognize images?
 
-**Bản tổng hợp D1–D2 · 24/12/2026.** [Phương pháp đọc](protocol.md) · [Tra số liệu](evidence.csv) · [Truy cứu khoảng trống](gaps.md)
+**D1–D2 synthesis · 24 December 2026.** [Review protocol](protocol.md) · [Evidence table](evidence.csv) · [Preliminary gap review](gaps.md)
 
-Hãy thử đọc số 7 viết tay hơi nghiêng. Có ba việc khác nhau. Máy phải lấy mẫu để nét xiên không biến mất. Nó phải giữ được quan hệ giữa nét ngang và nét xiên khi chữ dịch sang một bên. Cuối cùng, nó phải học được bằng chứng nào đủ để chọn 7 thay vì 1. Ba việc này giải thích vì sao lịch sử phân loại ảnh cần đi cùng lịch sử tạo dữ liệu.
+Consider a handwritten 7 that is slightly tilted. The system must sample it without losing the slanted stroke, preserve the relation between strokes as the digit moves, and learn what evidence supports 7 rather than 1. These are separate problems. The history of image classification therefore follows both computation and data creation.
 
-## 1. Từ một bức ảnh đến một dãy số
+## 1. From a physical image to numbers
 
-Ở SEAC, ảnh đặt trên trống quay. Cảm biến đo ánh sáng, ngưỡng biến phép đo thành bit và máy lưu một lưới điểm. Với bước 0,25 mm trên cạnh 44 mm, ảnh nhị phân 176 × 176 chiếm 704 từ nhớ 44 bit. Con số này giải thích một quyết định cụ thể. Khi đếm vùng riêng rẽ, nhóm nén ngang ảnh để bớt tốn bộ nhớ. Từ đây kích thước vùng chỉ còn xấp xỉ.
+SEAC scanned an image on a rotating drum. A sensor measured reflected light, a threshold converted the measurement to a bit, and the computer stored a grid. With a 0.25 mm spacing over a 44 mm side, a binary image was 176 × 176 pixels: 704 44-bit words. This explains a concrete design choice. To count connected regions, the group compressed the image horizontally to save memory, so region area became approximate.
 
-Máy có thể đếm bit đen, lần theo vùng, dịch hình về tâm hoặc dùng cửa sổ 3 × 3 để tìm biên. Việc nhìn một vùng nhỏ đã xuất hiện trước khi máy học trọng số của bộ lọc. Ở Hình 5, vật tỏa tia và vòng kín cùng cho số đo 142. Nếu chỉ lưu diện tích, không bộ phân loại nào khôi phục được sự khác biệt đó từ một giá trị duy nhất. [P01, hình và phép tính](origins.md)
+The programs counted dark pixels, traced regions, recentered shapes, and used a 3 × 3 window to extract boundaries. Local image operations existed before networks learned filter weights. In Figure 5, a radiating shape and a closed loop both produce an area measure of 142. If a classifier receives only that scalar, it cannot recover the difference. Information may have been lost during acquisition, compression, or aggregation; the paper does not isolate those causes. See [P01 and its figure checks](origins.md).
 
-## 2. Nhãn xuất hiện ở bước dạy máy
+## 2. Labels entered at the teaching stage
 
-Trong bài năm 1959, người dạy cho máy xem ký tự đã biết tên. Một cặp cảm biến có bốn trạng thái 00, 01, 10, 11. Máy lưu trạng thái từng gặp theo lớp. Khi ảnh mới đến, nó tra trạng thái hiện tại của từng cặp và cộng điểm cho các lớp đã từng có trạng thái ấy. Ý tưởng ở đây là một ký tự mới vẫn có thể chia sẻ nhiều bằng chứng với mẫu cũ dù không trùng toàn bộ điểm ảnh.
+In the 1959 system, a person taught the machine labelled characters. A sensor pair had four states: 00, 01, 10, and 11. The machine recorded which states had occurred for each class. For a new image it looked up the state at each pair and added scores for classes that had seen that state. A new character could share evidence with an earlier sample without matching every pixel.
 
-Cách ghép điểm có tác dụng khác nhau tùy cách tích lũy mẫu. Từ từng điểm sang cặp điểm, tỷ lệ đúng giảm 2,11 điểm khi học từng bộ riêng nhưng tăng 21,21 điểm khi học chung năm bộ. Cả hai cách mã hóa có thể dùng cùng số bit cho một bảng. Chưa đủ căn cứ quy chênh lệch cho riêng dung lượng. [P02, Hình 6–7](origins.md)
+Grouping pixels changed results differently depending on how training alphabets were combined. Moving from individual points to pairs reduced accuracy by 2.11 percentage points when five alphabets were learned separately, but increased it by 21.21 points when they were learned jointly. Both encodings could use the same theoretical table size. Storage alone cannot explain the reversal. See [P02](origins.md).
 
-**Một lựa chọn khác là giữ mẫu.** Với 1-NN, ảnh mới lấy nhãn của mẫu gần nhất theo khoảng cách đã chọn. Điểm yếu nằm ở nghĩa của chữ “gần”. Dịch một nét có thể làm nhiều pixel khác nhau ngay cả khi nhãn giữ nguyên. Kết quả lý thuyết của Cover và Hart áp dụng dưới điều kiện của họ khi số mẫu tăng. Nó không bảo đảm ảnh gần nhất theo pixel sẽ đúng ở một bộ dữ liệu hữu hạn. [P05, ví dụ giải tích](datasets.md)
+**A different choice is to retain examples.** With 1-nearest neighbour, a new image takes the label of the nearest stored example under a chosen distance. The challenge is what “nearest” means: shifting one stroke can change many pixels while preserving the class. Cover and Hart's theoretical result follows under their assumptions as sample size grows. It does not guarantee that the nearest pixels give the right answer on a finite image set. See [P05](datasets.md).
 
-## 3. Vì sao học bộ lọc theo tầng?
+## 3. Why learn layered filters?
 
-Có hai cách xử lý chữ bị lệch. Ta căn ảnh trước khi so, hoặc cho bộ dò tìm cùng một nét ở nhiều vị trí rồi kết hợp đáp ứng. Cách sau giảm nhu cầu viết một quy tắc căn thật chính xác cho mọi hình. Nhưng gộp quá nhiều có thể làm mất vị trí tương đối của nét.
+There are two ways to handle a shifted digit: align it first, or detect the same stroke at several positions and combine responses. The second reduces the need for one exact alignment rule, but pooling too much can erase the relative positions needed to distinguish shapes.
 
-| Bản gốc | Cách học | Điều kết quả thực sự cho biết |
+| Source | Learning mechanism | What the evidence supports |
 |---|---|---|
-| [Fukushima 1979](https://ijcai.org/proceedings/1979/0066.pdf), 1980 | Tế bào S dò đặc trưng, C gộp đáp ứng lân cận. Các tầng tự tổ chức qua trình bày mẫu | Hình minh họa đáp ứng với dịch chuyển. Hình lặp lại giữa hai bản, thiếu mẫu số để báo accuracy quần thể |
-| LeCun 1989 | Ràng buộc các vị trí cùng dùng một bộ trọng số, dùng sai số nhãn để cập nhật chúng | 64.660 kết nối nhưng 9.760 tham số tự do. Sai 102/2.007 chữ số đã tách. Muốn giảm lỗi trên phần nhận xử lý phải tính cả tỷ lệ từ chối |
-| LeCun 1998 | Huấn luyện LeNet-5 và so nhiều phương pháp trên MNIST | Cùng họ k-NN, chỉnh nghiêng và cắt khung đã làm lỗi từ 5% xuống 2,4%. Tiền xử lý là một phần của hệ thống so sánh |
+| [Fukushima 1979–80](digits.md) | S cells detect patterns; C cells combine nearby responses. Layers self-organize through repeated presentations. | Selected figures show responses to shifts. Figures overlap across the two papers, and no test denominator supports a population accuracy claim. |
+| LeCun et al. 1989 | Positions share local weights; label error updates the filters. | 64,660 connections but 9,760 free parameters. There were 102 errors among 2,007 segmented digits. Rejection rate must accompany error on accepted inputs. |
+| LeCun et al. 1998 | LeNet-5 and several methods are compared on MNIST. | For k-NN, deskewing and framing reduced reported error from 5% to 2.4%. Preprocessing is part of the system comparison. |
 
-Đọc [P04b, P04, P03](digits.md) để kiểm mốc 1979, các tầng mạng, số tham số, số lỗi và cách chọn ngưỡng. Đọc [P08](datasets.md) để thấy khác biệt giữa USPS với MNIST. Không lấy lỗi 1989 trừ lỗi 1998 làm lợi ích của kiến trúc vì dữ liệu, quy trình và đầu ra đã thay đổi.
+Read [P04b, P04, P03](digits.md) for the 1979 milestone, layers, parameter counts, errors, and threshold selection. Read [P08](datasets.md) for differences between USPS and MNIST. Do not subtract the 1989 error from the 1998 error as an architectural benefit: data, pipeline, and evaluation changed.
 
-## 4. Từ ký tự sang ảnh tự nhiên
+## 4. From digits to natural images
 
-Với ảnh đời thường, một người có thể đang cầm điện thoại. Ai quyết định nhãn đích? Nếu mô hình học nhận mặt người giỏi hơn, lỗi chung có thể giảm ngay khi ảnh điện thoại bị gán nhầm nhiều hơn.
+A person may be holding a phone. Which label is the target? A system can improve aggregate error by recognizing faces more often while confusing more phone images.
 
-Ở P06, người thiết kế chọn cách tìm điểm đặc trưng, tạo từ điển các mẫu cục bộ, đếm chúng trong ảnh rồi học quy tắc phân lớp. Đổi Naïve Bayes sang SVM tuyến tính với cùng kích thước từ điển, lỗi chung tác giả báo giảm 28% xuống 15%. Riêng điện thoại, tỷ lệ nhận đúng giảm từ 70% xuống 55%. Tỷ lệ bị đoán thành mặt người tăng từ 4% lên 34%. Đây là ví dụ thực chứng cho thấy chọn bằng lỗi chung có thể đi ngược mục tiêu bảo vệ một lớp.
+In P06, researchers detected local points, formed a visual vocabulary, counted its patterns in each image, and trained classifiers. With the same vocabulary size, changing Naive Bayes to linear SVM reduced reported overall error from 28% to 15%. Phone recall fell from 70% to 55%, while phone-to-face confusion rose from 4% to 34%. This shows how selecting by overall error can conflict with protecting one class.
 
-Ở P07, ImageNet tổ chức ảnh theo nghĩa từ và dùng người xác nhận đối tượng có mặt. Nhãn một giống chó cũng cho biết ảnh chứa chó. Vì vậy phải xác định ta đang chấm đúng giống, đúng nhóm hay đúng sự hiện diện. Quy mô cả kho không phải quy mô mọi thí nghiệm. [P06–P08, bảng dữ liệu và giới hạn](datasets.md)
+P07 organized web images by WordNet concepts and used human verification for object presence. A fine-grained dog label also indicates a dog. Evaluation must specify whether it scores the breed, parent category, or presence. The size of the full resource is not the size of every experiment. See [P06–P08](datasets.md).
 
-## 5. Kết luận để chuyển bước
+## 5. What to carry into the next stage
 
-- Nhãn đã được dùng từ hệ thống học mẫu sớm. Điểm quan trọng ở CNN có giám sát là dùng lỗi cuối để học bộ lọc dùng chung trong mạng nhiều tầng.
-- Cần giữ riêng ba câu hỏi về thông tin được lưu, luật gán nhãn và phép đo dùng chọn hệ thống. Cải thiện ở một bước chưa chứng minh bước khác tốt hơn.
-- Dấu hiệu cần kiểm tiếp là chênh lệch giữa **điểm dùng chọn** và **kết quả cần bảo vệ**. Trong [phân tích VIBES](gaps.md), 39 mô hình cùng đứng đầu theo một phép đo nhưng điểm kiểm tra còn cách nhau tới 4,62 điểm. Đó là bằng chứng về đồng hạng trên điểm chung. Câu hỏi về lớp yếu nhất vẫn cần dự đoán chi tiết.
+- Labelled learning predates CNNs. CNNs made it possible to learn shared local filters across layers from task labels and prediction error.
+- Keep separate the information stored, the labelling rule, and the metric used to choose a system. Improvement at one stage does not prove improvement at another.
+- A key issue to check is the difference between the **selection score** and the **outcome to protect**. In the [VIBES analysis](gaps.md), 39 models tied for the top score in one group while their test accuracies spanned 4.62 points. This is evidence of ties under overall accuracy. The weakest-class question still requires per-image predictions.
 
-Phần lịch sử ở đây kết thúc tại bước hình thành kho ảnh quy mô lớn. Các nghiên cứu mới hơn chỉ được dùng để tìm tiền lệ cho gap. Việc đánh giá đầy đủ các thế hệ CNN, Transformer và mô hình học trước nằm trong D3.
+This history ends at large-scale image resources. Later work is used to search for prior art, not to claim comprehensive coverage of CNNs, Transformers, or pretrained models. Those comparisons belong to D3.

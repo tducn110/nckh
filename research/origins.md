@@ -1,100 +1,100 @@
-# Từ tín hiệu quang điện tới nhãn ký tự
+# From optical signals to character labels
 
-**D1.3, D2.1–D2.3 · 24/12/2026.** Đã đọc trực tiếp toàn bộ hai bản quét, gồm cả hình, bảng và phần thảo luận. Mã P01 và P02 theo [kế hoạch](../PLAN.md). Các phép quy đổi và suy luận dưới đây được tách khỏi số tác giả công bố.
+**D1.3, D2.1–D2.3 · 24 December 2026.** Both complete scans were read, including figures, tables, and discussion. IDs P01 and P02 follow the [plan](../PLAN.md). Recalculations and interpretation are separated from values printed by the authors.
 
-**Khi nào máy bắt đầu phân loại?** Hãy nhìn chỗ xuất hiện tên lớp. Trong bước quét của P01, giá trị 1 chỉ có nghĩa là điểm đủ tối. Trong bảng nhớ của P02, giá trị 1 ở cột I cho biết máy đã thấy tổ hợp điểm đó trong một mẫu được dạy là chữ I. Đến bước dự đoán, máy cộng các bằng chứng cho từng tên lớp rồi chọn điểm cao nhất. Như vậy P02 đã học có giám sát. Đây là hai mốc minh họa, chưa đủ căn cứ để nhận định ai là người đầu tiên.
+**When did a machine begin to classify?** Look for where class names enter. In P01, a bit means only that a sampled location was dark enough. In P02, a one in the column for I means that the machine has seen that sensor-state combination in a training example labelled I. At prediction time, it accumulates evidence for each class and chooses the largest score. P02 is supervised learning. These are two illustrative milestones, not sufficient evidence for a “first” claim.
 
-| Câu hỏi | P01 · Kirsch và cộng sự | P02 · Bledsoe và Browning |
+| Question | P01 · Kirsch et al. | P02 · Bledsoe and Browning |
 |---|---|---|
-| Đầu vào | Ảnh vật lý trên trống quay, ngưỡng sáng đặt được | Ký tự chiếu lên lưới cảm biến 10 × 15 |
-| Con người chọn gì? | Bước quét, ngưỡng và chuỗi thao tác theo mục tiêu | Cách chia nhóm cảm biến, bộ ký tự, mẫu có nhãn và luật chấm điểm |
-| Máy ghi gì? | Ma trận nhị phân của ảnh đang xử lý | Trạng thái từng nhóm đã gặp khi học mỗi lớp |
-| Kết quả | Ảnh đã biến đổi hoặc số đo như số vùng và diện tích | Điểm từng lớp, nhãn thắng. Có biến thể dùng thêm từ điển |
-| Hạn chế ảnh hưởng đến việc so sánh | Không có tập train/test phân lớp | Có tỷ lệ nhận dạng theo cấu hình nhưng thiếu hồ sơ tách người viết để kiểm khả năng khái quát |
+| Input | Physical image on a rotating drum, adjustable brightness threshold | Character projected onto a 10 × 15 sensor grid |
+| Human choices | Scan spacing, threshold, and goal-specific operations | Sensor grouping, alphabet set, labelled examples, and scoring rule |
+| Stored by computer | Binary image array | States observed for each sensor group while teaching each class |
+| Output | Transformed image or measurement such as area and region count | Class scores and winning label; one variant also uses a dictionary |
+| Comparison limit | No labelled train/test classification experiment | Recognition rates by configuration, but no writer-held-out record |
 
-## P01 · Ảnh trở thành dữ liệu như thế nào?
+## P01 · How did an image become data?
 
-R. A. Kirsch, L. Cahn, C. Ray và G. H. Urban, *Experiments in Processing Pictorial Information with a Digital Computer*, tr. 221–229, [DOI](https://doi.org/10.1145/1457720.1457763) · [Toàn văn NIST, 9 trang](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821692).
+R. A. Kirsch, L. Cahn, C. Ray, and G. H. Urban, “Experiments in Processing Pictorial Information with a Digital Computer,” pp. 221–229, [DOI](https://doi.org/10.1145/1457720.1457763), [nine-page NIST full text](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821692).
 
-### Đọc đúng mốc thời gian
+### Dates and source identity
 
-| Mốc | Chứng cứ | Cách dùng |
+| Date | Evidence | Use |
 |---|---|---|
-| 11/1956 | [Tr. 222, §II.C](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821692#page=2) | Thời điểm nối máy quét vào SEAC lần đầu theo tác giả |
-| 12/1957 | [Đầu bản in](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821692#page=1) và [trường event của Crossref](https://api.crossref.org/works/10.1145/1457720.1457763) | Hội nghị Eastern Joint Computer Conference, Washington, D.C. |
-| 1958 | [Crossref, trường published](https://api.crossref.org/works/10.1145/1457720.1457763) | Năm xuất bản trong dữ liệu DOI |
-| 01/01/1960 | [NIST, trường Published](https://www.nist.gov/publications/experiments-processing-pictorial-information-digital-computer) | Năm theo hồ sơ NIST. Mục này ghi riêng Kirsch và dùng “with Processing” trong tựa. Khi dẫn bài gốc dùng bốn tác giả và tựa trên bản in |
+| November 1956 | [p. 222, §II.C](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821692#page=2) | First connection of the scanner to SEAC according to the authors |
+| December 1957 | [Printed front matter](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821692#page=1), [Crossref event field](https://api.crossref.org/works/10.1145/1457720.1457763) | Eastern Joint Computer Conference, Washington, D.C. |
+| 1958 | [Crossref publication field](https://api.crossref.org/works/10.1145/1457720.1457763) | DOI metadata publication year |
+| 1 January 1960 | [NIST record](https://www.nist.gov/publications/experiments-processing-pictorial-information-digital-computer) | NIST record year; it lists Kirsch alone and a title containing “with Processing.” Cite the four authors and printed title for the paper. |
 
-Trong lịch sử có thể viết “tại hội nghị năm 1957, Kirsch và cộng sự mô tả…”. Chưa có căn cứ ở ba nguồn này để giải thích vì sao hai trường xuất bản khác nhau. Đếm một công trình.
+It is safe to write that Kirsch et al. described the system at a 1957 conference. These three records do not explain why publication fields differ. Count one work.
 
-### Từ ảnh giấy đến phép tính
+### From paper image to computation
 
-Ở [§I–II, Hình 1–3](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821692#page=2), vấn đề đặt ra là giảm phần việc người phải nhìn ảnh rồi mô tả lại để nhập máy. Nhóm gắn thêm thiết bị quét và hiển thị cho máy tính đa dụng SEAC.
+In [§I–II, Figures 1–3](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821692#page=2), the aim is to reduce the work of people viewing an image and manually describing it for computer entry. The group added a scanner and display to the general-purpose SEAC computer.
 
-1. Gắn ảnh lên trống. Khi trống quay, đầu thu di chuyển dọc trục. Mỗi bước đo ánh sáng phản xạ từ một ô vuông cạnh 0,25 mm.
-2. So tín hiệu với ngưỡng đặt bằng tay. Ô tối dưới ngưỡng cho bit 1, ô đủ sáng cho bit 0. Đây là hai quyết định khác nhau, lấy mẫu ở đâu và giữ bao nhiêu mức sáng.
-3. SEAC lưu các bit. Khi hiển thị, chương trình chuyển vị trí bit 1 thành tọa độ chấm trên màn hình. Ở Hình 3, tác giả thay đổi ngưỡng trong một lần quét để mật độ chấm gợi cảm giác mức xám. Một lựa chọn khác là quét nhiều lần với ngưỡng khác nhau.
+1. Mount the image on a drum. As it rotates, a receiver moves along the axis. Each step measures reflected light from a square 0.25 mm cell.
+2. Compare the signal with a manually set threshold. A sufficiently dark cell becomes bit 1; a sufficiently bright cell becomes bit 0. Sampling location and retained brightness levels are separate design decisions.
+3. SEAC stores bits. For display, the program maps bit-1 positions to dots. Figure 3 varies the threshold during one scan to suggest grey levels; another option is repeated scans at different thresholds.
 
-**Kiểm số tại tr. 222–223.** 44 / 0,25 = 176 ô mỗi cạnh. Tổng là 176² = 30.976 bit = 704 từ nhớ với 44 bit dữ liệu mỗi từ. Quy đổi theo byte 8 bit là 3.872 byte nếu đóng gói liên tục. So với 1.500 từ nhớ ở cấu hình mô tả, riêng ảnh chiếm xấp xỉ 46,9%. Đây là phép tính từ dữ liệu bài báo, chưa gồm chương trình hay biến trung gian. Quét cả ảnh mất khoảng 25 giây. [Phần hỏi đáp tr. 229](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821692#page=9) báo khoảng 30 giây cho tính tổng diện tích, một đến ba phút hoặc lâu hơn cho đếm vùng tùy ảnh. Các thời gian này đo những thao tác khác nhau trên SEAC.
+**Arithmetic check (pp. 222–223):** 44 / 0.25 = 176 cells per side. Thus 176² = 30,976 bits = 704 words of 44 data bits. Packed continuously into 8-bit bytes, this is 3,872 bytes. Against the described 1,500-word memory, the image alone uses about 46.9%. This excludes the program and intermediate state. A full scan took about 25 seconds. The discussion on [p. 229](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821692#page=9) gives about 30 seconds for total area and one to three minutes or longer for region counting, depending on the image. These are different operations on SEAC.
 
-### Những thuật toán đã thật sự chạy
+### Algorithms that actually ran
 
-| Thao tác | Cơ chế và bằng chứng | Điều cần giữ khi diễn giải |
+| Operation | Mechanism and evidence | Interpretation limit |
 |---|---|---|
-| Đếm diện tích và vùng đen | [Tr. 224–225, Hình 4–5](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821692#page=4). Đếm bit đen cho tổng diện tích. Để tách vùng, tìm một điểm đen, lần theo vùng, đếm và xóa điểm đã xử lý rồi tìm vùng kế tiếp | Do giới hạn bộ nhớ, thuật toán tách vùng nén ngang theo hệ số 4. Diện tích ở Hình 5 là xấp xỉ và chưa hiệu chỉnh. Bộ đếm khác giữ độ phân giải đầy đủ mới ở mức kế hoạch |
-| Căn giữa | [Tr. 225, Hình 6](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821692#page=5). Tính trọng tâm rồi tịnh tiến hình chữ L | Giảm khác biệt vị trí bằng quy tắc được lập trình sẵn |
-| Lấy biên | [Hình 7–8](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821692#page=5). Xét cửa sổ 3 × 3. Nếu cả chín điểm đều đen, xóa điểm giữa. Điểm đen cạnh vùng trắng còn lại tạo biên | Lặp lấy biên và đảo màu có thể làm hạt bụi lớn lên đến khi dính vào chữ. Không suy ra càng lặp càng tốt |
-| Thử với nhiễu | [Tr. 226, Hình 9–10](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821692#page=6). Thêm nhiễu vào chữ P rồi lặp phép biến đổi 50 lần | Tác giả còn nhận ra hình. Đây là quan sát thị giác trên ví dụ, chưa đo độ chính xác máy trên nhiều ảnh |
+| Count dark area and regions | [pp. 224–225, Figures 4–5](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821692#page=4). Count dark bits for area; to separate regions, find a dark point, trace its region, count and erase visited points, then search for the next region. | Memory limits led the region routine to compress horizontally by a factor of four. Figure 5 area is approximate and uncorrected; a full-resolution counter was only planned. |
+| Centering | [p. 225, Figure 6](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821692#page=5). Compute the centroid and translate the L-shaped pattern. | A programmed rule reduces position differences. |
+| Boundary extraction | [Figures 7–8](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821692#page=5). Inspect a 3 × 3 window; erase a centre point if all nine are black. Black points next to white remain as a boundary. | Repeated extraction and inversion can grow specks until they connect to the character. More iterations are not automatically better. |
+| Noise example | [p. 226, Figures 9–10](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821692#page=6). Add noise to P and repeat a transform 50 times. | Authors still recognized the shape visually. This is not measured accuracy over a set of images. |
 
-**Phản ví dụ D2.3 lấy trực tiếp từ Hình 5.** Vật số 3 có các tia tỏa ra ngoài, vật số 8 là một vòng kín. Cả hai cùng có số đo 142 sau bước nén. Nếu nhãn cần phân biệt hai hình này mà bộ phân loại chỉ nhận một số diện tích, một hàm quyết định cố định buộc trả cùng kết quả cho cả hai. Có thể mất thông tin từ lúc thu và nén ảnh hoặc khi gộp thành một số. Bảng chưa tách được phần mất mát ở mỗi bước.
+**Counterexample from Figure 5.** Object 3 has radiating lines; object 8 is a closed loop. Both produce area 142 after compression. If the label must distinguish them and a classifier receives only area, a fixed decision function must return the same result for both. Information may be lost during acquisition/compression or when reducing the image to one number; the table does not isolate the loss at each step.
 
-**Điểm dừng của chứng cứ.** [§III–VI, tr. 226–229](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821692#page=6) phân biệt phân tích, biến đổi và mô phỏng. Trong bài toán ảnh hàng không, hai bước tìm vùng tương ứng và căn chỉnh đã làm xong, bước tạo kết quả địa hình còn thiếu. Mô phỏng nhận dạng ký tự theo điểm khóa còn ở mức đề xuất. Bài không báo điểm đúng/sai trên tập nhãn độc lập. Không dùng P01 để xếp hạng bộ phân loại.
+**Evidence boundary.** [§III–VI, pp. 226–229](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821692#page=6) distinguish analysis, transformation, and simulation. In an aerial-image task, two region-finding and alignment steps were complete while terrain output remained unfinished. Key-point character recognition was proposed, not reported on an independently labelled test set. Do not use P01 to rank classifiers.
 
-## P02 · Gán nhãn trước thời CNN dùng lan truyền ngược
+## P02 · Labelled learning before CNN backpropagation
 
-W. W. Bledsoe và I. Browning, *Pattern Recognition and Reading by Machine*, Eastern Joint Computer Conference 1959, tr. 225–232, [DOI](https://doi.org/10.1145/1460299.1460326) · [Crossref](https://api.crossref.org/works/10.1145%2F1460299.1460326) · [Bản quét toàn văn, 8 trang](https://haralick.org/ML/pattern_recognition_and_reading_by_machine.pdf).
+W. W. Bledsoe and I. Browning, “Pattern Recognition and Reading by Machine,” Eastern Joint Computer Conference, 1959, pp. 225–232, [DOI](https://doi.org/10.1145/1460299.1460326), [Crossref](https://api.crossref.org/works/10.1145%2F1460299.1460326), [eight-page full-text scan](https://haralick.org/ML/pattern_recognition_and_reading_by_machine.pdf).
 
-### Học chữ I và đọc một ký tự chưa thấy
+### Teach an I, then read a new character
 
-Theo [tr. 225–227, Hình 1–4](https://haralick.org/ML/pattern_recognition_and_reading_by_machine.pdf#page=2), lưới có 150 vị trí nhị phân, chia ngẫu nhiên thành 75 cặp không trùng vị trí. Mỗi cặp có bốn trạng thái 00, 01, 10, 11. Mỗi trạng thái của mỗi cặp trỏ tới một từ nhớ 36 bit. Mỗi bit chỉ một lớp trong bảng ký tự do người thiết kế quy định.
+According to [pp. 225–227, Figures 1–4](https://haralick.org/ML/pattern_recognition_and_reading_by_machine.pdf#page=2), the 150 binary positions are randomly divided into 75 disjoint pairs. Each pair has four states, 00, 01, 10, and 11. Each pair-state points to a 36-bit memory word; each bit represents a class in the designer's character table.
 
-1. **Dạy.** Ở Hình 1b, cặp thứ nhất thấy hai điểm tối nên đọc 11, cặp thứ hai thấy hai điểm sáng nên đọc 00. Biết nhãn là I, chương trình đặt bit thứ 19 bằng 1 trong hai từ được chọn và làm tương tự cho 73 cặp còn lại.
-2. **Dạy tiếp.** Khi I lệch sang bên, cặp thứ nhất có thể đọc 00. Ghi thêm 00 cho I và vẫn giữ dấu đã gặp 11. Trong phiên bản cơ bản, lặp lại một trạng thái đã gặp không tăng trọng số của nó.
-3. **Đọc.** Ảnh mới chọn 75 từ nhớ. Với từng lớp, cộng các bit ở cột tương ứng trên 75 từ. Điểm nằm từ 0 đến 75. Chọn lớp cao nhất, nếu hòa thì quy tắc gốc chọn tùy ý một lớp đồng hạng. Không diễn giải 60/75 là xác suất đúng 80%.
+1. **Teach:** in Figure 1b, pair one sees two dark points and reads 11; pair two sees two light points and reads 00. Given label I, the program sets bit 19 in the two selected words and repeats for the remaining 73 pairs.
+2. **Teach another sample:** when I shifts, pair one may read 00. Add 00 for I while retaining the mark for 11. In the basic version, seeing an already recorded state does not increase its weight.
+3. **Recognize:** a new image selects 75 memory words. For each class, sum its bits across those words. Scores range from 0 to 75. Choose the largest; the original rule permits an arbitrary choice on a tie. A score of 60/75 is not an 80% probability of correctness.
 
-**Tại sao có thể nhận cả mẫu chưa trùng hệt?** Mỗi cặp chỉ cần khớp trạng thái từng gặp ở một mẫu cùng lớp. Các cặp khớp có thể đến từ nhiều mẫu. Cơ chế này cũng giải thích thất bại khi quá nhiều trạng thái đã được đánh dấu cho nhiều lớp. Nếu mọi cặp đều đã gặp đủ bốn trạng thái của mọi lớp thì mọi ảnh đều cho mọi lớp 75 điểm.
+An unseen image can receive support from states observed across different same-class examples. This also explains saturation: if every pair has seen all four states for every class, every image scores 75 for every class.
 
-### Phép so đáng giữ lại nhất
+### The comparison worth preserving
 
-Ở [tr. 228, Hình 6–7 và đoạn ngay dưới hình](https://haralick.org/ML/pattern_recognition_and_reading_by_machine.pdf#page=4), nhóm tác giả đổi số điểm trong một nhóm từ một sang hai trên chữ in tay rời. Một “alphabet” là một bộ mẫu ký tự. Cột cuối dưới đây là phép trừ lại từ tỷ lệ nhận đúng được in trong bài.
+On [p. 228, Figures 6–7 and following text](https://haralick.org/ML/pattern_recognition_and_reading_by_machine.pdf#page=4), the authors change group size from one point to two on separated, printed handwritten characters. An “alphabet” is a set of character examples.
 
-| Cách học năm bộ mẫu | Từng điểm, n = 1 | Từng cặp, n = 2 | n = 2 trừ n = 1 |
+| How five alphabets are trained | Single points, n=1 | Pairs, n=2 | n=2 minus n=1 |
 |---|---:|---:|---:|
-| Học riêng từng bộ, báo trung bình | 56,12% | 54,01% | −2,11 điểm phần trăm |
-| Học chung cả năm bộ | 46,42% | 67,63% | +21,21 điểm phần trăm |
+| Train separately; report average | 56.12% | 54.01% | −2.11 percentage points |
+| Train all five jointly | 46.42% | 67.63% | +21.21 percentage points |
 
-**Kiểm dung lượng.** Theo [công thức tr. 228–229](https://haralick.org/ML/pattern_recognition_and_reading_by_machine.pdf#page=5), nhóm rời nhau trên 150 cảm biến hai trạng thái và 36 lớp cần `2^n × (150/n) × 36` bit trong bảng nhớ. Với n = 1 và n = 2 đều là 10.800 bit cho một bảng. Đây là dung lượng lý thuyết của bảng, chưa tính mô tả cách ghép điểm, chương trình, RAM tạm hay thời gian.
+**Memory check:** using the formula on [pp. 228–229](https://haralick.org/ML/pattern_recognition_and_reading_by_machine.pdf#page=5), disjoint groups on 150 binary sensors and 36 classes require `2^n × (150/n) × 36` table bits. This is 10,800 bits for n=1 and n=2. It is theoretical table capacity, excluding scoring description, program, temporary RAM, and time.
 
-**Diễn giải.** Đổi từ điểm đơn sang cặp thay đổi quan hệ không gian mà bảng có thể lưu. Khi mẫu thay đổi vị trí, mỗi điểm đơn có thể đã thấy cả sáng và tối, trong khi cặp vẫn còn tổ hợp chưa xuất hiện. Dấu chênh lệch đảo theo cách học. Bài chưa chứng minh cơ chế bão hòa giải thích toàn bộ chênh lệch. Không có đủ thông tin về số người viết, phân tách theo người, kết quả từng ảnh và độ bất định của phép so để kết luận hiệu ứng trên người viết mới.
+The change from points to pairs changes the spatial relation the table can retain. With shifted samples, each individual point may already have been seen as both dark and light while a pair can still have unseen combinations. The direction of the measured change depends on how training samples are grouped. The paper does not prove that saturation explains the full difference. Writer count, writer-level split, per-image results, and uncertainty are not sufficiently reported to establish performance on unseen writers.
 
-### Ba chi tiết dễ bị bỏ sót nếu chỉ đọc tóm tắt
+### Details hidden by an abstract
 
-- [Tr. 229–230, Bảng I–II](https://haralick.org/ML/pattern_recognition_and_reading_by_machine.pdf#page=6). Nhóm thử nhiều cách xử lý vị trí, kể cả dịch ảnh qua nhiều vị trí rồi lấy điểm cao nhất. Điều này tăng số lần tính. Với chữ viết liền, việc chọn gốc cho từng ký tự còn phụ thuộc tách chữ.
-- [Tr. 230–231, Hình 9–10](https://haralick.org/ML/pattern_recognition_and_reading_by_machine.pdf#page=7). Có biến thể so cả vector điểm đã chuẩn hóa với phân bố điển hình của từng lớp bằng tổng độ lệch tuyệt đối. Hình 10 thử năm cách nhóm ngẫu nhiên trên cùng tập mẫu. Đây chỉ là biến thiên do cách ghép, chưa phải năm tập người viết độc lập.
-- [Tr. 232, Hình 11–12](https://haralick.org/ML/pattern_recognition_and_reading_by_machine.pdf#page=8). Từ điển giúp chọn chuỗi ký tự có tổng điểm lớn nhất. Từ “the” có 49 + 47 + 50 = 146 điểm, hơn “tie” 2 điểm. Bài dùng từ điển 677 từ ngắn. Mức 94,32% ở dòng cuối Bảng II có cả ngữ cảnh và căn vị trí. Loại dòng này khỏi đối chứng chỉ dựa vào ảnh ký tự đơn.
+- [pp. 229–230, Tables I–II](https://haralick.org/ML/pattern_recognition_and_reading_by_machine.pdf#page=6) test several position-handling methods, including shifting an image through positions and taking the highest score. This increases computation. For connected handwriting, choosing each character's origin also depends on segmentation.
+- [pp. 230–231, Figures 9–10](https://haralick.org/ML/pattern_recognition_and_reading_by_machine.pdf#page=7) include a variant that compares a normalized score vector to a class-typical distribution using total absolute deviation. Figure 10 tests five random groupings on the same sample set. This is variation due to grouping, not five independent writer sets.
+- [p. 232, Figures 11–12](https://haralick.org/ML/pattern_recognition_and_reading_by_machine.pdf#page=8) use a dictionary to select the highest-scoring character sequence. “the” scores 49 + 47 + 50 = 146, two above “tie.” The dictionary has 677 short words. The 94.32% at the bottom of Table II uses context and position correction and is excluded from isolated-character comparisons.
 
-## Chuyển sang nghiên cứu tiếp theo
+## Candidate question from these sources
 
-Hai phép kiểm trên gợi ra một câu hỏi có thể thử lại. Khi so cách biểu diễn, kết quả có đổi nếu cùng số ảnh học nhưng phân bổ cho nhiều người viết hơn? Giữ số ảnh mỗi lớp, dung lượng bảng và cùng tập kiểm tra gồm người viết chưa thấy. Thay đổi có kiểm soát số người cung cấp ảnh học, rồi đo tỷ lệ đúng, tỷ lệ hòa và mức bão hòa theo lớp. Ghi mã người viết ngay từ đầu. Nếu không có mã, chưa kiểm được câu hỏi này. Đây là **giả thuyết phương pháp**. Cần tra các nghiên cứu phân tách theo người viết và các mô hình dùng bảng tra trước khi nhận định về tính mới.
+When comparing representations, does the result change if the same number of training images is spread over more writers? Hold per-class image count, table capacity, and a writer-disjoint test set constant. Vary the number of writers supplying training samples; record accuracy, ties, and class saturation. Without writer IDs this cannot be checked. This is a methodological hypothesis, not a novelty claim; inspect writer-disjoint recognition and lookup-based models first.
 
-## Nhật ký nguồn
+## Search log
 
-Ngày 24/12/2026. Chọn trước hai bài theo D1.3, không giới hạn năm hoặc ngôn ngữ bổ sung. Đọc 9/9 và 8/8 trang bằng ảnh kết xuất từ PDF. Phóng to Hình 5 của P01 và Hình 1 của P02 để kiểm các ô. Truy vấn web dùng để định danh nguồn, không dùng số kết quả làm mẫu thống kê.
+24 December 2026. The two papers were selected under D1.3, with no year limit. All 9/9 and 8/8 pages were read from rendered PDF pages. Figure 5 of P01 and Figure 1 of P02 were enlarged to check cells. Web search identified sources; result counts were not treated as statistical samples.
 
-| Lượt | Đường tra | Kết quả giữ |
+| Search | Route | Kept result |
 |---|---|---|
-| OR1 | Mở trực tiếp hai PDF ở đầu các phiếu và hồ sơ NIST từ PLAN | Hai bài, hồ sơ NIST là đối chiếu siêu dữ liệu |
-| OR2 | `"Experiments" "pictorial information" Kirsch 1957 DOI ACM` | P01, đối chiếu DOI trên Crossref với trang mở đầu |
-| OR3 | `"Pattern recognition and reading by machine" Bledsoe Browning DOI 1959 ACM` | P02, đối chiếu DOI trên Crossref với tiêu đề, tác giả và số trang |
+| OR1 | Opened the two PDFs and NIST record linked in the plan | Two papers; NIST is metadata cross-check |
+| OR2 | `"Experiments" "pictorial information" Kirsch 1957 DOI ACM` | P01, DOI checked against Crossref and printed title |
+| OR3 | `"Pattern recognition and reading by machine" Bledsoe Browning DOI 1959 ACM` | P02, DOI checked against Crossref, title, authors, and pages |
 
-Không tính các bản ghi chỉ mục thành bài khác. Không tái lập thí nghiệm. Số trang dẫn ở trên là số in của bài, liên kết PDF trỏ đến trang tương ứng trong bản quét.
+Index records are not separate papers. No experiment was rerun. Page numbers refer to printed pagination; PDF links point to those scanned pages.
