@@ -14,7 +14,6 @@ This repository reviews image classification from sensing and early pattern reco
 ```text
 nckh/
 ├── PLAN.md                         Approved scope and intended research phases
-├── PLAN.v1.private.md              Archived historical draft, not active scope
 ├── ROADMAP.md                      Execution state and evidence-backed checklist
 ├── DELEGATES.md                    Context and gap review tasks, priorities and claims
 ├── README.md                       Entry point and folder guide
