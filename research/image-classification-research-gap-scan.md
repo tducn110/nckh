@@ -248,3 +248,15 @@ Bài Medium là visual tour CNN architecture, hữu ích cho timeline và lần 
 - **Việt Nam:** Luật Sở hữu trí tuệ quy định thời hạn khác nhau theo loại tác phẩm; với tác phẩm có đồng tác giả, một số quyền tài sản kéo dài đến 50 năm sau khi đồng tác giả cuối cùng qua đời. Không dùng một phép tính năm xuất bản đơn giản để tự kết luận tác phẩm khoa học 1979 đã public domain. Tra luật hiện hành và metadata quyền của đúng bản trước khi phân phối.
 - **Cách đưa vào repo an toàn cho tài liệu nghiên cứu này:** lưu citation, DOI/arXiv/venue link và ghi chú do nhóm tự viết; chỉ đính kèm full PDF khi license cho phép. Hiện tài liệu này liên kết tới nơi chứa paper, không mirror file paper.
 
+
+
+### Bổ sung mốc 2026 (đã tìm đến ngày 24/12/2026; cần xác minh venue từng preprint)
+
+| Năm | Paper | Tác dụng trong timeline | Toàn văn / trạng thái |
+|---|---|---|---|
+| 2026 | Prisadnikov et al., *Position: Vision Encoders should be Image Size Agnostic and Task Driven* (SOVA) | ICML 2026 proof-of-concept về sequential observation/visual attention: compute phụ thuộc tác vụ, không tăng tuyến tính theo kích thước ảnh. Đại diện xu hướng active vision/adaptive compute, không chỉ scaling backbone. | [PMLR 306 paper](https://proceedings.mlr.press/v306/prisadnikov26a.html) · peer-reviewed ICML 2026 |
+| 2026 | *Margin and Consistency Supervision for Calibrated and Robust Vision Models* (MaCS) | arXiv preprint đề xuất regularization đồng thời margin và local consistency, báo cáo calibration/robustness trên benchmark ảnh; cho thấy hướng calibration + robustness vẫn đang được phát triển bằng phương pháp huấn luyện. Không xem kết quả preprint là kết luận độc lập đã xác nhận. | [arXiv:2603.05812](https://arxiv.org/abs/2603.05812) · arXiv preprint; venue chưa xác minh |
+| 2026 | *MVC-Bench: Benchmarking Calibration of Medical Vision-Language Models* | Benchmark calibration cho medical image classification/VLM, bao gồm modality/backbone/domain shifts, prompt/seed stability và hơn 1.638 thí nghiệm. Đây là bằng chứng mới rằng calibration benchmark dưới shift đã được mở rộng ít nhất sang setting y tế/VLM; vì vậy gap phải chỉ rõ benchmark/model/population khác. | [arXiv:2608.27004](https://arxiv.org/abs/2608.27004) · arXiv preprint; venue chưa xác minh |
+| 2026 | Berreby et al., *CanViT: Toward Active-Vision Foundation Models* | Mở hướng active-vision foundation models; preprint báo cáo ImageNet-1k top-1 và segmentation với số glimpse/FLOPs hạn chế. Gắn với câu hỏi adaptive compute và representation, không chỉ classification accuracy tĩnh. | [arXiv:2603.22570](https://arxiv.org/abs/2603.22570) · arXiv preprint; venue/phiên bản cuối cần xác minh trên arXiv |
+
+**Cập nhật ảnh hưởng lên gap:** Chưa tìm thấy trong lượt search này bằng chứng trực tiếp rằng MVC-Bench đã đánh giá LAION-C. Tuy nhiên, MVC-Bench làm giảm độ mới của câu hỏi rộng “calibration trên benchmark OOD cho vision models”. Giữ G1 chỉ như giả thuyết hẹp **web-scale/general vision models × LAION-C × ID-only vs shift-aware calibration**, và citation-chase arXiv/CVPR/ICML/NeurIPS/ECCV 2026 trước khi chốt. Cũng cần kiểm tra MaCS và các paper calibration 2026 xem đã có test LAION-C hay chưa.
