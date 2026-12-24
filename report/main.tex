@@ -41,6 +41,7 @@ Csurka et al. use local descriptors, a visual vocabulary, bag-of-keypoints count
 Deng et al.'s ImageNet organizes web images using WordNet concepts and human verification. The reported resource has 3.2 million images across 5,247 synsets and 12 subtrees. Its paper uses distinct evaluation protocols. Filtering a retrieval database improves average ROC results but changes the database. A separate hierarchical evaluation uses descendant evidence to recognize parent concepts and reports AUC. These are not generic multiclass accuracy comparisons. Dataset construction and protocol are part of the evidence.
 \section{Evidence map}
 \small
+\setlength{\tabcolsep}{3pt}
 \begin{longtable}{p{0.14\linewidth}p{0.22\linewidth}p{0.30\linewidth}p{0.24\linewidth}}
 \toprule
 Source & Mechanism & Evidence & Limit \\
@@ -55,6 +56,7 @@ Csurka et al., 2004 & Bag of keypoints and classifiers & Overall error and phone
 Deng et al., 2009 & Hierarchical image resource and concept evaluation & 3.2 million-image resource; hierarchy-aware tests & Protocols differ; not every result is classification \\
 \bottomrule
 \end{longtable}
+\setlength{\tabcolsep}{6pt}
 \normalsize
 Labelled recognition predates CNNs. CNNs changed how local features could be represented and learned jointly with a task loss. Their later success also depended on data, compute, optimization and benchmarks.
 \section{Preliminary research gap}
@@ -67,7 +69,13 @@ With exactly one validation image per class, each class recall is zero or one. I
 The question becomes nontrivial above one validation image per class. A worst-class rule may distinguish models, but ties and noisy validation scores can still determine the choice.
 
 \subsection{Public VIBES result files}
-Recomputing eight public CSV files found 1,322 model rows per dataset--classifier group. Twelve of 24 groups had multiple validation-accuracy leaders. For CIFAR-10 with 10 shots and logistic regression, 39 models tied at 100\% validation accuracy. Their test accuracies ranged from 94.18\% to 98.80\%, a 4.62-point range. In Flowers102, 80 tied leaders had a smaller range of 0.53 points.
+Recomputing eight public CSV files found 1,322 model rows in each dataset/classifier group. Twelve of the 24 groups had multiple validation-accuracy leaders.
+
+\begingroup\emergencystretch=2pt
+For CIFAR-10 with 10 shots and logistic regression, 39 models tied at 100\% validation accuracy. Their test accuracies ranged from 94.18\% to 98.80\%, a 4.62-point range.
+\par\endgroup
+
+In Flowers102, 80 tied leaders had a smaller range of 0.53 points.
 
 These are descriptive test-side ranges among validation-tied candidates. They are not expected regret, confidence intervals or estimates of a deployable tie rule. The CSVs contain aggregate accuracy, not per-image predictions, so worst-class recall cannot be computed. The files share many models and are not independent studies.
 
