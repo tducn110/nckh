@@ -80,7 +80,7 @@ DINOv2 Table 1 shows one training change moving k-NN by +0.9 points and linear e
 
 Search transferability/model-selection regret, few-shot backbone selection, worst-class and worst-group selection, validation ties, small-group estimation, calibration under shift, and recent evaluators. Seek counterevidence: metrics may rank differently yet choose the same best model, and gaps may be smaller than sampling variability. A public model mismatch must be described as a generalization test, not an exact replication.
 
-Current preliminary candidate G1 and data limitations are documented in [topics/03_model_selection_and_research_gaps/gaps.md](topics/03_model_selection_and_research_gaps/gaps.md). D4 remains open. Search results are discovery leads, not proof of novelty.
+The initial exploratory D4 search seed was G2 (k-NN versus linear-probe feature selection). The later preliminary scan documents G1 (worst-class recall and validation ties) as the current candidate; G2 remains an alternative. This is a screening update, not an approved change to the project scope. See [the gap review](topics/03_model_selection_and_research_gaps/gaps.md). D4 remains open. Search results are discovery leads, not proof of novelty.
 
 ### Candidate decision table
 
@@ -119,6 +119,19 @@ Before running, record candidate ID, weight source, primary condition, practical
 
 D1 supplies scope, search method, and source inventory. D2–D3 supply history, comparisons, and limits; every report value must trace to an evidence row and source table. D4 supplies prior-art comparison and candidate rationale. D5 supplies a proposal only if the evidence gate passes. For approved scope changes, record date, reason, affected sections, and searches to rerun. D1/D2 were approved on 24 December 2026; preliminary gap search was requested. Current execution state belongs in [ROADMAP.md](ROADMAP.md).
 
+## 8. Work allocation
+
+[DELEGATES.md](DELEGATES.md) contains the proposed workload, priority matrix and [claim table](DELEGATES.md#3-claim-task). Tony and Ân choose their own tasks. Use the following mapping to carry over the earlier A1–A8 draft. The board covers context and research gap discovery. Proposal development and final publication remain separate milestones.
+
+| Plan milestone | Earlier draft | Board handoff |
+| --- | --- | --- |
+| D1–D2 context | Existing notes | C1–C3 extend the definition, capture history and transition to classification using the existing ledger. |
+| D3 comparisons | A1–A3 | C4–C5 and R1–R2 cover the source tables in D3.1–D3.4, the sample-size exceptions, architecture and training confounds, and recent models. A second reader checks each calculation. |
+| D4 evidence | A4–A5 | R3–R5 compare failure modes, search for prior solutions and audit data access. Apply the same criteria to new leads and existing candidates. For G1, check per-image predictions, IDs, labels and splits at the pinned VIBES revision. |
+| D4 decision | A6 | R6 records the strongest counterargument, the reviewer's decision and any remaining disagreement. If no question passes, document the stop in the gap review. |
+| Later deliverables | A7–A8 | Only a selected question can proceed to an approved D5 proposal. Integrate reviewed findings, including a stop decision, in the English LaTeX report with evidence links and check the compiled PDF. |
+
 ## Deviations
 
 - 2026-12-24: D1/D2 approved; gap search authorized as preliminary research only. D3–D5 remain unapproved for full execution.
+- 2026-12-24: drafted self-assignment for context and gap discovery in place of fixed roles. G2 was the initial search question. The preliminary review raised G1 as another lead after checking prior work. Candidate selection remains open.

@@ -34,7 +34,7 @@ The review is mechanism-led: digitization, labelled pattern learning, nearest ne
 
 **Nine versions, 119 pages**, including appendices in those copies. P04a is available only as a citation. The Japanese 1979 journal article full text remains inaccessible and is not counted. Gap-search extensions were read for relevant sections and are outside the nine-paper count. This is not a complete inventory of publications from 1950–2026.
 
-Historical search logs are at the ends of source notes: OR1–OR3, SD1–SD7, and SC1–SC4. If an initial result count was not preserved, it remains unknown rather than being inferred as zero. Search-result counts and works read are different quantities.
+Historical search logs are consolidated in [the source-search history](../logs/source-search-history.md), including OR1–OR3, SD1–SD7, and SC1–SC4. If an initial result count was not preserved, it remains unknown rather than being inferred as zero. Search-result counts and works read are different quantities.
 
 ## Search history
 

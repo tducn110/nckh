@@ -4,6 +4,7 @@ This repository follows the path from digital image acquisition and early recogn
 
 ## Repository map
 
+- [DELEGATES.md](DELEGATES.md) covers the review tasks, priority matrix and [claim table for Tony and Ân](DELEGATES.md#3-claim-task).
 - [Topic 1: Image processing and recognition](topics/01_image_processing_and_recognition/): early scanning and algorithms, labelled character recognition, digit networks, and a short synthesis.
 - [Topic 2: Datasets and evaluation](topics/02_datasets_and_evaluation/): source populations, labels, splits, metrics, and comparison limits.
 - [Topic 3: Model selection and research gaps](topics/03_model_selection_and_research_gaps/): closest prior work, preliminary G1, falsification plan, and VIBES tie data.
@@ -12,4 +13,4 @@ This repository follows the path from digital image acquisition and early recogn
 - [LaTeX](latex/): report source and compiled PDF.
 - [LAYOUT.md](LAYOUT.md): concise map of ownership and how the research artifacts connect.
 
-The current gap is exploratory. It is narrowed to finite-sample validation ties and tie-breaking because prior work already evaluates worst-class accuracy for model selection. No new model experiment has been run.
+The review is open to research gaps across the labelled image classification pipeline. Validation ties and worst-class recall are one exploratory lead. No topic has been selected and no new model experiment has been run.

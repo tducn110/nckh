@@ -3,7 +3,7 @@
 
 Map of the research artifacts: where they live, what they contain, and how they connect. Keep this file aligned with folder changes.
 
-Last updated: 2026-12-24.
+Last updated: 2026-12-24 (Feature 3).
 
 ## Overview
 
@@ -15,6 +15,7 @@ This repository reviews image classification from sensing and early pattern reco
 nckh/
 ├── PLAN.md                         Approved scope and intended research phases
 ├── ROADMAP.md                      Execution state and evidence-backed checklist
+├── DELEGATES.md                    Context and gap review tasks, priorities and claims
 ├── README.md                       Entry point and folder guide
 ├── LAYOUT.md                       Ownership map for this repository
 ├── topics/
@@ -43,6 +44,7 @@ nckh/
 | :--- | :--- | :--- | :--- |
 | Project intent | `PLAN.md` | Defines phase scope and decision gates | User-approved research scope |
 | Project state | `ROADMAP.md` | Tracks evidence-backed completion and next actions | PLAN and artifact evidence |
+| Team assignments | `DELEGATES.md` | Records who claims and reviews each handoff | PLAN, search log, topic notes and evidence rows |
 | Historical mechanisms | `topics/01_image_processing_and_recognition/` | Explains scanning, labelled recognition, and digit models | Primary sources recorded in `notes/evidence.csv` |
 | Data and evaluation | `topics/02_datasets_and_evaluation/datasets.md` | Defines what benchmark results can and cannot be compared | Primary papers and evidence table |
 | Gap review | `topics/03_model_selection_and_research_gaps/` | Compares closest prior work and records exploratory calculations | Logs, evidence table, and VIBES CSV inputs |
