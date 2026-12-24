@@ -85,12 +85,13 @@ Không nên gọi mọi kỹ thuật xử lý ảnh là image classification. C�
 
 Các mục dưới đây là **hypotheses to investigate**, không phải kết luận “chưa ai làm”.
 
-### G1 — Calibration/uncertainty khi classification gặp distribution shift
+### G1 — Calibration trên benchmark OOD mới của web-scale models (ứng viên sau khi đọc sâu)
 
-- **Đã biết:** calibration dưới shift được khảo sát trên nhiều tác vụ/domain; có đánh đổi giữa calibration IID và shifted; foundation-model fine-tuning cũng đã được xét trong paper 2025.
-- **Vì sao còn đáng đào:** cần tách loại shift (corruption, natural/context, domain), backbone (CNN, ViT, VLM) và ngân sách dữ liệu hiệu chỉnh. Kết quả gộp có thể che việc phương pháp nào còn thất bại trong điều kiện nào.
-- **Câu hỏi hẹp cần kiểm chứng:** *Với một nhóm shift xác định và cùng ngân sách calibration, phương pháp calibration nào giữ được reliability trên shifted data mà giảm ít nhất calibration trên in-distribution data, khi so CNN pretrained và ViT/foundation backbone?*
-- **Rủi ro novelty:** arXiv:2507.07780 đã nghiên cứu nhiều phần của câu hỏi. Cần đọc full paper, bảng/appendix/dataset, rồi kiểm tra papers citing/cited-by mới chọn phần chưa bao phủ. Đừng dùng “thêm backbone khác” làm novelty nếu thiếu lý do khoa học.
+- **Đã biết:** TMLR 2025 làm nghiên cứu rộng về calibration dưới real-world shifts, với tám classification tasks, nhiều domain, sáu kiến trúc từ ResNet/MobileNet đến ViT/ConvNeXt và model fine-tuned từ foundation models. Họ đánh giá ECE/Brier, post-hoc calibration, training losses và ensembles. Vì vậy câu hỏi chung “CNN hay ViT được calibration tốt hơn khi shift?” đã quá rộng và phần lớn đã được khảo sát.
+- **Phần chưa thấy hai paper này ghép lại:** LAION-C (ICML 2025) đánh giá 58 model dưới sáu distortion mới, nhưng trọng tâm là accuracy/robustness và human comparison; paper calibration không đánh giá LAION-C. Đây là khe giao giữa hai protocol, chưa chứng minh chưa có paper khác.
+- **Câu hỏi hẹp:** *Khi calibrator chỉ fit trên ID validation data, calibration error và selective prediction/abstention của CNN, ViT và web-pretrained vision models thay đổi thế nào qua các mức severity của LAION-C? Việc thêm một lượng nhỏ semantic-OOD calibration data có còn cải thiện reliability, và trade-off với ID calibration ra sao?*
+- **Thiết kế tối thiểu cần kiểm tra:** cùng model/checkpoints và ngân sách ID samples; tách ID ECE/Brier, shifted ECE/Brier và accuracy theo distortion/severity; so temperature scaling với baseline shift-aware; paired bootstrap/seed controls; không tune trên LAION-C test.
+- **Rủi ro novelty:** trước khi giữ câu hỏi này phải truy citation 2025–2026 về calibration trên ImageNet-C/LAION-C/OOD synthetic shifts. Nếu đã có benchmark calibration trên LAION-C, chuyển sang failure localization, calibration sample budget hoặc model-family interactions.
 
 ### G2 — Benchmark OOD cho model vision web-scale và vấn đề contamination/exposure
 
@@ -112,9 +113,9 @@ Các mục dưới đây là **hypotheses to investigate**, không phải kết 
 - **Câu hỏi hẹp có thể điều tra:** trong một domain được chốt, khi ít nhãn và domain shift cùng xảy ra, frozen features + linear head có giữ calibration/robustness tốt hơn fine-tuning/PEFT không, dưới cùng ngân sách annotation và compute?
 - **Rủi ro:** novelty phụ thuộc mạnh vào domain/dataset và cách định nghĩa shift; cần survey/papers gốc cụ thể trước khi chốt.
 
-### Ưu tiên sơ bộ
+### Ưu tiên sau khi đọc toàn văn
 
-**Đào G1 trước, dùng G2 làm bối cảnh và G3/G4 làm hướng đối chiếu.** G1 có câu hỏi đo được và nguồn 2025 gần đây, nhưng bài TMLR đã bao phủ rộng; do đó phải đọc paper đầy đủ trước khi nói có gap. Chưa đủ cơ sở để chọn một gap cuối cùng.
+**Ưu tiên kiểm tra khe giao giữa calibration và LAION-C trước**, vì hai bài đo hai mặt khác nhau: một bài nghiên cứu confidence reliability dưới nhiều domain shift; một bài kiểm tra accuracy/robustness của web-scale models trên distortion mới. Chưa gọi đây là novelty cho tới khi citation chasing xác nhận. G2/G3/G4 vẫn là nhánh phụ; G2 về benchmark contamination khó kiểm chứng nếu thiếu provenance dữ liệu huấn luyện.
 
 ## 5. Điều đã xác nhận và điều chưa xác nhận
 
@@ -145,3 +146,53 @@ Các mục dưới đây là **hypotheses to investigate**, không phải kết 
 - site:arxiv.org image classification few-shot domain shift foundation models
 - Citation chasing: arXiv:2507.07780, arXiv:2506.16950, arXiv:2403.01874, arXiv:2503.02891
 
+
+
+## 8. Ghi chú sau khi đọc toàn văn các nguồn đã liệt kê
+
+### NIST 1960 — paper toàn văn, 9 trang
+Đọc bản PDF tải từ NIST. SEAC đọc ảnh bằng scanner và trong trường hợp mô tả nhị phân hóa ảnh thành 176×176 điểm ảnh (30.976 bits); bài có routine hiển thị halftone, thao tác ảnh và đếm blob, đồng thời nêu ứng dụng pattern recognition. Tác giả thảo luận các bài toán còn mở về scanner, lưu trữ và biểu diễn ý nghĩa. Mô tả đây là công trình xử lý ảnh số/pattern recognition ban đầu, không gọi là hệ thống supervised image classification hiện đại. [NIST record/PDF](https://www.nist.gov/publications/experiments-processing-pictorial-information-digital-computer)
+
+### Annotated bibliography 1955–1979 — chỉ record/abstract đọc được
+Publisher page không mở được toàn văn. Abstract hỗ trợ mốc rằng ứng dụng ban đầu gồm text, photomicrographs, nuclear particle tracks và aerial photos; không đủ để trích chi tiết thuật toán từng bài. Cần lấy bản thư viện/author copy nếu cần viết sâu. [Publisher record](https://www.sciencedirect.com/science/article/abs/pii/S1077314201909531)
+
+### SIFT — paper toàn văn, 28 trang
+Đọc PDF Lowe 2004. SIFT là descriptor/matching pipeline cho object/scene recognition: Difference-of-Gaussian scale-space extrema, localization, orientation assignment, gradient descriptor; nearest-neighbor matching, sau đó Hough transform và geometric verification. Paper dùng 32 ảnh đa dạng với biến đổi tổng hợp để đo repeatability. Đây không phải bộ phân loại ảnh nhiều lớp. Tác giả nêu trade-off giữa sampling efficiency/completeness và hướng kết hợp nhiều feature types. [Author PDF](https://www.cs.ubc.ca/~lowe/papers/ijcv04.pdf)
+
+### arXiv:1907.02821 — toàn văn đọc; nguồn đã gắn sai nhãn ở bản trước
+Đây là “Benchmarking unsupervised near-duplicate image detection”, không phải survey image retrieval. Paper so sánh descriptors cho near-duplicate detection và biến bài toán thành binary classification duplicate/non-duplicate. Specificity cần cực cao và benchmark cần đủ negative examples; setting này khác multi-class image classification. Mục nguồn đã được sửa. [arXiv full text](https://arxiv.org/html/1907.02821)
+
+### LeCun et al. 1998 — paper toàn văn, 47 trang
+Paper đặt CNN trong bối cảnh pattern recognition và OCR/document recognition, so sánh nhiều phương pháp trên handwritten digit task. Lập luận chính: feature extractor thủ công là nút thắt vì độ chính xác phụ thuộc người thiết kế và phải làm lại theo bài toán; CNN có prior cho biến thiên hình dạng 2D và học feature từ pixel, giảm preprocessing thủ công. Tuy vậy, hệ thống đọc tài liệu thực tế vẫn gồm field extraction, segmentation, recognition và language model; Graph Transformer Networks cho phép tối ưu các module chung. CNN không xóa toàn pipeline và không bắt đầu bài toán classification. [Full PDF](https://gwern.net/doc/ai/nn/cnn/1998-lecun.pdf) · [DOI](https://doi.org/10.1109/5.726791)
+
+### AlexNet — paper toàn văn, NeurIPS 2012
+Paper dùng 1,2 triệu ảnh, 1.000 lớp trong ILSVRC-2010; mạng có 5 convolution + 3 fully connected layers, khoảng 60M parameters. CNN dùng locality và stationarity của thống kê ảnh, giảm kết nối/tham số so với fully connected networks. Kết quả 2012 đến từ dữ liệu nhãn lớn, GPU/convolution optimization, ReLU, dropout và augmentation; top-5 error 15,3% so với 26,2% của vị trí thứ hai. Paper ghi train khoảng 5–6 ngày trên hai GTX 580. Bước ngoặt là scale/performance, không phải CNN mới được phát minh năm 2012. [NeurIPS full PDF](https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf)
+
+### Vision Transformer — paper và appendices đọc toàn văn
+ViT chia ảnh thành patches rồi xử lý chuỗi embedding bằng Transformer. Trên dataset vừa như ImageNet, nếu thiếu regularization/dữ liệu lớn thì ViT kém ResNet cùng cỡ; paper giải thích CNN có locality và translation equivariance còn ViT ít inductive bias ảnh hơn. Kết quả mạnh xuất hiện sau pretraining trên 14M–300M ảnh rồi fine-tune. Không viết “ViT luôn hơn CNN” hay “ViT không cần data lớn”. [arXiv full paper](https://arxiv.org/html/2010.11929)
+
+### DINOv2 — paper và appendices đọc toàn văn
+DINOv2 học representation tự giám sát từ dữ liệu lớn đã curate; nhóm huấn luyện ViT 1B parameter rồi distill ra model nhỏ hơn. Paper có pipeline curation/dedup, engineering huấn luyện, classification, instance recognition, dense tasks, fairness/bias và environmental impact. “Không supervision” nghĩa pretraining không dùng nhãn downstream; nó vẫn cần data lớn, curation và compute. [arXiv full paper](https://arxiv.org/html/2304.07193)
+
+### OOD evaluation survey — full HTML đọc
+Survey rộng về OOD evaluation, không riêng image classification. Phân loại performance testing, performance prediction và intrinsic property characterization (robustness, stability, invariance, flatness); có bàn pretrained models. Future directions gồm đánh giá “where” model hoạt động thay vì chỉ “whether”, đánh giá training data, và tách cải thiện OOD thật với cải thiện ID chung. Vì survey đã nêu nhiều gap tổng quát, đề tài phải thu hẹp domain/shift/model/decision metric. [arXiv full paper](https://arxiv.org/html/2403.01874)
+
+### Calibration under dataset shift — full HTML và appendix đọc
+Paper dùng 8 tasks/datasets: Living17, Entity30, CameLyon, CXR, RETINA, EMBED, iCam, DomainNet; gồm population/geographic, scanner, prevalence, staining và modality shifts. So sánh ResNet18/50, EfficientNet, MobileNet, ViT-Base, ConvNeXt-tiny và model fine-tuned từ foundation models; metrics gồm ECE và Brier score. Kết quả gồm: entropy regularization + label smoothing cho raw calibration tốt; semantic-OOD exposure giúp shifted calibration ở calibrator đơn; trong ensembles exposure có thể làm calibration kém đi; calibration trước ensemble giúp shifted calibration nhưng có thể giảm ID calibration; foundation fine-tuning nhìn chung tốt hơn. Paper là benchmark study/guideline, không phải một universal algorithm. Vì nó đã bao phủ rộng, câu hỏi chung về calibration under shift không còn gap đủ hẹp. [arXiv full paper/appendix](https://arxiv.org/html/2507.07780) · [TMLR record](https://openreview.net/forum?id=KXlDoJb6ms)
+
+### LAION-C — methods, results và datasheet đọc toàn văn
+Paper lấy 4.368 ảnh từ ImageNet validation, gom thành 16 superclasses; 6 synthetic distortions × 5 severities tạo 131.040 ảnh. Đánh giá 58 vision models và một phần MLLMs; nghiên cứu psychophysics có 11.400 trials. LAION-C hướng đến corruption mới vì blur/noise thông thường có thể đã xuất hiện trong web-scale pretraining. Hạn chế do datasheet nêu: subset ImageNet validation, coarse superclasses để phù hợp human evaluation, không đại diện toàn ImageNet fine-grained classes. Bài đo classification accuracy và human-model error consistency, không phải calibration. Synthetic corruption không đại diện đầy đủ real-world natural shift. [arXiv full paper](https://arxiv.org/html/2506.16950) · [ICML 2025 proceedings](https://proceedings.mlr.press/v267/li25x.html)
+
+### ViT on the Edge survey — full HTML đọc
+Survey phân loại pruning, knowledge distillation, quantization, software tools, latency/power/energy/resource metrics và hardware acceleration. Future directions gồm SW-HW co-design, NAS cho compression, sparsity/mixed precision accelerators, automated edge-aware compression, benchmark, real-world case studies, model-to-edge integration và robustness across modalities. Do đó “nén ViT để chạy edge” nói chung không đủ mới. Trade-off cụ thể cần đối chiếu paper sau survey và đo trên hardware thật nếu claim liên quan runtime/energy. [arXiv full paper](https://arxiv.org/html/2503.02891) · [Neurocomputing DOI](https://doi.org/10.1016/j.neucom.2025.130417)
+
+### Medium 2024 — toàn trang đọc, nguồn phụ
+Bài Medium là visual tour CNN architecture, hữu ích cho timeline và lần theo reference. Câu mở đầu cho rằng trước CNN, chuẩn là flatten pixel qua feed-forward network đơn giản hóa lịch sử vì feature engineering + classifiers cổ điển cũng là một nhánh quan trọng. Mốc 1989 nên mô tả là một CNN sớm của LeCun; LeNet-5/document recognition được trình bày rộng trong paper 1998. Medium không làm evidence cho lịch sử hoặc novelty nếu chưa truy paper gốc. [Medium article](https://medium.com/data-science/the-history-of-convolutional-neural-networks-for-image-classification-1989-today-5ea8a5c5fe20)
+
+## 9. Trạng thái sau khi đọc toàn bộ nguồn đã liệt kê
+
+- **Đã đọc toàn văn:** NIST 1960; Lowe SIFT 2004; LeCun 1998; AlexNet 2012; ViT 2021; DINOv2; OOD evaluation survey; calibration under shift + appendix; LAION-C + datasheet; ViT-edge survey; arXiv:1907.02821; Medium article.
+- **Chỉ record/abstract:** annotated bibliography 1955–1979 từ ScienceDirect; không rút kết luận thuật toán chi tiết từ nguồn này.
+- **Correction:** arXiv:1907.02821 đã bị ghi nhầm là survey image retrieval trong bản đầu; đã sửa thành paper near-duplicate detection.
+- **Gap status:** calibration dưới shift nói chung đã được TMLR 2025 khảo sát sâu. Khe calibration trên LAION-C mới là hypothesis sau khi so hai protocol, cần citation chase 2025–2026 trước khi giữ.
+- **Chưa xong:** systematic citation chasing đến 24/12/2026; xác minh venue cho mọi preprint; lấy full text bibliography 1955–1979; kiểm tra code/data và tái lập. CoChat scholarly connector cần reauthentication nên chưa dùng được.
