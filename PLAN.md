@@ -1,7 +1,7 @@
 <!-- trustmebro -->
 # Từ ảnh số đến phân loại ảnh hiện đại — Kế hoạch tìm câu hỏi nghiên cứu
 
-**Bản nháp v3 · 24/12/2026 · Chờ duyệt từng phần.** Lịch theo mốc công việc. Chưa chọn đề tài, bộ dữ liệu hay mô hình.
+**Bản v3 · 24/12/2026 · Đã duyệt phạm vi D1 và D2.** Lịch theo mốc công việc. Chưa chọn đề tài, bộ dữ liệu hay mô hình.
 
 **Mục tiêu** là giải thích vì sao cách máy tính phân loại ảnh thay đổi theo thời gian, rồi chọn một hạn chế có giá trị thực tế, có bằng chứng và có cách kiểm tra. Kết quả hợp lệ có thể là chưa đủ căn cứ chọn đề tài.
 
@@ -11,8 +11,8 @@ Bắt đầu bằng câu hỏi “Máy tính nhận ra một chữ số bằng c
 
 | Mốc duyệt | Câu hỏi bạn cần quyết định | Sản phẩm để kiểm khi thực hiện | Trạng thái |
 |---|---|---|---|
-| [D1](#2-d1--xác-định-đối-tượng-và-thử-quy-trình-đọc) | Phạm vi nào đủ để kể lịch sử và so phương pháp công bằng? | Quy tắc chọn bài và ba phiếu đọc thử | Chờ duyệt |
-| [D2](#3-d2--từ-số-hóa-ảnh-tới-phân-loại) | Đâu là bước chuyển từ xử lý pixel sang gán nhãn? | Lịch sử có dữ liệu, thuật toán và nguồn gốc từng mốc | Chờ duyệt |
+| [D1](#2-d1--xác-định-đối-tượng-và-thử-quy-trình-đọc) | Phạm vi nào đủ để kể lịch sử và so phương pháp công bằng? | Quy tắc chọn bài và ba phiếu đọc thử | Đã duyệt |
+| [D2](#3-d2--từ-số-hóa-ảnh-tới-phân-loại) | Đâu là bước chuyển từ xử lý pixel sang gán nhãn? | Lịch sử có dữ liệu, thuật toán và nguồn gốc từng mốc | Đã duyệt |
 | [D3](#4-d3--vì-sao-dùng-cnn-và-điều-gì-thay-đổi-sau-đó) | Vì sao CNN hữu ích, các hướng sau CNN thay đổi điều gì? | Bảng đối chứng và phần giải thích cơ chế | Chờ duyệt |
 | [D4](#5-d4--tìm-công-trình-có-thể-bác-bỏ-từng-khoảng-trống) | Hạn chế nào còn tồn tại sau khi tìm cả nghiên cứu phản bác? | Hồ sơ ứng viên, bảng tiền lệ và lý do giữ hoặc loại | Chờ duyệt |
 | [D5](#6-d5--viết-đề-cương-trước-khi-làm-thí-nghiệm) | Có đáng đầu tư thí nghiệm không? | Đề cương kiểm chứng hoặc kết luận tạm dừng | Chờ duyệt |
@@ -207,4 +207,4 @@ Hoàn thành `research/proposal.md` cho hướng được chọn. Nếu chưa c�
 - D1 tạo phần phạm vi, phương pháp tìm kiếm và danh mục nguồn. Đối chiếu số bản ghi tìm thấy, trùng, loại, chưa lấy được toàn văn và giữ lại.
 - D2–D3 tạo phần lịch sử, so sánh và giới hạn. Mỗi số liệu trong báo cáo phải lần lại được tới một hàng bằng chứng và bảng gốc.
 - D4 tạo phần nghiên cứu liên quan, phản chứng và lý do chọn câu hỏi. D5 tạo phần phương pháp đề xuất nếu đủ căn cứ.
-- Khi thay đổi phạm vi sau duyệt, ghi ngày, lý do, phần bị ảnh hưởng và truy vấn phải chạy lại. Quyết định đã duyệt hiện chưa có.
+- Khi thay đổi phạm vi sau duyệt, ghi ngày, lý do, phần bị ảnh hưởng và truy vấn phải chạy lại. Ngày 24/12/2026 đã duyệt D1 và D2. Có yêu cầu truy cứu gap sơ bộ. Theo dõi kết quả ở [ROADMAP.md](ROADMAP.md).
