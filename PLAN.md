@@ -34,7 +34,7 @@ A unit is one static image with a specified boundary and one target label from a
 
 ### D1.3 · Initial reading set
 
-The completed D1/D2 ledger covers nine full-text versions and 119 pages: Kirsch et al. 1957; Bledsoe and Browning 1959; Cover and Hart 1967; Fukushima 1979 and 1980; LeCun et al. 1989 and 1998; Csurka et al. 2004; Deng et al. 2009. P04a and the Japanese 1979 journal full text are not counted because only citation/library records were checked. See [protocol](research/protocol.md), [source notes](research/origins.md), [digits](research/digits.md), [datasets](research/datasets.md), and [evidence.csv](research/evidence.csv).
+The completed D1/D2 ledger covers nine full-text versions and 119 pages: Kirsch et al. 1957; Bledsoe and Browning 1959; Cover and Hart 1967; Fukushima 1979 and 1980; LeCun et al. 1989 and 1998; Csurka et al. 2004; Deng et al. 2009. P04a and the Japanese 1979 journal full text are not counted because only citation/library records were checked. See [protocol](notes/review-protocol.md), [source notes](topics/01_image_processing_and_recognition/origins.md), [digits](topics/01_image_processing_and_recognition/digits.md), [datasets](topics/02_datasets_and_evaluation/datasets.md), and [evidence.csv](notes/evidence.csv).
 
 ## 3. D2 · From image digitization to classification
 
@@ -80,7 +80,7 @@ DINOv2 Table 1 shows one training change moving k-NN by +0.9 points and linear e
 
 Search transferability/model-selection regret, few-shot backbone selection, worst-class and worst-group selection, validation ties, small-group estimation, calibration under shift, and recent evaluators. Seek counterevidence: metrics may rank differently yet choose the same best model, and gaps may be smaller than sampling variability. A public model mismatch must be described as a generalization test, not an exact replication.
 
-Current preliminary candidate G1 and data limitations are documented in [research/gaps.md](research/gaps.md). D4 remains open. Search results are discovery leads, not proof of novelty.
+Current preliminary candidate G1 and data limitations are documented in [topics/03_model_selection_and_research_gaps/gaps.md](topics/03_model_selection_and_research_gaps/gaps.md). D4 remains open. Search results are discovery leads, not proof of novelty.
 
 ### Candidate decision table
 
@@ -95,7 +95,7 @@ Compare all candidates against the same table. Transfer at most one to D5; expla
 
 ## 6. D5 · Proposal before experiments
 
-Create `research/proposal.md` for the selected direction. If none passes D4, record a stop decision and missing sources in `research/gaps.md`.
+Create `topics/03_model_selection_and_research_gaps/proposal.md` for the selected direction. If none passes D4, record a stop decision and missing sources in `topics/03_model_selection_and_research_gaps/gaps.md`.
 
 | Item | Approval condition |
 |---|---|

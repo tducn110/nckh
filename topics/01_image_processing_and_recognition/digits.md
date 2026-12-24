@@ -79,18 +79,6 @@ P03 p. 544 cites Fukushima when motivating preservation of relative position. Th
 
 This is a **search direction**, not a novelty claim. Search selective prediction, handwriting segmentation failures, and distribution shift. Lower its priority if a same-condition comparison exists or realistic crop errors cannot be generated.
 
-## Additional source-search log
+## Search history
 
-On 24 December 2026, opened P03 and P04 PDFs, then traced P04 reference 1 and its bibliography. Web search used default ranking with no date restriction. Result counts below are returned rows from short searches and can overlap. Only checked full texts and bibliographic records are treated as sources.
-
-| ID | Query | Results | Outcome |
-|---|---|---:|---|
-| SD1 | `site:ijcai.org Fukushima 1979 self organization position invariant 291` | 6 | P04b, official IJCAI PDF |
-| SD2 | `"MBE78-109" 福島 位置 1979 神経回路` | 8 | P04a citation only |
-| SD3 | `site:direct.mit.edu Backpropagation Applied to Handwritten Zip Code Recognition doi 541` | 5 | P03 DOI checked through MIT Press redirect; read the linked scan |
-| SD4 | `site:link.springer.com Fukushima 1980 Neocognitron 193` | 12 | P04 matched by DOI and Crossref |
-| SD5 | `福島邦彦 位置ずれに影響されない パターン認識 神経回路 1979 研究会 MBE 109` | 11 | IEICE and NDL records checked separately from P04a |
-| SD6 | `福島邦彦 "MBE78-109" 自己組織化 位置ずれ 福島 1979 ネオコグニトロン pdf` | 8 | No new original technical report found |
-| SD7 | `"MBE78-109" ネオコグニトロン site:ieice.org OR site:ndlsearch.ndl.go.jp OR site:cir.nii.ac.jp` | 0 | No tool results |
-
-The MIT Press P03 print link returned HTTP 403; Crossref query for P03 returned 429. The 11-page scan opened fully. P04 was read in full from Princeton (10 pages), and P04b from IJCAI (3 pages). No experiment was rerun.
+The discovery queries and retrieval notes for this source are consolidated in the [search log](../../logs/source-search-history.md).

@@ -1,6 +1,6 @@
 # From optical signals to character labels
 
-**D1.3, D2.1–D2.3 · 24 December 2026.** Both complete scans were read, including figures, tables, and discussion. IDs P01 and P02 follow the [plan](../PLAN.md). Recalculations and interpretation are separated from values printed by the authors.
+**D1.3, D2.1–D2.3 · 24 December 2026.** Both complete scans were read, including figures, tables, and discussion. IDs P01 and P02 follow the [plan](../../PLAN.md). Recalculations and interpretation are separated from values printed by the authors.
 
 **When did a machine begin to classify?** Look for where class names enter. In P01, a bit means only that a sampled location was dark enough. In P02, a one in the column for I means that the machine has seen that sensor-state combination in a training example labelled I. At prediction time, it accumulates evidence for each class and chooses the largest score. P02 is supervised learning. These are two illustrative milestones, not sufficient evidence for a “first” claim.
 
@@ -87,14 +87,6 @@ The change from points to pairs changes the spatial relation the table can retai
 
 When comparing representations, does the result change if the same number of training images is spread over more writers? Hold per-class image count, table capacity, and a writer-disjoint test set constant. Vary the number of writers supplying training samples; record accuracy, ties, and class saturation. Without writer IDs this cannot be checked. This is a methodological hypothesis, not a novelty claim; inspect writer-disjoint recognition and lookup-based models first.
 
-## Search log
+## Search history
 
-24 December 2026. The two papers were selected under D1.3, with no year limit. All 9/9 and 8/8 pages were read from rendered PDF pages. Figure 5 of P01 and Figure 1 of P02 were enlarged to check cells. Web search identified sources; result counts were not treated as statistical samples.
-
-| Search | Route | Kept result |
-|---|---|---|
-| OR1 | Opened the two PDFs and NIST record linked in the plan | Two papers; NIST is metadata cross-check |
-| OR2 | `"Experiments" "pictorial information" Kirsch 1957 DOI ACM` | P01, DOI checked against Crossref and printed title |
-| OR3 | `"Pattern recognition and reading by machine" Bledsoe Browning DOI 1959 ACM` | P02, DOI checked against Crossref, title, authors, and pages |
-
-Index records are not separate papers. No experiment was rerun. Page numbers refer to printed pagination; PDF links point to those scanned pages.
+The discovery queries and retrieval notes for this source are consolidated in the [search log](../../logs/source-search-history.md).

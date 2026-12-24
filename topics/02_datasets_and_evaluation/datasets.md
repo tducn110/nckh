@@ -31,15 +31,6 @@ The pipeline detects local points, computes descriptors, quantizes them into a v
 
 Deng et al., [“ImageNet: A Large-Scale Hierarchical Image Database”](https://vision.stanford.edu/documents/ImageNet_CVPR2009.pdf), CVPR 2009, 8 pages. The database organizes web images by WordNet concepts and uses human verification for object presence. The paper's retrieval filtering and hierarchical concept experiments use different protocols. In §4.1, filtering changes the retrieval database before ROC comparison. In §4.2, descendant evidence supports parent concepts and is scored by AUC. Neither should be relabelled generic multiclass accuracy.
 
-## Search log
+## Search history
 
-24 December 2026. Full texts were opened through the links above; P05–P08 comprise 7 + 16 + 8 + 47 pages. The table and figure checks use printed pagination. Search-result counts were not preserved for every discovery query, so they remain unknown. Counts of search rows do not establish coverage.
-
-| ID | Search route | Result |
-|---|---|---|
-| SC1 | Cover–Hart title and journal metadata | P05 full text and theory example checked |
-| SC2 | Bag-of-keypoints title / ECCV workshop source | P06 full text, tables, and confusion values checked |
-| SC3 | ImageNet database title / CVPR source | P07 full text and separate protocols checked |
-| SC4 | LeCun 1998 / MNIST source | P08 full text, split description, and results checked |
-
-The review is selective. It does not claim that every dataset, descriptor, or benchmark from this period has been covered.
+The discovery queries and retrieval notes for this source are consolidated in the [search log](../../logs/source-search-history.md).
