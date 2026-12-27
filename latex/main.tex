@@ -1,116 +1,725 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=25mm]{geometry}
+% !TEX program = xelatex
+% ==============================================================================
+% NCKH MASTER RESEARCH GAP & ENTRY PATHWAYS REPORT (ENGLISH EDITION)
+% Comprehensive, self-contained XeLaTeX book compiling D1-D4 audits (P01-P52),
+% local Dec 26 k-NN compression track (XG01-XG05), EGM Goldfish review, and
+% four actionable Pilot-0 research entry pathways.
+% Engine: XeLaTeX | Encoding: UTF-8
+% ==============================================================================
+\documentclass[11pt,a4paper,oneside]{report}
+
 \usepackage{fontspec}
-\setmainfont{TeX Gyre Pagella}
-\usepackage{microtype,booktabs,longtable,hyperref,xurl,enumitem}
-\setlist{nosep}
-\hypersetup{colorlinks=true,urlcolor=blue}
-\title{From Digital Images to Image Classification\\\large Evidence Review and Preliminary Research Gap}
-\author{Research notes}
-\date{24 December 2026}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}[Scale=0.86]
+
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+
+\usepackage[a4paper, top=2.1cm, bottom=2.1cm, left=2.0cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.14}
+\setlength{\parskip}{4.5pt plus 1.5pt minus 1pt}
+\setlength{\parindent}{0pt}
+\emergencystretch=3em
+\hfuzz=2pt
+\widowpenalty=10000
+\clubpenalty=10000
+
+\usepackage[final, protrusion=true]{microtype}
+\usepackage{xurl}
+\urlstyle{tt}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs, tabularx, longtable, array, multirow, caption}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=1.5em}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{1B1A1A}
+\definecolor{muted}{HTML}{595553}
+\definecolor{primary}{HTML}{0F2942}
+\definecolor{secondary}{HTML}{1E40AF}
+\definecolor{accent}{HTML}{B90E12}
+\definecolor{lightbg}{HTML}{F8FAFC}
+\definecolor{warmbg}{HTML}{FAF6F5}
+\definecolor{bordercolor}{HTML}{D8D1CE}
+\definecolor{okgreen}{HTML}{166534}
+\definecolor{okbg}{HTML}{F0FDF4}
+\definecolor{warnbg}{HTML}{FEF2F2}
+
+\usepackage[colorlinks=true,
+            linkcolor=secondary,
+            citecolor=secondary,
+            urlcolor=secondary,
+            bookmarks=true,
+            bookmarksnumbered=true,
+            pdftitle={Labelled Image Classification: Complete Research Gap Audit and Entry Pathways},
+            pdfauthor={tducn, Tony, and Ân}]{hyperref}
+
+\usepackage{truncate}
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\addtolength{\topmargin}{-3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}\textit{\truncate{0.62\textwidth}{\nouppercase{\leftmark}}}}
+\fancyhead[R]{\small\color{primary}\textbf{NCKH Research Report (EN)}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]
+  {\normalfont\Large\bfseries\color{primary}}
+  {\color{accent}Chapter \thechapter\;\textbar\;}
+  {0.3em}
+  {}
+  [\vspace{3pt}\color{bordercolor}\titlerule]
+\titlespacing*{\chapter}{0pt}{4pt}{11pt}
+
+\titleformat{\section}{\normalfont\large\bfseries\color{secondary}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+
+\usepackage[most]{tcolorbox}
+\newtcolorbox{summarybox}[1][]{
+  colback=lightbg, colframe=primary, coltitle=white, fonttitle=\bfseries,
+  title={#1}, boxrule=0.8pt, arc=2mm,
+  left=3.5mm, right=3.5mm, top=2.5mm, bottom=2.5mm,
+  before skip=6pt, after skip=7pt, breakable
+}
+\newtcolorbox{statusbox}[1][]{
+  colback=warnbg, colframe=accent, coltitle=white, fonttitle=\bfseries,
+  title={#1}, boxrule=0.8pt, arc=2mm,
+  left=3.5mm, right=3.5mm, top=2.5mm, bottom=2.5mm,
+  before skip=6pt, after skip=7pt, breakable
+}
+\newtcolorbox{sourcebox}[1][]{
+  colback=warmbg, colframe=bordercolor, coltitle=ink, fonttitle=\bfseries\small,
+  title={#1}, boxrule=0.7pt, arc=1.5mm,
+  left=3mm, right=3mm, top=2mm, bottom=2mm,
+  before skip=5pt, after skip=6pt, breakable
+}
+
+\newcommand{\repo}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\tagok}{\textcolor{okgreen}{\textbf{[Done]}}}
+\newcommand{\tagopen}{\textcolor{accent}{\textbf{[Open]}}}
+\newcommand{\tagwait}{\textcolor{secondary}{\textbf{[Pending approval]}}}
+\newcommand{\tagdef}{\textcolor{muted}{\textbf{[Deferred]}}}
+
 \begin{document}
-\maketitle
-\begin{abstract}
-This report traces digital image acquisition, early labelled pattern recognition, and convolutional networks that learned image features from examples. It synthesizes nine full-text primary sources, records comparison limits, and evaluates a preliminary question about selecting pretrained feature extractors when validation data per class are scarce. The candidate concerns worst-class recall and validation ties. Evidence warrants further review but does not establish novelty. No new model experiment was run.
-\end{abstract}
-\section{Scope and method}
-The unit is a static image with one target label from a specified class set. Multilabel prediction, localization, segmentation, retrieval, clustering and detection are related tasks but do not share the same output or metric. A rejection system must report both coverage and error among accepted cases.
 
-Nine full texts were read, including relevant figures and appendices: Kirsch et al. (1957 proceedings), Bledsoe and Browning (1959), Cover and Hart (1967), Fukushima (1979 and 1980), LeCun et al. (1989 and 1998), Csurka et al. (2004), and Deng et al. (2009). The review follows mechanisms from digitization and lookup-based recognition to nearest neighbours, hand-designed descriptors and learned convolutional features. It distinguishes reported values, arithmetic recomputed from printed values, and interpretation. Publication year is not assumed to be experiment year. This is selective evidence review, not exhaustive or systematic coverage of 1950--2026.
-\section{From a physical image to pixels}
-Kirsch et al. describe a rotating-drum scanner connected to SEAC. The scan spacing and image width yield a 176 by 176 binary array. At one bit per pixel this is 30,976 bits, or 704 words of 44 bits. Programs count dark pixels, trace connected regions, recenter patterns and extract boundaries with a local 3 by 3 operation. Storage pressure led to horizontal compression in one region-counting procedure, making the area approximate.
+% ==============================================================================
+% COVER PAGE
+% ==============================================================================
+\begin{titlepage}
+  \vspace*{1.0cm}
+  {\small\bfseries\color{accent}\texttt{MASTER RESEARCH SYNTHESIS \quad|\quad REPOSITORY: nckh \quad|\quad ENGLISH EDITION}}\\[10pt]
+  {\Huge\bfseries\color{primary} Labelled Image Classification:\\[4pt] Research Gap Audit \& Entry Pathways}\\[12pt]
+  {\large\color{secondary} From Early Digitization and Model Comparisons to Verified 2025--2026 Research Gaps and Actionable Pilot-0 Protocols}\\[20pt]
+  \color{bordercolor}\hrule height 1.2pt
+  \color{ink}
+  \vspace{16pt}
 
-In their area example, a radiating shape and a closed loop each produce value 142. If a later classifier receives only that scalar, it cannot distinguish them. Information may be lost during scanning, compression or feature aggregation. The paper does not isolate these causes. These routines process and measure images. They are not a modern supervised classification benchmark.
-\section{Labelled recognition before CNN backpropagation}
-Bledsoe and Browning's 1959 system is supervised. An operator teaches the machine labelled character patterns. A 10 by 15 photomosaic is grouped into sensor pairs, each with one of four states. The system records states observed for each learned character and scores novel characters from matches.
+  \begin{summarybox}[Purpose and Scope of This Master Report]
+  This self-contained volume consolidates the entire research record of the \texttt{nckh} repository for team members (\textbf{tducn}, \textbf{Tony}, \textbf{Ân}) and academic advisors. It integrates:
+  \begin{enumerate}
+    \item Historical foundations from physical image digitization to convolutional pipelines (\texttt{D1}--\texttt{D2}, 9 full texts, 119 pages).
+    \item Verified primary-table model comparisons (\texttt{D3.1}--\texttt{D3.4}, audited directly from arXiv PDFs in \texttt{S27}).
+    \item A unified, strictly tier-separated Research Gap Audit covering all \textbf{15 candidates} across three governance tiers (\texttt{G1}--\texttt{G8}, historical seeds \texttt{H1}--\texttt{H2}, and the Dec 26 k-NN compression track \texttt{XG01}--\texttt{XG05}).
+    \item \textbf{Four concrete, falsifiable Pilot-0 entry pathways}, a mutually exclusive team/advisor decision tree, and the findings of an independent 3-agent EGM Goldfish adversarial review.
+  \end{enumerate}
+  \end{summarybox}
 
-The effect of grouping changes with pooling. When five alphabets are learned separately, moving from single sensors to pairs reduces recognition from 56.12\% to 54.01\%, a 2.11-point drop. When alphabets are learned jointly, recognition rises from 46.42\% to 67.63\%, a 21.21-point gain. The theoretical lookup-table storage is 10,800 bits either way, so storage alone does not explain the direction change. Writer-level splits and per-example results are insufficient to establish generalization to unseen writers. The 94.32\% result uses word context and position correction, so it is excluded from isolated-character comparisons.
+  \vspace{12pt}
+  \small
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{L{4.2cm} L{11.9cm}}
+    \toprule
+    \textbf{Project Metric} & \textbf{Verified Value (as of 27 December 2026)} \\
+    \midrule
+    Research team & \texttt{tducn}, Tony, and Ân \\
+    Research phase status & \texttt{D1}--\texttt{D2} complete (1st pass); \texttt{D3.1}--\texttt{D3.4} primary tables verified (remaining D3 checks open); \texttt{D4} arXiv audit complete (\textbf{Gate D4.5 human sign-off open}); \texttt{D5} not started \\
+    Verified evidence ledger & \textbf{63 rows} (\texttt{P01-C1}--\texttt{P52-C1}) in \repo{notes/evidence.csv} + \textbf{25+3 local rows} (\texttt{E01}--\texttt{E25}, \texttt{N01}--\texttt{N03}) in \repo{tasks/task2612*} \\
+    Search log coverage & \texttt{OR1}--\texttt{OR3}, \texttt{SD1}--\texttt{SD7}, \texttt{SC1}--\texttt{SC4}, \texttt{S1}--\texttt{S27} (2 inaccessible OpenReview PDFs logged as \texttt{O1}--\texttt{O2}) \\
+    Independent audit & Automated 3-agent EGM Goldfish adversarial review completed \& resolved; human 2nd-reader sign-off open in \repo{.tmb/DELEGATES.md} \\
+    Experiments executed & \textbf{0} (zero GPU/CPU model runs prior to formal \texttt{D5} approval) \\
+    Parallel editions & English (\repo{latex/main.pdf}) and Vietnamese (\repo{latex/main_vi.pdf}) \\
+    \bottomrule
+  \end{tabular}
 
-Cover and Hart give a nearest-neighbour result under specified assumptions. In a constructed two-class example, Bayes error is 1/4 and asymptotic 1-nearest-neighbour error is 1/3. This is a limiting theoretical statement, not a finite image benchmark prediction.
-\section{Neocognitron and learned image features}
-Fukushima's 1979 IJCAI paper already uses the name Neocognitron and describes alternating S and C layers. The 1980 journal paper expands the mechanism and simulations. S cells respond to local patterns. C cells combine nearby responses so an activation can move with a shifted feature. Five base digit patterns are presented 20 times each, for 100 presentations. This is not a count of independent photos or unseen writers. The figures illustrate position tolerance without an accuracy denominator. The two papers share examples and research lineage, so they are not independent replications.
+  \vfill
+  \begin{flushleft}
+    {\small\color{muted} Source of truth: \repo{topics/}, \repo{notes/evidence.csv}, \repo{logs/source-search-history.md}, and \repo{.tmb/}. Compiled with XeLaTeX. Regenerate whenever repository records advance.}
+  \end{flushleft}
+\end{titlepage}
 
-LeCun et al. (1989) apply backpropagation to 9,298 segmented USPS numerals: 7,291 training and 2,007 test examples. The network has 64,660 connections but 9,760 free parameters because local filters share weights across positions. The paper prints 5.0\% test error. Recomputing 102/2,007 gives 5.082\%. Retain both values because the discrepancy cannot be resolved from the report. Near 1\% error on accepted inputs, the system rejects 12.1\%. Postal-code localization and digit segmentation were done before the network. This is not full-envelope reading.
+% ==============================================================================
+% TABLE OF CONTENTS
+% ==============================================================================
+\pagenumbering{roman}
+{\setlength{\parskip}{1.2pt}\small\tableofcontents}
+\clearpage
+\pagenumbering{arabic}
 
-A fully connected comparison reports 8.1\% test error, but depth and connectivity also differ. The difference cannot be attributed to weight sharing alone. Throughput exceeds 30 digits/s for the processor on normalized inputs, versus 10--12 digits/s for the acquisition pipeline.
+% ==============================================================================
+% CHAPTER 1: PROJECT SNAPSHOT, GOVERNANCE & NOTATION
+% ==============================================================================
+\chapter[Project Snapshot, Governance \& Notation]{Project Snapshot, Governance Tiers \& Notation}
 
-On MNIST, LeCun et al. (1998) report k-nearest-neighbour error decreasing from 5.0\% to 2.4\% with deskewing and a 20 by 20 nonzero-pixel frame. This changes preprocessing and representation as well as input to the classifier. LeNet-5 error falls from 0.95\% to about 0.8\% with affine augmentation. Figure 8 shows 82 errors among 10,000 test images, or 0.82\%. Architecture, data and evaluation must be examined together.
-\section{Hand-designed descriptors and image resources}
-Csurka et al. use local descriptors, a visual vocabulary, bag-of-keypoints counts and a classifier. With the same 1,000-word vocabulary, printed overall error falls from 28\% for Naive Bayes to 15\% for linear SVM. Phone recall falls from 70\% to 55\%, while phone-to-face confusion rises from 4\% to 34\%. Aggregate error can improve as one class gets worse. Values are rounded and source counts unavailable.
+This report examines a single unifying scientific spine across the supervised single-image classification pipeline: \textbf{where do aggregate accuracy metrics hide class-specific, shift-specific, or resource-specific decision failures, and which lightweight, auditable rule reliably prevents them?}
 
-Deng et al.'s ImageNet organizes web images using WordNet concepts and human verification. The reported resource has 3.2 million images across 5,247 synsets and 12 subtrees. Its paper uses distinct evaluation protocols. Filtering a retrieval database improves average ROC results but changes the database. A separate hierarchical evaluation uses descendant evidence to recognize parent concepts and reports AUC. These are not generic multiclass accuracy comparisons. Dataset construction and protocol are part of the evidence.
-\section{Evidence map}
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{longtable}{p{0.14\linewidth}p{0.22\linewidth}p{0.30\linewidth}p{0.24\linewidth}}
+\begin{figure}[h]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  node distance=5mm and 5.5mm,
+  box/.style={rectangle, rounded corners=2mm, draw=primary, fill=lightbg,
+              text width=2.85cm, align=center, font=\footnotesize, minimum height=1.25cm},
+  done/.style={box, draw=okgreen, fill=okbg},
+  part/.style={box, draw=secondary, fill=lightbg},
+  open/.style={box, draw=accent, fill=warnbg},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, color=primary}
+]
+  \node[done] (d1) {\textbf{D1 · Scope}\\Protocol \& ledger\\\textit{Complete (1st pass)}};
+  \node[done, right=of d1] (d2) {\textbf{D2 · Foundations}\\P01--P08 (119 pp.)\\\textit{Complete (1st pass)}};
+  \node[part, right=of d2] (d3) {\textbf{D3 · Comparisons}\\D3.1--D3.4 verified\\\textit{Rest of D3 open}};
+  \node[part, right=of d3] (d4) {\textbf{D4 · Gap Audit}\\S1--S27 + EGM\\\textit{D4.5 human gate open}};
+  \node[open, right=of d4] (d5) {\textbf{D5 · Proposal}\\Locked protocol\\\textit{Not started (0 runs)}};
+
+  \draw[arr] (d1) -- (d2);
+  \draw[arr] (d2) -- (d3);
+  \draw[arr] (d3) -- (d4);
+  \draw[arr] (d4) -- (d5);
+\end{tikzpicture}%
+}
+\caption{Five-phase research sequence defined in \repo{.tmb/PLAN.md} and verified state as of 27 December 2026.}
+\end{figure}
+
+\section{Common Pipeline Spine and Three Governance Tiers}
+
+The four actionable research entry pathways derived in Chapters~5--6 map onto four distinct decision points of an image-classification system:
+
+\begin{figure}[h]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  node distance=6mm and 7mm,
+  stage/.style={rectangle, rounded corners=2mm, draw=secondary, fill=lightbg,
+                text width=3.4cm, align=center, font=\footnotesize, minimum height=1.45cm},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, color=primary}
+]
+  \node[stage] (s1) {\textbf{Stage 1: Selection}\\Frozen backbone choice under scarce labels\\\textit{Pathway A (\texttt{G1} · Tier 1)}};
+  \node[stage, right=of s1] (s2) {\textbf{Stage 2: Safety}\\Selective abstention \& class-tail conformal sets\\\textit{Pathway B (\texttt{G6} · Tier 2)}};
+  \node[stage, right=of s2] (s3) {\textbf{Stage 3: Online Shift}\\Unlabeled Adapt-vs-Keep gating in VLM-TTA\\\textit{Pathway C (\texttt{G7} · Tier 2)}};
+  \node[stage, right=of s3] (s4) {\textbf{Stage 4: Compression}\\Constrained k-NN bank \& active verification\\\textit{Pathway D (\texttt{XG01} · Tier 3)}};
+
+  \draw[arr] (s1) -- (s2);
+  \draw[arr] (s2) -- (s3);
+  \draw[arr] (s3) -- (s4);
+\end{tikzpicture}%
+}
+\caption{How the four active research entry pathways connect along one shared image-classification pipeline.}
+\end{figure}
+
+Per \repo{.tmb/PLAN.md} (§1, §5, §7), candidates are partitioned into \textbf{three strictly separated governance tiers} so exploratory expansion never silently overrides approved project scope:
+\begin{itemize}
+  \item \textbf{Tier 1 --- In-Scope Repository Core (\texttt{G1}--\texttt{G5}, historical seeds \texttt{H1}--\texttt{H2}):} Inside the currently approved \texttt{D1}--\texttt{D4} repository boundary; requires no \texttt{PLAN.md} §7 scope-expansion vote.
+  \item \textbf{Tier 2 --- Proposed 2025--2026 Frontier Expansion (\texttt{G6}--\texttt{G8}):} Strictly anchored in image processing and image classification (excluding object detection, segmentation, video, and non-vision tasks), but \textbf{blocked on explicit \texttt{PLAN.md} §7 sign-off} before entering \texttt{D5}.
+  \item \textbf{Tier 3 --- Local Dec 26 k-NN Compression Track (\texttt{XG01}--\texttt{XG05}):} Exploratory local work (\repo{tasks/task2612*}); \textbf{out-of-ledger and deferred} until missing experiment files (\texttt{runs.csv}, \texttt{X1\_X2.html}) are recovered, verified rows are promoted into \repo{notes/evidence.csv}, and unread OpenReview prior art (\texttt{O2}) is audited.
+\end{itemize}
+
+\begin{statusbox}[Uniform Pre-D5 Execution Gate \& Verification Honesty]
+Every pathway follows the exact same five-step governance sequence:
+\textbf{(1) Zero-GPU Checks \& Human 2nd Reader $\to$ (2) Select $\le 1$ Pathway (+ \texttt{PLAN.md} §7 Sign-Off if Tier 2/3) $\to$ (3) Lock \texttt{D5} Proposal (\texttt{proposal.md}) $\to$ (4) Pilot-0 Falsification Run $\to$ (5) Full Study or Stop.}
+Zero GPU or CPU model experiments have been executed. All \texttt{S21}--\texttt{S27} audits (\texttt{P16}--\texttt{P52}) are \textbf{single-reviewer screened} plus an automated 3-agent EGM Goldfish adversarial review (Chapter~7); independent human second-reader verification (\texttt{tducn}, Tony, or Ân) remains open in \repo{.tmb/DELEGATES.md}.
+\end{statusbox}
+
+\section{Notation, Epistemic Provenance Tags, and Acronym Glossary}
+
+To ensure zero ambiguity across English and Vietnamese editions, Table~\ref{tab:glossary} standardizes all epistemic provenance tags, acronyms, and disambiguated mathematical symbols used throughout this report.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{L{3.1cm} L{12.8cm}}
 \toprule
-Source & Mechanism & Evidence & Limit \\
+\textbf{Term / Symbol} & \textbf{Exact Definition in This Report} \\
 \midrule
-Kirsch, 1957 & Scanning and hand-coded operations & 176 by 176 binary image; count, trace, recenter and boundary extraction & Processing, not supervised classification \\
-Bledsoe--Browning, 1959 & Labelled sensor-state lookup and scoring & Grouping effect reverses when alphabets are trained separately versus jointly & Writer-level generalization unestablished \\
-Cover--Hart, 1967 & Nearest-neighbour theory & Bayes error 1/4; asymptotic 1-NN error 1/3 in a constructed case & Mathematical assumptions; no image experiment \\
-Fukushima, 1979--80 & Self-organizing hierarchical S/C network & Position-shift response illustrated on selected digits & Shared examples; no independent test denominator \\
-LeCun et al., 1989 & Backpropagation with shared local weights & 102/2,007 errors; 12.1\% rejection near 1\% accepted-case error & Digits already segmented; threshold informed by test results \\
-LeCun et al., 1998 & LeNet-5 and MNIST comparisons & Preprocessing changes k-NN error; augmentation changes LeNet error & Separate pipelines and protocols \\
-Csurka et al., 2004 & Bag of keypoints and classifiers & Overall error and phone recall move in opposite directions & Rounded metrics; no source confusion counts \\
-Deng et al., 2009 & Hierarchical image resource and concept evaluation & 3.2 million-image resource; hierarchy-aware tests & Protocols differ; not every result is classification \\
+\endhead
+\textbf{[Reported]} & Value or claim printed by paper authors in an inspected primary source, traced to page/table/figure. \\
+\textbf{[Recalculated]} & Value independently recomputed from printed counts or public CSVs (e.g., \texttt{102/2,007 = 5.082\%}; \texttt{vibes-ties.csv}). \\
+\textbf{[Audited]} & Direct verification of full-text PDFs, publisher records, repository git trees, or source code (\texttt{SubpopBench}, \texttt{vibes-fsl}). \\
+\textbf{[Open/Unverified]} & Inaccessible full text (\texttt{O1}, \texttt{O2}), unmeasured variable, pending proceedings pagination, or pending human second-reader sign-off. \\
+\midrule
+\textbf{VLM / SSL / OOD} & Vision-Language Model (\texttt{CLIP}: softmax contrastive; \texttt{SigLIP}: pairwise sigmoid contrastive) / Self-Supervised Learning (\texttt{DINOv2}) / Out-of-Distribution. \\
+\textbf{WGA / ECE / pp} & Worst-Group Accuracy ($\uparrow$) / Expected Calibration Error ($\downarrow$, lower is better) / percentage points. \\
+\textbf{TTA / CP / APS} & Test-Time Adaptation / Conformal Prediction / Adaptive Prediction Sets (\textbf{RAPS}: Regularized APS; \textbf{Mondrian CP}: disjoint group/class-conditional CP). \\
+\textbf{LOO-CV} & Leave-One-Out Cross-Validation. \\
+\midrule
+$m_{\text{val}}$ vs $m_{\text{cal}}$ & Labelled validation images per class in Pathway~A (\texttt{G1}) vs labelled target calibration images per class in Pathway~B (\texttt{G6}). \\
+$N_{\text{resamp}},\, K,\, \alpha,\, \delta$ & Number of stratified validation resamples (distinct from recall $R_c$ and \texttt{ImageNet-R}); class count $K$; miscoverage or Type~I risk $\alpha$; prespecified practical threshold $\delta$ (pp). \\
+$R_c(f),\, \widehat{R}_c(f)$ & Test and validation per-class recall of classifier $f$ on true class $c$. \\
+$D(f),\, \tau,\, q,\, B$ & Pathway~D: max net recall drop $D(f) = \max_c [R_c(f_0) - R_c(f)]$ vs baseline $f_0$; allowed drop $\tau$ (pp); unique label budget $q$; serialized byte cap $B$. \\
+$A_G,\, S_G,\, M_G,\, \Delta S$ & Pathway~D: opportunity indicator $A_G \in \{0,1\}$ (feasible model exists in grid $G$), selection success $S_G \in \{0,1\}$ within $q$ labels, miss indicator $M_G = A_G - S_G$, and paired mean shift $\Delta S = \Delta A - \Delta M$ (\texttt{joint} minus \texttt{dim}). \\
 \bottomrule
+\caption{Standardized epistemic tags, acronyms, and disambiguated symbols across English and Vietnamese editions.}\label{tab:glossary}
 \end{longtable}
-\setlength{\tabcolsep}{6pt}
-\normalsize
-Labelled recognition predates CNNs. CNNs changed how local features could be represented and learned jointly with a task loss. Their later success also depended on data, compute, optimization and benchmarks.
-\section{Preliminary research gap}
-\subsection{Candidate question}
-When per-class validation data are scarce and the weakest class matters, under what conditions does choosing a pretrained feature extractor by worst-class recall improve worst-class recall on independent images, and when is the choice determined by tie-breaking? This is a model-selection question, not a novelty claim.
+\endgroup
 
-\subsection{One validation image per class}
-With exactly one validation image per class, each class recall is zero or one. If any class is wrong, minimum recall is zero. If all are correct, it is one. Thus maximizing minimum recall and then breaking ties by mean accuracy selects from the same winning set as maximizing mean accuracy directly. This identity needs no GPU experiment.
+\section{Repository Ownership Map}
 
-The question becomes nontrivial above one validation image per class. A worst-class rule may distinguish models, but ties and noisy validation scores can still determine the choice.
+\begingroup\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{L{5.5cm} L{10.4cm}}
+\toprule
+\textbf{Path (from repository root)} & \textbf{Role and Source-of-Truth Scope} \\
+\midrule
+\endhead
+\repo{README.md}, \repo{AGENTS.md} & Entry guide, Git/PR instructions, and workspace terminology/reading rules. \\
+\repo{.tmb/PLAN.md}, \repo{.tmb/ROADMAP.md} & Approved research scope/gates (\texttt{Deviations} logged) and evidence-linked state checklist. \\
+\repo{.tmb/DELEGATES.md}, \repo{.tmb/LAYOUT.md} & Team handoff claim table (\texttt{C1}--\texttt{C5}, \texttt{R1}--\texttt{R6}), Decision Card templates, and artifact ownership map. \\
+\repo{topics/01_image_processing_and_recognition/} & Historical synthesis (\texttt{review.md}), \texttt{P01}--\texttt{P02} (\texttt{origins.md}), and \texttt{P03}/\texttt{P04b}/\texttt{P04} (\texttt{digits.md}). \\
+\repo{topics/02_datasets_and_evaluation/datasets.md} & Evaluation protocol comparisons across USPS, MNIST, Bag of Keypoints, and ImageNet (\texttt{P05}--\texttt{P08}). \\
+\repo{topics/03_model_selection_and_research_gaps/} & Post-\texttt{S27} \texttt{research-pathways.md}, \texttt{gap-synthesis.md}, \texttt{gaps.md}, and \texttt{vibes-ties.csv}. \\
+\repo{notes/review-protocol.md}, \repo{notes/evidence.csv} & Scope rules, 9-paper D1--D2 reading ledger, and \textbf{63 verified evidence rows} (\texttt{P01-C1}--\texttt{P52-C1}). \\
+\repo{logs/source-search-history.md} & Consolidated retrieval log (\texttt{OR1}--\texttt{OR3}, \texttt{SD1}--\texttt{SD7}, \texttt{SC1}--\texttt{SC4}, \texttt{S1}--\texttt{S27}, plus \texttt{O1}--\texttt{O2}). \\
+\repo{latex/main.tex}, \repo{latex/main_vi.tex} & Parallel English (\texttt{main.pdf}) and Vietnamese (\texttt{main\_vi.pdf}) master reports. \\
+\repo{tasks/} (gitignored) & Local dated personal snapshots (\texttt{task2512/}, \texttt{task2612*}) excluded from shared commits. \\
+\bottomrule
+\caption{Repository structure and single-source-of-truth boundaries.}
+\end{longtable}
+\endgroup
 
-\subsection{Public VIBES result files}
-Recomputing eight public CSV files found 1,322 model rows in each dataset/classifier group. Twelve of the 24 groups had multiple validation-accuracy leaders.
+% ==============================================================================
+% CHAPTER 2: D1 — REVIEW RULES & METHODOLOGY
+% ==============================================================================
+\chapter[Review Rules \& Methodology (Phase D1)]{Review Rules, Evidence Framework \& Methodology (Phase D1)}
 
-\begingroup\emergencystretch=2pt
-For CIFAR-10 with 10 shots and logistic regression, 39 models tied at 100\% validation accuracy. Their test accuracies ranged from 94.18\% to 98.80\%, a 4.62-point range.
-\par\endgroup
+Source records: \repo{notes/review-protocol.md}, \repo{.tmb/PLAN.md} (§2), and \repo{tasks/task2612_3/nguon-phuong-phap.md}.
 
-In Flowers102, 80 tied leaders had a smaller range of 0.53 points.
+\section{Prediction Unit and Inclusion Boundaries}
 
-These are descriptive test-side ranges among validation-tied candidates. They are not expected regret, confidence intervals or estimates of a deployable tie rule. The CSVs contain aggregate accuracy, not per-image predictions, so worst-class recall cannot be computed. The files share many models and are not independent studies.
+A valid \textbf{prediction unit} is one static image $x$ with a \textbf{prespecified boundary} and one target label $y$ from a \textbf{closed-vocabulary} set of $C$ classes. Error on a fixed set equals incorrect predictions divided by \textbf{valid labelled images}.
+\begin{itemize}
+  \item When \textbf{abstention / rejection} is permitted, both \textbf{automatic coverage} (fraction accepted) and \textbf{conditional error} (error among accepted cases) must be reported jointly.
+  \item When multiple images share a person, scene, or object, teams must enforce \textbf{source-aware splits} (e.g., \textbf{writer-disjoint splits}) and \textbf{duplicate checks} strictly \textbf{before learned transforms} and \textbf{data augmentation} to prevent \textbf{data leakage}.
+\end{itemize}
 
-\subsection{Prior work and scope}
-Renggli et al. study transfer-model selection and regret, including k-NN and linear evaluation. Yang et al. directly evaluate worst-class accuracy for model selection when validation attributes are unavailable. Their Table 5 reports average test worst-group accuracy differences of $-1.8$ for max worst-class accuracy and $-15.0$ for max overall accuracy, relative to an oracle. This rules out a broad claim that worst-class validation selection is unexplored. Shimabucoro et al. show few-shot validation procedures alter task-level selection. VIBES studies efficient backbone search under limited data and time. EGiME uses unlabeled pools to reduce ranking mistakes.
+\begin{table}[h]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{L{5.8cm} L{2.8cm} Y}
+\toprule
+\textbf{Example task} & \textbf{Decision} & \textbf{Rationale} \\
+\midrule
+One cropped digit, choose 0--9 & Include & Single output scored per image. \\
+Person holding a phone; target is \textit{phone} & Include with caveat & Depends on priority rule; background cues can confound classification. \\
+List all objects, bounding boxes, pixel masks & Exclude from tables & Output space and scoring unit differ (detection / segmentation). \\
+Count regions, cluster, match two shapes & History only & No single target class label per image. \\
+Multiple binary decisions scored by ROC/AUC & Report separately & AUC is not comparable to multiclass top-1 accuracy. \\
+\bottomrule
+\end{tabularx}
+\caption{Task inclusion and exclusion boundaries from \repo{notes/review-protocol.md}.}
+\end{table}
 
-A narrower candidate is whether finite-sample ties in worst-class validation scores change independent worst-class outcomes, and whether a prespecified tie rule adds measurable regret when selecting pretrained feature extractors. Its distinction from Yang et al.'s selection study still requires a direct protocol comparison. Backward and forward citation searches remain incomplete. The final TMLR evaluator paper and recent 2026 work need closer comparison.
+\section{Evidence-Gap Methodology (AHRQ/Robinson, Mapping, and Snowballing)}
 
-\subsection{Falsification plan}
+Following Robinson, Saldanha \& McKoy (AHRQ 2011), a \textbf{research gap} is a specific question where existing evidence is insufficient or inadequate to reach a defensible conclusion, whereas a \textbf{research need} arises when that gap impedes a concrete decision-maker. Every candidate gap in Chapter~5 is diagnosed across four AHRQ deficiency types:
 \begin{enumerate}
-\item Inspect public per-image predictions and labels for a benchmark. VIBES aggregate CSVs are insufficient. If needed, generate predictions under a frozen split.
-\item Compare mean recall, minimum recall then mean recall, random selection among tied leaders, and mean recall over the lowest 20\% of classes. Prespecify remaining ties.
-\item Use identical candidates, examples, features, class split and label budget for every rule. Vary validation images per class in nested samples. Keep test data untouched.
-\item Report paired test differences in minimum and mean recall, weakest-class identity, tied-leader count, tie rate and changes attributable to tie-breaking. Estimate uncertainty over label resamples and image sampling separately.
-\item Set a useful improvement threshold before test access. Drop the claim if prior work measured the same rule and endpoint or uncertainty rules out meaningful benefit. Mark broad intervals inconclusive.
+  \item \textbf{Insufficient or imprecise information:} tiny per-class sample counts or wide uncertainty intervals (e.g., $m_{\text{val}} \in \{2,4\}$ in \texttt{G1}; only 2 lighter pairs at 5~pp in \texttt{XG01}).
+  \item \textbf{Biased information:} test-calibrated rejection thresholds (\texttt{P03-C3}), uncalibrated active-sampling means (\texttt{E05}), or fitting calibration/abstention on the same target labels.
+  \item \textbf{Inconsistency or unknown consistency:} opposing rankings across sample sizes (\texttt{P40-C2}), evaluators (\texttt{P43-C1}), or shift streams (\texttt{P35-C1}, \texttt{P47-C1}).
+  \item \textbf{Not the right information:} reporting FLOPs or marginal accuracy when the real decision depends on worst-class recall (\texttt{P06-C1}, \texttt{P27-C1}), ECE (\texttt{P32-C1}), or serialized bytes (\texttt{XG05}).
 \end{enumerate}
-Next, inspect VIBES per-image outputs and search maximin, minimax, discrete validation and tie-breaking literature. G2, comparing k-NN with linear probing, is lower priority because direct comparisons exist. G3, calibration on LAION-C, is paused because calibration under shift and that benchmark have already been studied separately. The candidate has not passed novelty checks.
-\section{Conclusion}
-Evidence traces a change from encoding and measuring images, through labelled pattern scoring, to learning shared local filters. Dataset and evaluation choices define what results support. Aggregate accuracy can conceal class-specific failure, while tiny validation sets can create discrete, tie-dependent selection. The candidate deserves targeted literature checking, not a novelty claim or immediate model run.
 
-\begin{thebibliography}{99}
-\bibitem{kirsch1957} R. A. Kirsch, L. Cahn, C. Ray, and G. H. Urban, ``Experiments in Processing Pictorial Information with a Digital Computer,'' 1957 conference paper, pp. 221--229. \url{https://doi.org/10.1145/1457720.1457763}
-\bibitem{bledsoe1959} W. W. Bledsoe and I. Browning, ``Pattern Recognition and Reading by Machine,'' Eastern Joint Computer Conference, 1959, pp. 225--232. \url{https://doi.org/10.1145/1460299.1460326}
-\bibitem{cover1967} T. M. Cover and P. E. Hart, ``Nearest Neighbor Pattern Classification,'' \emph{IEEE Transactions on Information Theory}, 13(1), 1967, pp. 21--27. \url{https://doi.org/10.1109/TIT.1967.1053964}
-\bibitem{fukushima1979} K. Fukushima, ``Self-Organization of a Neural Network which Gives Position-Invariant Response,'' IJCAI, 1979, pp. 291--293. \url{https://ijcai.org/proceedings/1979/0066.pdf}
-\bibitem{fukushima1980} K. Fukushima, ``Neocognitron,'' \emph{Biological Cybernetics}, 36, 1980, pp. 193--202. \url{https://doi.org/10.1007/BF00344251}
-\bibitem{lecun1989} Y. LeCun, B. Boser, J. S. Denker, D. Henderson, R. E. Howard, W. Hubbard, and L. D. Jackel, ``Backpropagation Applied to Handwritten Zip Code Recognition,'' \emph{Neural Computation}, 1(4), 1989, pp. 541--551. \url{https://doi.org/10.1162/neco.1989.1.4.541}
-\bibitem{csurka2004} G. Csurka, C. R. Dance, L. Fan, J. Willamowski, and C. Bray, ``Visual Categorization with Bags of Keypoints,'' ECCV Workshop, 2004. \url{https://www.cse.psu.edu/~rtc12/CSE586/papers/bowCsurka-eccv-04.pdf}
-\bibitem{lecun1998} Y. LeCun, L. Bottou, Y. Bengio, and P. Haffner, ``Gradient-Based Learning Applied to Document Recognition,'' \emph{Proceedings of the IEEE}, 86(11), 1998, pp. 2278--2324. \url{https://doi.org/10.1109/5.726791}
-\bibitem{deng2009} J. Deng et al., ``ImageNet: A Large-Scale Hierarchical Image Database,'' CVPR, 2009, pp. 248--255. \url{https://doi.org/10.1109/CVPR.2009.5206848}
-\bibitem{renggli2022} C. Renggli et al., ``Which Model to Transfer? Finding the Needle in the Growing Haystack,'' CVPR, 2022. \url{https://openaccess.thecvf.com/content/CVPR2022/html/Renggli_Which_Model_To_Transfer_Finding_the_Needle_in_the_Growing_Haystack_CVPR_2022_paper.html}
-\bibitem{yang2023} Y. Yang, H. Zhang, D. Katabi, and M. Ghassemi, ``Change Is Hard: A Closer Look at Subpopulation Shift,'' ICML, 2023. \url{https://proceedings.mlr.press/v202/yang23s.html}
-\bibitem{vibes2025} J. Guerin et al., ``Vision Backbone Efficient Selection for Image Classification in Low-Data Regimes,'' BMVC, 2025. \url{https://bmvc2025.bmva.org/proceedings/788/}
-\end{thebibliography}
-\section*{Repository evidence}
-Search logs, detailed source notes, recalculations, and the pinned VIBES CSV analysis are linked from the repository's topic, notes, and logs folders. No source PDF was copied into this repository.
+Literature screening combines mechanism-led systematic mapping (Petersen et al. 2015), backward/forward snowballing (Wohlin 2014), explicit falsification queries (searching synonyms and contrary methods), and stakeholder-priority transparency (Tong et al. REPRISE 2019). \textbf{D1--D2 scope caveat:} The completed 9-text ledger (119 pages, \texttt{P01}--\texttt{P08}) is a selective single-reviewer review, not a two-reviewer PRISMA inventory; Japanese report \texttt{P04a} (MBE 78-109) and the Oct 1979 IEICE article remain citation-only and are excluded from the 9-text count.
+
+% ==============================================================================
+% CHAPTER 3: D2 HISTORICAL RECORD & DATASETS
+% ==============================================================================
+\chapter[Historical Foundations \& Datasets (Phase D2)]{Historical Foundations, Datasets \& Evaluation Limits (Phase D2)}
+
+Source records: \repo{topics/01_image_processing_and_recognition/} and \repo{topics/02_datasets_and_evaluation/datasets.md}.
+
+\section{Topic 1: From Physical Digitization to Backpropagation (\texttt{P01}--\texttt{P04})}
+
+The core question across Topic~1 is \textbf{where class labels enter the image pipeline} and what information is discarded at each transition:
+
+\begin{itemize}
+  \item \textbf{\texttt{P01} --- Kirsch et al. (EJCC 1957, pp.~221--229, 9-p NIST PDF):} Connected a rotating-drum scanner to SEAC (Nov 1956). Sampling a 44~mm image at 0.25~mm yielded $176\times 176 = 30{,}976$ binary bits ($704$ words of 44 bits = \textbf{46.9\%} of SEAC's 1,500-word RAM) [\texttt{P01-C1}, Reported]. \textbf{Information-loss counterexample (\texttt{P01-C2}, Fig.~5):} a radiating shape (object~3) and a closed loop (object~8) compress to the identical area scalar \textbf{142}; downstream classifiers given only that scalar cannot separate them.
+  \item \textbf{\texttt{P02} --- Bledsoe \& Browning (EJCC 1959, pp.~225--232, 8-p scan):} Labels enter at teaching via $10\times 15 = 150$ binary sensors grouped into 75 random disjoint pairs indexing 36-bit class lookup tables. \textbf{Pooling reversal (\texttt{P02-C1/C2}, p.~228):} at identical theoretical capacity ($2^n(150/n)\times 36 = 10{,}800$ bits), changing from $n=1$ to $n=2$ drops recognition \textbf{$-2.11$~pp} ($56.12\% \to 54.01\%$) across five separately trained alphabets, yet raises it \textbf{$+21.21$~pp} ($46.42\% \to 67.63\%$) when pooled jointly (writer separation \textbf{[Open/Unverified]}). Headline 94.32\% (\texttt{P02-C3}) uses a 677-word dictionary and is excluded from isolated-character comparisons.
+  \item \textbf{\texttt{P04b}/\texttt{P04} --- Fukushima (IJCAI 1979, 3 pp.; \textit{Biol. Cybern.} 1980, 10 pp.):} Introduced the \textit{Neocognitron} with alternating S (shared local pattern) and C (position-tolerant pooling with inhibition/saturation) layers trained via unsupervised self-organization (5 base $16\times 16$ patterns $\times$ 20 presentations = 100 presentations). Figures overlap between 1979 and 1980 with no independent test denominator.
+  \item \textbf{\texttt{P03} --- LeCun et al. (\textit{Neural Comput.} 1(4), 1989, pp.~541--551, 11-p scan):} Applied supervised backpropagation with shared local weights to 9,298 pre-segmented $16\times 16$ USPS postal digits (7,291 train / 2,007 test; writer split unverified). Weight sharing cuts 64,660 connections to \textbf{9,760 free parameters} ($-84.91\%$). \textbf{[Recalculated]} Test errors \texttt{102/2,007} = \textbf{5.082\%} vs 5.0\% printed (\texttt{P03-C1}); FC baseline 8.1\% also changes depth/connectivity (\texttt{P03-C2}). \textbf{Abstention anchor (\texttt{P03-C3}):} near 1\% accepted error, CNN rejects \textbf{12.1\%} (87.9\% coverage) vs FC \textbf{19.4\%} (80.6\% coverage), \textbf{[Audited] but the rejection threshold was calibrated directly on the test set}.
+\end{itemize}
+
+\section{Topic 2: Datasets, Splits, and Evaluation Limits (\texttt{P05}--\texttt{P08})}
+
+\begingroup\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{L{2.5cm} L{3.9cm} L{3.8cm} L{5.0cm}}
+\toprule
+\textbf{Source} & \textbf{Data \& Labels} & \textbf{Split \& Leakage Note} & \textbf{Verified Finding \& Limit} \\
+\midrule
+\endhead
+\textbf{\texttt{P05}} Cover \& Hart (1967, 7 pp.) & Two constructed triangular densities (theory) & Asymptotic ($n\to\infty$), no images & Bayes error $1/4$ vs 1-NN $1/3$. Does not guarantee finite-sample pixel distance. \\
+\textbf{\texttt{P08}} LeCun et al. (1998, 47 pp.) & MNIST: 60k train / 10k test (NIST SD-3 + SD-1) & SD-1 writer-split; SD-3 block-split & Deskewing + $20\times 20$ framing cuts k-NN error \textbf{5.0\% $\to$ 2.4\%}; affine aug cuts LeNet-5 \textbf{0.95\% $\to$ 0.82\%}. \\
+\textbf{\texttt{P06}} Csurka et al. (2004, 16 pp.) & 1,776 images, 7 classes, 1,000-word BoK & 10-fold CV; per-fold object split absent & NB $\to$ linear SVM cuts overall error \textbf{28\% $\to$ 15\%}, \textbf{but phone recall drops 70\% $\to$ 55\%} (phone$\to$face 4\% $\to$ 34\%). \\
+\textbf{\texttt{P07}} Deng et al. (2009, 8 pp.) & ImageNet: 3.2M web images, 5,247 synsets, AMT & Separate subsets (§4.1 Caltech256; §4.2 90/10) & §4.1 reports ROC after DB filtering; §4.2 reports hierarchical AUC. Never relabel as top-1 accuracy. \\
+\bottomrule
+\caption{Summary of Topic 2 dataset and evaluation protocol audits (\repo{topics/02_datasets_and_evaluation/datasets.md}).}
+\end{longtable}
+\endgroup
+
+% ==============================================================================
+% CHAPTER 4: D3 MODEL COMPARISONS & MODERN FAILURE MODES
+% ==============================================================================
+\chapter[Model Comparisons \& Failure Modes (Phase D3)]{Verified Model Comparisons \& 2024--2026 Failure Modes (Phase D3)}
+
+\section{Verified Primary Tables \texttt{D3.1}--\texttt{D3.4} (\texttt{S27} Audit)}
+
+All four reproducible mechanism comparisons specified in \repo{.tmb/PLAN.md} §4 were downloaded from arXiv and verified cell-by-cell in \texttt{S27} (\texttt{P40-C1}--\texttt{P43-C1}). Remaining D3 tasks (shifted-stroke walkthrough, VGG/Inception/DenseNet/MobileNet/EfficientNet/ViT scaling tables, and real-device latency boundaries) remain open pending team approval.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{L{1.3cm} L{3.4cm} L{5.6cm} L{4.9cm}}
+\toprule
+\textbf{Check} & \textbf{Primary Source} & \textbf{Verified Result \texttt{[Reported]/[Recalculated]}} & \textbf{Confound \& Takeaway for D4} \\
+\midrule
+\endhead
+\textbf{D3.1} & Bruna \& Mallat (2012/2013), \texttt{arXiv:1203.1513v2}, Table~4 p.~13 (\texttt{P40-C1}) & MNIST 60k + RBF SVM error ($\downarrow$): pixels \textbf{1.4\%}, Wind.\ Fourier \textbf{0.8\%}, order-1 scattering \textbf{0.62\%}, order-2 scattering \textbf{0.43\%} (\textbf{$-0.97$~pp} vs pixels; ConvNet 0.53\%). \textbf{300-img exception:} order-1 SVM \textbf{8.0\%} is worse than Wind.\ Fourier \textbf{7.4\%} ($+0.6$~pp). & Representation advantage depends on sample size and transform order; never extrapolate 60k rankings to scarce-label regimes. \\
+\textbf{D3.2} & Same table + §4.2 Eq.~19 p.~11, Table~6 p.~12 (\texttt{P40-C2}) & Holding order-2 scattering fixed, $\text{PCA affine} - \text{SVM}$ error is negative at 300 ($4.7 - 5.6 = \mathbf{-0.90}$~pp), 1k ($-0.30$), 2k ($-0.50$), 5k ($-0.37$), and 10k ($0.88 - 1.0 = \mathbf{-0.12}$), then \textbf{flips sign} at 20k ($0.79 - 0.58 = \mathbf{+0.21}$), 40k ($+0.21$), and 60k ($0.7 - 0.43 = \mathbf{+0.27}$~pp). & Classifier rankings reverse with $N$ and interact with normalization (USPS scattering PCA shifts 2.6\% supremum $\to$ 2.3\% std-dev, Table~6). \\
+\textbf{D3.3} & He et al. (CVPR 2016), \texttt{arXiv:1512.03385}, Table~2 \& Fig.~4 p.~5 (\texttt{P41-C1}) & ImageNet 10-crop val top-1 error ($\downarrow$, Option~A zero-pad shortcuts = 0 extra params): 18-layer plain \textbf{27.94\%} vs ResNet \textbf{27.88\%} (0.06~pp); 34-layer plain \textbf{28.54\%} vs ResNet \textbf{25.03\%} (\textbf{3.51~pp}). Plain-34 degrades $+0.60$~pp vs plain-18 while ResNet-34 improves $-2.85$~pp. & Training curves isolate optimization difficulty rather than overfitting despite BN; single run provides no multi-seed variance. \\
+\textbf{D3.4a} & Liu et al. (CVPR 2022, ConvNeXt), \texttt{arXiv:2201.03545}, §2.1 p.~3 (\texttt{P42-C1}) & Standard ResNet-50 ImageNet-1k top-1 accuracy ($\uparrow$) rises \textbf{76.1\% $\to$ 78.8\%} (\textbf{$+2.7$~pp}) solely from modernized 300-epoch ViT-style recipe (AdamW, Mixup, CutMix, RandAugment, Random Erasing, Stochastic Depth, Label Smoothing). & Multiple recipe factors change jointly; never credit cross-paper score gaps to architecture alone. \\
+\textbf{D3.4b} & Oquab et al. (TMLR 01/2024, DINOv2), \texttt{arXiv:2304.07193}, Table~1 p.~8 (\texttt{P43-C1}) & ViT-L (IN-22k) evaluated on IN-1k ($\uparrow$): \texttt{+LayerScale, Stochastic Depth (0.4)} moves k-NN \textbf{74.5\% $\to$ 75.4\%} ($+0.9$~pp) while linear drops \textbf{83.2\% $\to$ 82.0\%} ($-1.2$~pp). Three other rows also flip (\texttt{+128k prototypes}: k-NN $+1.2$ / linear $-0.1$; \texttt{+SwiGLU}: $-0.2$ / $+0.6$; \texttt{+Untying heads}: $+0.3$ / $-0.2$~pp). & Proxy evaluators frequently disagree in sign; motivates direct selector-vs-deployed-outcome measurement (\texttt{G1}, \texttt{G2}). \\
+\bottomrule
+\caption{Primary-table verification of \texttt{D3.1}--\texttt{D3.4} (\repo{notes/evidence.csv}, \texttt{P40-C1}--\texttt{P43-C1}).}
+\end{longtable}
+\endgroup
+
+\section{Modern 2024--2026 VLM, OOD, and Spurious-Bias Failure Modes (\texttt{P21}--\texttt{P26})}
+
+Full-PDF screening in \texttt{S25} verified that scale alone has \textbf{not} eliminated historical classification failure modes:
+\begin{itemize}
+  \item \textbf{Scaling fails on worst-group bias (\texttt{P21-C1}, Sarridis et al., ACM MM 2026, \texttt{arXiv:2607.28211}):} Across 194 zero-shot VLMs (16 families, 24 pretraining datasets), parameter count correlates with ImageNet ($\rho=+0.68^{***}$) and CelebA WGA ($\rho=+0.48^{***}$), but shows \textbf{no significant correlation with UrbanCars WGA} ($\rho=+0.05$ n.s.; isolated ViT scaling lowers UrbanCars WGA $-4.22\%$). By contrast, pretraining data curation at matched $\sim$2B scale lifts UrbanCars WGA by \textbf{$+24.6$~pp} (\texttt{DFNDR-2B} $78.7\pm 5.0\%$ vs \texttt{CommonCrawl-2.5B} $54.1\pm 18.7\%$).
+  \item \textbf{Novel corruptions (\texttt{P22-C1}, LAION-C, ICML 2025, PMLR v267):} Across 48,000 samples and 6 novel distortions, \texttt{GPT-4o} (54.1\%) and \texttt{Gemini 1.5 Pro} (50.2\%) trail \texttt{EVA-G-P14-560} (67.5\%), \texttt{ViT-L-CLIP} (57.8\%), and best human accuracy (55.2\%), while \texttt{RN50} drops to 19.9\%.
+  \item \textbf{Spurious shortcuts (\texttt{P23-C1}, SpuriVerse, NeurIPS 2025 D\&B, \texttt{arXiv:2506.18322}):} All 15 tested LVLMs score \textbf{below the 40.70\% random-guess baseline} on realistic spurious anchors (62.10\%--84.68\% failure; \texttt{GPT-4o} 15.32\% anchor vs 82.74\% non-spurious). Synthetic spurious fine-tuning lifts anchors to 78.4--80.0\% at a severe non-spurious accuracy cost (\texttt{Llama-3.2-11B} $73.44\% \to 56.80\%$).
+  \item \textbf{Fine-grained visual blindness \& 2026 fusion (\texttt{P24-C1}--\texttt{P26-C1}):} \texttt{MMVP} (CVPR 2024) exposes CLIP-blind pairs (19.3\%--39.3\% MMVP-VLM despite 75.5\%--84.4\% IN-1k ZS), while two NeurIPS 2026 papers already exploit DINOv2+CLIP fusion for OOD corruptions (\texttt{CDIM}, \texttt{P25-C1}: IN-C 34.6\% vs TENT 23.5\% + ECE drop) and WGA ($A^2$, \texttt{P26-C1}: Waterbirds 94.4\% vs 92.8\%).
+\end{itemize}
+
+% ==============================================================================
+% CHAPTER 5: COMPLETE RESEARCH GAP AUDIT (TIERS 1, 2, AND 3)
+% ==============================================================================
+\chapter[Complete Research Gap Audit (Phase D4)]{Complete Research Gap Audit Across All 15 Candidates (Phase D4)}
+
+Source records: \repo{topics/03_model_selection_and_research_gaps/research-pathways.md}, \repo{gap-synthesis.md}, \repo{gaps.md}, \repo{vibes-ties.csv}, and \repo{tasks/task2612*}.
+
+\section{Tier 1 Audit: VIBES Tie Reanalysis (\texttt{P15-C1/C2}) and \texttt{S21}--\texttt{S27} Checks}
+
+Recomputing all 8 public VIBES CSVs at pinned commit \texttt{6e350f0} (\textbf{24 groups, 1,322 models/group}, unrounded \texttt{score\_val\_1}) reveals \textbf{12/24 groups with exact top validation ties} (and 12/24 untied). Direct code inspection of \repo{extract_all_backbone_performance.py} (\texttt{P15-C2}) confirms \textbf{0 per-image predictions are stored} (full 1,322-model re-extraction requires $>1$~TB), so per-class recall cannot be computed from public VIBES files alone.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{L{3.5cm} L{2.7cm} R{1.5cm} R{1.2cm} R{1.6cm} R{1.6cm} R{1.8cm}}
+\toprule
+\textbf{Dataset / Shots} & \textbf{Classifier} & \textbf{Max val (\%)} & \textbf{Tied} & \textbf{Test min} & \textbf{Test max} & \textbf{Range (pp)} \\
+\midrule
+\endhead
+\texttt{cifar10\_10shots} & \texttt{nearest\_centroid} & 100.00 & \textbf{26} & 93.38 & 98.60 & \textbf{5.22} \\
+\texttt{cifar10\_10shots} & \texttt{logistic} & 100.00 & \textbf{39} & 94.18 & 98.80 & \textbf{4.62} \\
+\texttt{eurosat\_10shots} & \texttt{knn} & 82.00 & \textbf{2} & 79.11 & 83.50 & \textbf{4.39} \\
+\texttt{cifar10\_10shots} & \texttt{svm} & 100.00 & \textbf{19} & 95.34 & 98.70 & \textbf{3.36} \\
+\texttt{eurosat\_10shots} & \texttt{logistic} & 87.00 & \textbf{4} & 89.02 & 91.63 & \textbf{2.61} \\
+\texttt{gtsrb\_5shots} & \texttt{logistic} & 86.05 & \textbf{2} & 77.44 & 79.62 & \textbf{2.18} \\
+\texttt{gtsrb\_10shots} & \texttt{nearest\_centroid} & 77.67 & \textbf{2} & 75.86 & 77.82 & \textbf{1.96} \\
+\texttt{flowers102\_10shots} & \texttt{logistic} & 99.90 & \textbf{80} & 99.16 & 99.69 & 0.53 \\
+\texttt{flowers102\_10shots} & \texttt{svm} & 99.90 & \textbf{24} & 99.26 & 99.65 & 0.39 \\
+\texttt{flowers102\_10shots} & \texttt{nearest\_centroid} & 99.90 & \textbf{14} & 99.32 & 99.67 & 0.35 \\
+\texttt{flowers102\_10shots} & \texttt{knn} & 99.90 & \textbf{6} & 99.47 & 99.63 & 0.16 \\
+\texttt{gtsrb\_40shots} & \texttt{logistic} & 95.76 & \textbf{2} & 91.44 & 91.48 & 0.04 \\
+\textit{12 untied groups} & \textit{various} & 74.65--100.00 & 1 & --- & --- & 0.00 \\
+\bottomrule
+\caption{All 12 tied groups (plus 12 untied groups) recomputed from \repo{topics/03_model_selection_and_research_gaps/vibes-ties.csv} (\texttt{P15-C1}). Ranges are descriptive only, not expected regret.}
+\end{longtable}
+\endgroup
+
+\textbf{Key \texttt{S21}--\texttt{S27} counterevidence outcomes (\texttt{[Audited]}):}
+\begin{itemize}
+  \item \textbf{Tier 1 (\texttt{G1}--\texttt{G5}):} \texttt{Yang et al. 2023} + \texttt{SubpopBench} (\texttt{P13-C1/C2}: Table~5 $-1.8$ vs $-15.0$~pp vs oracle, 0 tie mentions, implicit \texttt{.argmax}/sort on large val sets), \texttt{Shimabucoro TMLR 11/2024} (\texttt{P14-C1}: Table~5 p.~10, 0 tie mentions), all 5 \texttt{S24} forward-citation leads (\texttt{P16}--\texttt{P20}: \texttt{LOVM}, \texttt{OOD-Chameleon}, \texttt{ACE}, \texttt{MARLA}, \texttt{ITM}), and \texttt{S27-14} arXiv API queries yielded \textbf{0 direct overlaps} on \texttt{G1}. Meanwhile, \texttt{Deng et al.} (Oct 2026, \texttt{P50-C1}) independently reports worst-class L2 selection noise on skewed validation sets while auditing frozen-backbone head reuse (GroupDRO $85.7\% \to 45.5\%$ WGA under raw retrained head). Two landmark 2025 TMLR benchmarks (\texttt{Naganuma} \texttt{P51-C1}, \texttt{Roschewitz} \texttt{P52-C1}) confirm \texttt{G3} (shift calibration) stays \textbf{Deferred}, while \texttt{P48-C1} (ICLR'25 pruning) and \texttt{P49-C1} (\texttt{RCAP}) keep \texttt{G4} as a narrowed backup.
+  \item \textbf{Tier 2 (\texttt{G6}--\texttt{G8}):} In \texttt{S27}, both \texttt{G6} arXiv counterevidence leads were audited in full PDF: \texttt{SCRC} (\texttt{P44-C1}, \texttt{arXiv:2512.12844v2}, 25 pp.; IID ResNet-34 marginal selective CRC only) and \texttt{Kandinsky CP} (\texttt{P45-C1}, \texttt{arXiv:2502.17264}, 28 pp.; theoretical $(X,Y)$ quantile regression assuming i.i.d.\ or known density ratio with $O(|\mathcal{Y}| T_{\text{qr}})$ test-time QR) contain \textbf{0} mentions of CLIP, SigLIP, VLM, worst-class, or disparity (retained as narrowing/baseline boundaries alongside \texttt{CALCoDe} \texttt{P30-C1} and \texttt{PCC} \texttt{P31-C1}). For \texttt{G7}, NeurIPS 2025 \texttt{CLIPTTA} (\texttt{P46-C1}, \texttt{arXiv:2507.14312}, IN-C 41.1\%) and NeurIPS 2026 \texttt{TTABC} (\texttt{P47-C1}, \texttt{arXiv:2606.14299}, proving \textit{``no silver bullet for TTA''}, \texttt{R-TPT} 4.54\% / \texttt{BCA} 3.93\% on IN-C, unreset online \texttt{TPT} collapsing $<10\% \to 3\%$) have \textbf{0} whole-word mentions of ECE, worst-class, SigLIP, gating, or stopping. However, OpenReview-gated ICLR 2026 \texttt{L-TTA} (\texttt{O1}) remains unread, keeping \texttt{G7} formally \textbf{Deferred} until audited.
+\end{itemize}
+
+\section{Tier 3 Audit: Dec 26 k-NN Compression \& Active Verification Track (\texttt{XG01}--\texttt{XG05})}
+
+The local Dec 26 extension (\repo{tasks/task2612/}, \repo{tasks/task2612_3/}) audited 25 rows (\texttt{E01}--\texttt{E25}) plus 3 supplemental notes (\texttt{N01}--\texttt{N03}) across five questions:
+\begin{itemize}
+  \item \textbf{\texttt{XG01} (Search-space expansion \texttt{dim} $\to$ \texttt{joint}):} Broad claims of joint compression (\texttt{LDPP} \texttt{E01}, \texttt{ProtoNN} \texttt{E02}), active evaluation (\texttt{Active Testing} \texttt{E05}, \texttt{CODA} \texttt{E06}, \texttt{ALT-MAS} \texttt{N01}, \texttt{PPAT} \texttt{N03}), and multi-risk control (\texttt{Pareto Testing} \texttt{E07}, \texttt{GuideBO} \texttt{E08}, \texttt{Kuboyama 2026} \texttt{E09}) already exist. The narrower open question decomposes feasible-selection success under fixed label budget $q$ and byte cap $B$ into opportunity minus miss:
+  \[
+    \Delta S = \Delta A - \Delta M, \qquad M_G = A_G - S_G \in \{0,1\}, \qquad D(f) = \max_c \bigl[R_c(f_0) - R_c(f)\bigr] \le \tau.
+  \]
+  Even when nested grids ensure $\Delta A \ge 0$, increased selection misses ($\Delta M > \Delta A$) can yield $\Delta S < 0$. \textbf{Unknown-denominator counterexample (\texttt{check.py}):} with 19 confirmed class-$c$ images and 1 net loss, a 20th unlabelled image where $f_0$ and $f$ \textit{agree} gives $1/20 = 5.0\%$ (pass at $\tau=5$~pp) if $y=c$, vs $1/19 \approx 5.26\%$ (fail) if $y \neq c$. Blockers: \texttt{runs.csv} / \texttt{X1\_X2.html} are absent from the repo, \texttt{dim-4} vs \texttt{joint-20} confounds grid size with prototype selection, and ICLR 2027 \texttt{Certified Stopping} (\texttt{O2}) is unread.
+  \item \textbf{\texttt{XG02} (Neighbor overlap vs decision preservation):} In unweighted $k$-NN, replacing $r$ neighbor IDs shrinks the top-1 vs top-2 vote margin by at most $2r$; hence initial margin $> 2r$ guarantees winner preservation, whereas identical $2/3$ neighbor overlap can either keep or flip the class depending on which neighbor changes (\texttt{check.py}). Best used as a diagnostic inside Pathway~D.
+  \item \textbf{\texttt{XG03} (Ordering of PCA vs prototype selection):} For fixed index set $I$ and fixed affine map $D$, $D(X_I) = D(X)_I$ identically. Ordering changes predictions only via (a) geometry-dependent ID shifts or (b) subset basis refitting --- isolatable cleanly via a 4-branch CPU matrix.
+  \item \textbf{\texttt{XG04} \& \texttt{XG05}:} \texttt{XG04} (class-adaptive prototype quota) is deferred until a recurring weak class appears (noting \texttt{NUCS} \texttt{E18}--\texttt{E19} and \texttt{REDUCR} \texttt{E20}); \texttt{XG05} (break-even lifecycle cost; e.g., recalculating \texttt{Li et al.} \texttt{E23} VGG16/APoZ GPU energy gives $\lceil 15.68 / 3.32\times 10^{-7}\rceil \approx 47.23\text{M}$ inferences) is retained as a deployment evaluation lens.
+\end{itemize}
+
+\section{Four-Column \texttt{PLAN.md} §5 Decision Table \& Deferred Ledger}
+
+\begingroup\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{L{2.1cm} L{3.1cm} L{3.9cm} L{2.9cm} L{3.2cm}}
+\toprule
+\textbf{Candidate (Tier)} & \textbf{1. Does it recur?} & \textbf{2. Unanswered vs closest work} & \textbf{3. Whose decision \& unit?} & \textbf{4. Testability \& Verdict} \\
+\midrule
+\endhead
+\textbf{G1} \textit{(Tier 1 · In-Scope \#1)} & Partial \texttt{[Rep/Rec]}: \texttt{P06-C1}, \texttt{P13-C1}, \texttt{P15-C1} (12/24 VIBES ties, up to 5.22~pp), \texttt{P50-C1} skewed val noise. Worst-class tie rate \texttt{[Open]}. & 0 direct overlaps (\texttt{P13}--\texttt{P20}, \texttt{S27-14}); unanswered: \texttt{B$-$A} vs \texttt{B$-$C} vs continuous loss (\texttt{Rule E}) \& LOO-CV at $m_{\text{val}}\in\{2,4,8\}$. & ML engineer picking 1 frozen backbone under scarce labels. Unit: paired test worst-class recall (pp) vs $\delta$. & Public \texttt{CIFAR-100} / \texttt{FGVC-Aircraft} + frozen backbones resolve \texttt{P15-C2}. \textbf{Hold pending D5 \& 2nd reader (Top In-Scope).} \\
+\textbf{G6} \textit{(Tier 2 · §7 Exp \#1)} & Yes \texttt{[Rep]}: \texttt{P27-C1} (0.00 worst-class cov on Sketch), \texttt{P28-C1} (2.5--5.5$\times$ abstention gap), \texttt{P30-C1}, anchor \texttt{P03-C3}. & Narrowed vs \texttt{SCRC} (\texttt{P44}), \texttt{Kandinsky} (\texttt{P45}), \texttt{CALCoDe} (\texttt{P30}), \texttt{PCC} (\texttt{P31}). Unanswered: shifted VLMs at $m_{\text{cal}}\le 5$ jointly bounding tail cov \& min-class accept. & Safety/triage team using VLM reject option. Units: worst-class cov (pp), min-class accept (pp), set size. & 1 GPU; \texttt{CIFAR-100-C}, \texttt{ImageNet-R}, \texttt{Waterbirds} (abstention only). \textbf{Blocked on §7 sign-off \& D5 (Top Expanded).} \\
+\textbf{G7} \textit{(Tier 2 · §7 Exp Co-\#1)} & Yes \texttt{[Rep]} across 5 venues: \texttt{P32} (12/12 ECE $+5.46..+46.88$~pp; 7/8 hurt SigLIP), \texttt{P33}, \texttt{P34}, \texttt{P47} (``no silver bullet''). & \texttt{CLIPTTA} (\texttt{P46}) \& \texttt{TTABC} (\texttt{P47}) have 0 ECE/worst-class/SigLIP/gating. \textbf{Open:} ICLR'26 \texttt{L-TTA} (\texttt{O1}) unread. & Edge vision engineer gating online VLM-TTA. Units: ECE (pp), worst/bottom-5\% recall (pp), regret (pp). & Public code + 1 GPU (\texttt{CIFAR-100-C} + clean fine-grained). \textbf{Deferred pending \texttt{O1} PDF \& §7 sign-off.} \\
+\textbf{XG01} \textit{(Tier 3 · Local Track)} & Partial \texttt{[Rep/Open]}: 2/15 lighter pairs fail at 5~pp, but \texttt{runs.csv} missing and \texttt{dim-4} vs \texttt{joint-20} confounded. & \texttt{ProtoNN}, \texttt{Pareto}, \texttt{GuideBO}, \texttt{Kuboyama} cover parts; narrow $\Delta S = \Delta A - \Delta M$ open, but ICLR'27 \texttt{Certified Stopping} (\texttt{O2}) unread. & Edge engineer verifying compressed k-NN under byte cap $B$ \& paid labels $q$. Units: $\Delta S$ (pp), $q$, $B$. & \texttt{XG03}/\texttt{XG02} CPU-ready; \texttt{XG01} needs \texttt{runs.csv}, CSV promotion, grounded $B$. \textbf{Out-of-ledger / Deferred pending \texttt{O2}.} \\
+\bottomrule
+\caption{\texttt{PLAN.md} §5 four-column Candidate Decision Table for all four active contenders.}\label{tab:d4decision}
+\end{longtable}
+\endgroup
+
+\textbf{Summary of the remaining 11 items:} \texttt{XG02}/\texttt{XG03} = diagnostic modules inside Pathway~D; \texttt{G4} (Tier~1 \#2) = narrowed backup (\texttt{P21-C1} solves pretraining scale; \texttt{P48}--\texttt{P51} narrow downstream pruning/head reuse); \textbf{Deferred (8 items):} \texttt{G2} (overlaps \texttt{P11}/\texttt{P09}), \texttt{G3} (mapped by TMLR'25 \texttt{P51}/\texttt{P52} \& \texttt{CDIM} \texttt{P25}), \texttt{G5} (crowded by NeurIPS'26 \texttt{CDIM} \texttt{P25} \& $A^2$ \texttt{P26}), \texttt{G8} (covered by \texttt{P36}/\texttt{P37}, private \texttt{ReGT}), \texttt{H1}/\texttt{H2} (unscreened historical seeds), \texttt{XG04} (needs recurring weak class), and \texttt{XG05} (deployment evaluation lens).
+
+\textbf{Inaccessible Prior-Art Registry (\texttt{PLAN.md} §2 D1.2(4)):}
+\begin{enumerate}
+  \item \textbf{\texttt{O1}:} Wang et al., \textit{Long-tailed Test-Time Adaptation for Vision-Language Models} (\texttt{L-TTA}, ICLR 2026, OpenReview) --- behind anti-bot verification (not bypassed); mandatory manual audit before advancing \texttt{G7}.
+  \item \textbf{\texttt{O2}:} \textit{Certified Stopping for Active Model Selection} (ICLR 2027 submission, \nolinkurl{openreview.net/forum?id=n7HVyAoPNh}) --- behind anti-bot verification (not bypassed); mandatory manual audit before advancing \texttt{XG01}.
+\end{enumerate}
+
+% ==============================================================================
+% CHAPTER 6: FOUR CONCRETE RESEARCH ENTRY PATHWAYS
+% ==============================================================================
+\chapter[Four Concrete Entry Pathways]{Four Concrete Pathways to Start the Research}
+
+Under \repo{.tmb/PLAN.md} §5--§6, the team must select \textbf{at most ONE primary pathway} to lock into \texttt{proposal.md} (\texttt{D5}) before executing any experiment. Each Pilot-0 design below follows \textit{ponytail} minimalism (smallest rigorous test that can confirm or falsify the core hypothesis) and incorporates every methodological fix from our EGM Goldfish audit.
+
+\section{Pathway A (\texttt{G1} · Tier 1 In-Scope \#1): Low-Shot Worst-Class Recall \& Validation Ties}
+
+\begin{itemize}
+  \item \textbf{Research Question:} On non-saturated multiclass tasks under scarce per-class validation ($m_{\text{val}} \in \{2,4,8\}$), does max worst-class recall with mean-recall tie-breaking (\texttt{Rule B}) beat max mean recall (\texttt{Rule A}), uniform tie-breaking (\texttt{Rule C}), continuous worst-class validation loss (\texttt{Rule E}), and LOO-CV / full-data retraining?
+  \item \textbf{Pilot-0 Protocol (Post-D5 Approval; $\sim$2h 1-GPU embedding cache $\to$ minutes on CPU):}
+  \begin{enumerate}
+    \item \textit{Benchmarks:} Primary \textbf{\texttt{CIFAR-100}} ($K=100$, 100 test imgs/class; avoids \texttt{CIFAR-10} 95\%+ ceiling); secondary unpooled \textbf{\texttt{FGVC-Aircraft}} or \textbf{\texttt{DTD}}. Exact + \texttt{phash} duplicate checks before fitting.
+    \item \textit{Frozen Pool \& Standardization:} 8 public checkpoints (\texttt{convnext\_base}, \texttt{vit\_base\_patch16\_224}, \texttt{dinov2\_vitb14}, \texttt{dinov2\_vitl14}, \texttt{CLIP ViT-B/16}, \texttt{CLIP ViT-L/14}, \texttt{SigLIP ViT-B/16}, \texttt{resnet50}). Apply $L_2$-norm + train-fold \texttt{StandardScaler} strictly inside each training split before fitting fixed $L_2$ logistic regression.
+    \item \textit{Comparators \& Retraining Control:} 5 stratified 10-shot train splits $\times$ $N_{\text{resamp}}=200$ nested val resamples ($m_{\text{val}}\in\{1,2,4,8\}$), \textbf{plus} retraining the chosen backbone on all $10+m_{\text{val}}$ labels and LOO-CV over $10+m_{\text{val}}$ (\texttt{P14-C1}). Compare \texttt{Rule A} (mean recall), \texttt{Rule B} (min recall + mean tie-break), \texttt{Rule C} (min recall + exact uniform expectation over ties), \texttt{Rule D} (bottom-20\% recall), and \texttt{Rule E} (continuous $\max_c \widehat{\text{CE}}_c$ / Brier --- 0 discrete ties). Assert \texttt{Rule B == Rule A} identically at $m_{\text{val}}=1$ before inspecting test scores. Save full per-image predictions (closing \texttt{P15-C2}).
+    \item \textit{3-Way Statistical Rule \& True Kill-Gate:} Prespecify $\delta$ (e.g., 1.5~pp) before test access; estimate nested train+val+test uncertainty ($\text{LB}>\delta$ gain; $\text{UB}<\delta$ insufficient; crossing $\delta$ unresolved). \textbf{Kill-Gate:} Drop discrete \texttt{Rule B} if continuous \texttt{Rule E} or LOO-CV eliminates tie noise and outperforms \texttt{Rule B} by $\ge \delta$, or if pool backbones show zero worst-class vs mean-recall rank disagreement.
+  \end{enumerate}
+\end{itemize}
+
+\section{Pathway B (\texttt{G6} · Tier 2 §7 Expansion \#1): Selective Abstention \& Class-Tail Conformal Safety}
+
+\begin{itemize}
+  \item \textbf{Research Question:} For frozen or few-shot adapted VLMs (\texttt{CLIP}, \texttt{OpenCLIP}, \texttt{SigLIP}) under distribution shift and scarce target calibration ($m_{\text{cal}} \in \{0,1,2,5\}$), can geometry/density-aware abstention plus text-embedding-regularized class-tail conformal calibration jointly raise worst-class accepted coverage while bounding per-class abstention disparity?
+  \item \textbf{Pilot-0 Protocol (Post-§7 Sign-Off \& Post-D5 Approval; 1 consumer GPU):}
+  \begin{enumerate}
+    \item \textit{Decoupled Non-Degenerate Benchmarks:} Use binary \textbf{\texttt{Waterbirds}} ($K=2$, test groups 642--2,255) \textbf{strictly for selective abstention disparity} (never multi-class conformal sets). Use \textbf{\texttt{CIFAR-100-C}} ($K=100$, 100 test imgs/class) and \textbf{\texttt{ImageNet-R}} ($K=200$, multi-domain; report exact $\min n_c$ without silently dropping tail classes $<35$) for multi-class conformal + abstention safety.
+    \item \textit{Strict Disjoint Partitions (Zero Calibration Leakage):} Keep adaptation, abstention-threshold fitting, conformal calibration ($m_{\text{cal}}$), and evaluation strictly disjoint --- or apply transductive exchangeability-preserving \texttt{SCRC-T} correction when $m_{\text{cal}}$ cannot be split further.
+    \item \textit{Complete Baselines:} \texttt{Split-CP} (APS/RAPS), \texttt{Source-Mondrian CP}, \texttt{Conf-OT} (\texttt{P29}), \texttt{SCRC-I/T} (\texttt{P44}), \texttt{CALCoDe}-style partitioned gating (\texttt{P30}), \texttt{PCC} text-embedding geometry analogue (\texttt{P31}), \texttt{Max-Logit} \& \texttt{Softmax-Margin} abstention (\texttt{P28}), and \texttt{Oracle Target-Mondrian}.
+    \item \textit{Anti-Gaming \texttt{AND} Stop Gate:} At $\alpha=0.10$ and 80\% overall acceptance, require \textbf{all three}: (i) close $\ge 25\%$ of the best non-oracle $\to$ Oracle worst-class accepted coverage gap, (ii) maintain a hard \textbf{minimum per-class acceptance floor} ($\ge 50\%$ per class, blocking 100\%-hard-class abstention gaming), and (iii) match baseline mean set size.
+  \end{enumerate}
+\end{itemize}
+
+\section{Pathway C (\texttt{G7} · Tier 2 §7 Expansion Co-\#1): Unlabeled Adapt-vs-Keep Gating in VLM-TTA}
+
+\begin{itemize}
+  \item \textbf{Mandatory Pre-D5 Blocker:} Manually audit OpenReview-gated ICLR 2026 \textbf{\texttt{L-TTA}} (\texttt{O1}) first.
+  \item \textbf{Research Question:} Across mixed unlabeled streams (clean fine-grained tasks, image-processing corruptions, and Dirichlet temporally correlated streams) on \texttt{CLIP} and \texttt{SigLIP}, can a lightweight unlabeled gate (evaluated strictly leave-corruption-family-out and cross-backbone) choose \textbf{Adapt vs Keep Zero-Shot vs Reset} to prevent ECE blow-up and worst-class / bottom-5\% recall collapse?
+  \item \textbf{Pilot-0 Protocol (Post-\texttt{O1} Audit, Post-§7 Sign-Off \& Post-D5 Approval; 1 consumer GPU):}
+  \begin{enumerate}
+    \item \textit{Dual-Regime Testbed:} Include \textbf{both} \texttt{CIFAR-100-C} (clean + 15 corruptions, IID + Dirichlet correlated streams) \textbf{and} clean fine-grained \texttt{Flowers102}/\texttt{FGVC-Aircraft} (capturing clean \texttt{SigLIP} negative transfer in \texttt{P32-C1}).
+    \item \textit{Zero-Leakage Controls:} Separate legal \textbf{source-fitted Temperature Scaling (TS)} from \textbf{target-fitted TS} (oracle upper bound only). Any \texttt{ORDER11}-style meta-gate (\texttt{P35-C1}) must hold out entire corruption families and backbones; collapse detectors must be class-prior-aware (measuring false-trigger rates on non-collapsing Dirichlet streams).
+    \item \textit{Numeric Kill-Gate:} Drop \texttt{G7} immediately if \texttt{CLIPTTA} (\texttt{P46}) or \texttt{LMR} (\texttt{P34}) + legal source-fitted TS keep ECE increase $< +3$~pp and worst-class / bottom-5\% recall drop $< 2$~pp on \texttt{SigLIP} across both clean fine-grained and Dirichlet-corrupted streams.
+  \end{enumerate}
+\end{itemize}
+
+\section{Pathway D (\texttt{XG01}+\texttt{XG03}/\texttt{XG02} · Tier 3 Local Track): Constrained k-NN Compression}
+
+\begin{itemize}
+  \item \textbf{Mandatory Pre-D5 Blockers:} (1) Audit OpenReview-gated ICLR 2027 \texttt{Certified Stopping} (\texttt{O2}); (2) recover \texttt{runs.csv}/\texttt{X1\_X2.html} (or declare fresh rebuild); (3) promote verified \texttt{E01}--\texttt{E25} rows into \repo{notes/evidence.csv}; (4) lock byte-cap boundary $B$ (pre-embedded vector-index bytes excluding shared encoder, OR total encoder + PCA basis + k-NN bank bytes).
+  \item \textbf{Pilot-0 Protocol (Post-Blockers \& Post-D5 Approval; CPU-only):}
+  \begin{enumerate}
+    \item \textit{Step 1 (\texttt{XG03} 4-Branch Mechanism Matrix):} Fix prototype selector (\texttt{farthest-first} and \texttt{class-balanced k-medoids} tested separately), $k$, distance metric, and train-fold scaling on \texttt{MNIST} and bounded \texttt{CIFAR-10}. Run \textbf{Branch~1} (orig.\ geometry IDs + full-train PCA), \textbf{Branch~2} (PCA geometry IDs + full-train PCA; isolates ID shift), \textbf{Branch~3} (Branch~1 IDs + subset-refit PCA; isolates refit), \textbf{Branch~4} (Branch~2 IDs + subset-refit PCA), and identical-ID \textbf{Control}.
+    \item \textit{Step 2 (\texttt{XG02} Diagnostic):} Test if \texttt{overlap + vote margin} predicts per-class \texttt{correct $\to$ wrong} flips better than \texttt{margin} alone.
+    \item \textit{Step 3 (\texttt{XG01} Constrained Selection):} Compare nested and equal-count (\texttt{dim-$M$} vs \texttt{joint-$M$}) grids using disagreement-aware importance-weighted estimators (plus uniform random baseline), explicit Type~I risk $\alpha$, and separate \texttt{known $N_c$} vs \texttt{unknown $N_c$} modes.
+    \item \textit{Hard Stop Criteria:} Stop active-search development if (a) \texttt{dim} alone already satisfies $D(f)\le \tau$ within byte cap $B$, (b) \texttt{O2} already solves the exact stopping problem, or (c) the simple rule \textit{``expand to \texttt{joint} only when \texttt{dim} fails $D(f)\le \tau$ within $B$''} matches adaptive search.
+  \end{enumerate}
+\end{itemize}
+
+\section{Compact Comparison Matrix \& Mutually Exclusive Decision Tree}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{L{2.2cm} Y Y Y Y}
+\toprule
+\textbf{Criterion} & \textbf{Pathway A (\texttt{G1})} & \textbf{Pathway B (\texttt{G6})} & \textbf{Pathway C (\texttt{G7})} & \textbf{Pathway D (\texttt{XG01})} \\
+\midrule
+\textbf{Governance} & Tier 1 (In-scope) & Tier 2 (Needs §7) & Tier 2 (\textbf{Deferred}: \texttt{O1}) & Tier 3 (\textbf{Out-of-ledger}) \\
+\textbf{Compute} & 1 GPU (2h) $\to$ CPU & 1 consumer GPU & 1 consumer GPU & CPU-only \\
+\textbf{Key Asset} & 0 overlaps (\texttt{S1}--\texttt{S27}) & Highest venue ceiling & 5 peer-reviewed anchors & Deep k-NN mechanics \\
+\textbf{Kill Risk} & \texttt{Rule E}/LOO beats \texttt{B} & Set size / $<50\%$ accept & Source-TS + \texttt{CLIPTTA} & \texttt{O2} overlap / free labels \\
+\bottomrule
+\end{tabularx}
+\caption{Side-by-side comparison of the four concrete research entry pathways.}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  q/.style={rectangle, rounded corners=2mm, draw=primary, fill=lightbg,
+            text width=4.8cm, align=center, font=\footnotesize, minimum height=1.1cm},
+  ans/.style={rectangle, rounded corners=2mm, draw=okgreen, fill=okbg,
+              text width=4.5cm, align=center, font=\footnotesize, minimum height=1.05cm},
+  def/.style={rectangle, rounded corners=2mm, draw=accent, fill=warnbg,
+              text width=4.5cm, align=center, font=\footnotesize, minimum height=1.05cm},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, color=primary},
+  lbl/.style={font=\scriptsize\bfseries, fill=white, inner sep=1.5pt}
+]
+  \node[q] (q1) {\textbf{Q1:} Stay strictly in-scope (no §7 vote) OR lowest-GPU fastest first paper?};
+  \node[ans, right=2.2cm of q1] (pa) {\textbf{Choose Pathway A (\texttt{G1})}\\In-scope \#1 · 2h GPU $\to$ CPU\\(Fallback if killed $\to$ Q2)};
+
+  \node[ans, below=0.55cm of pa] (pb) {\textbf{Choose Pathway B (\texttt{G6})}\\Recommended B/C tie-breaker\\(\texttt{SCRC} \& \texttt{Kandinsky} audited)};
+  \node[q] (q2) at (q1 |- pb) {\textbf{Q2:} §7 expansion + 1 GPU approved? Safety/abstention vs corruption TTA?};
+
+  \node[def, below=0.55cm of pb] (pc) {\textbf{Audit \texttt{O1} (\texttt{L-TTA}) $\to$ Pathway C (\texttt{G7})}\\Online corruption gating\\(Fallback if killed $\to$ \texttt{G6})};
+
+  \node[def, below=0.55cm of pc] (pd) {\textbf{Audit \texttt{O2} + \texttt{runs.csv} $\to$ Pathway D}\\Start \texttt{XG03} $\to$ \texttt{XG02} $\to$ \texttt{XG01}\\(Promote CSV + lock byte cap $B$)};
+  \node[q] (q3) at (q1 |- pd) {\textbf{Q3:} Advisor mandates Dec 26 \texttt{X1$\times$X2} k-NN compression study?};
+
+  \draw[arr] (q1) -- node[lbl, above]{YES} (pa);
+  \draw[arr] (q1) -- node[lbl, left]{NO} (q2);
+  \draw[arr] (q2) -- node[lbl, above]{Safety / CP} (pb);
+  \draw[arr] (q2.south east) -- ++(0.35,0) |- node[lbl, pos=0.76, above]{Corruptions / TTA} (pc.west);
+  \draw[arr] (q2) -- node[lbl, left]{NO} (q3);
+  \draw[arr] (q3) -- node[lbl, above]{YES} (pd);
+\end{tikzpicture}%
+}
+\caption{Mutually exclusive Day-1 decision tree for the team (\texttt{tducn}, Tony, Ân) and advisor meeting.}
+\end{figure}
+
+\textbf{Day-1 Pre-Meeting Zero-GPU Checklist:} (1)~Assign one human second reader in \repo{.tmb/DELEGATES.md} to verify anchor evidence rows of the leading pathway; (2)~manually download and audit \texttt{O1} (\texttt{L-TTA}) if considering \texttt{G7}, or \texttt{O2} (\texttt{Certified Stopping}) if considering \texttt{XG01}; (3)~check exact per-class test counts on \texttt{ImageNet-R}/\texttt{ImageNet-Sketch} (for \texttt{G6}) or locate \texttt{runs.csv} + real byte cap $B$ (for \texttt{XG01}); (4)~lock $\delta$ before viewing any test metric.
+
+% ==============================================================================
+% CHAPTER 7: EGM AUDIT, EVIDENCE LEDGER & BIBLIOGRAPHY
+% ==============================================================================
+\chapter[EGM Audit, Ledger \& References]{EGM Goldfish Audit, Evidence Ledger \& Full References}
+
+\section{Independent Adversarial Audit (EGM Goldfish Review --- 27 December 2026)}
+
+Three fresh-context Goldfish subagents independently audited \repo{research-pathways.md} against \repo{notes/evidence.csv}, \repo{logs/source-search-history.md}, \repo{.tmb/PLAN.md}, and \repo{tasks/task2612/} without prior conversation context. Every P0, Major, and Comprehension defect was resolved before compiling this report:
+
+\begingroup\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{L{3.55cm} L{5.9cm} L{5.9cm}}
+\toprule
+\textbf{Goldfish Role} & \textbf{Key Defects Caught} & \textbf{Exact Resolution Applied} \\
+\midrule
+\endhead
+\textbf{Hostile Design Critic}\newline{\scriptsize(\texttt{egm-design})} & Scope conflation \& pre-D5 GPU contradictions; \texttt{G6} binary \texttt{Waterbirds} degeneracy, omitted \texttt{PCC}/\texttt{CALCoDe}/\texttt{SCRC} baselines, calibration leakage, \& 100\%-hard-class abstention loophole; \texttt{G7} leaky target-TS kill-test, \texttt{ORDER11} meta-leakage, \& missing clean fine-grained \texttt{SigLIP}; \texttt{G1} \texttt{CIFAR-10} saturation \& omitted continuous loss/LOO-CV; \texttt{XG01} uncounted encoder bytes. & Enforced strict 3-tier governance \& uniform pre-D5 gate; downgraded \texttt{G7}/\texttt{XG01} to Deferred pending \texttt{O1}/\texttt{O2}; added \texttt{PLAN.md} §5 4-column table; fixed all four Pilot-0 protocols, baselines, disjoint splits, and \texttt{AND}/3-way kill-gates. \\
+\textbf{Traceability Auditor}\newline{\scriptsize(\texttt{egm-codebase-details})} & Verified \textbf{63/63} \texttt{evidence.csv} rows and all \texttt{D3.1}--\texttt{D3.4}/\texttt{S27} numbers exact; caught \texttt{25+3} local row split (\texttt{E01}--\texttt{E25} vs \texttt{N01}--\texttt{N03}), stale \texttt{gap-synthesis.md} §7 index, \texttt{G6} \texttt{AND}/\texttt{OR} drift, \texttt{P32-C1} rounding, and unlogged \texttt{TTABC}/\texttt{CLIPTTA} links. & Corrected local counts and paths; updated \texttt{gap-synthesis.md} §7 \& §6.3; restored exact \texttt{P32-C1} numbers (\texttt{+5.46..+46.88}~pp) and \texttt{TPT} scoping; logged \texttt{O1}/\texttt{O2} and official code links in \texttt{source-search-history.md}. \\
+\textbf{Naive Reader Auditor}\newline{\scriptsize(\texttt{egm-comprehension})} & Undefined Pathway~D symbols ($f_0, D(f), \Delta S = \Delta A - \Delta M$, $>2r$, denominator counterexample); unexpanded acronyms; overloaded symbols (\texttt{A--D}, $R$, $m$, $k$); non-exclusive decision tree; wide tables for bilingual LaTeX. & Added Chapter~1 Pipeline Spine \& Notation Glossary; disambiguated $m_{\text{val}}$/$m_{\text{cal}}$, $N_{\text{resamp}}$, \texttt{Branch 1--4}, \texttt{dim-$M$}; defined all Pathway~D math inline; built mutually exclusive decision tree and compact tables. \\
+\bottomrule
+\caption{Summary of the 3-agent EGM Goldfish independent review (does not replace human second-reader sign-off).}
+\end{longtable}
+\endgroup
+
+\section{Complete Evidence Ledger Index (\texorpdfstring{\repo{notes/evidence.csv}}{notes/evidence.csv}: 63 Verified Rows)}
+
+\begingroup\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{L{3.0cm} L{2.1cm} L{10.4cm}}
+\toprule
+\textbf{ID Range} & \textbf{Search Tag} & \textbf{Verified Coverage} \\
+\midrule
+\endhead
+\texttt{P01-C1..P08-C2} & \texttt{OR1}--\texttt{SC4} & 16 rows: Kirsch (1957), Bledsoe--Browning (1959), Fukushima (1979/80), LeCun (1989/98), Cover--Hart (1967), Csurka (2004), Deng (2009) --- 9 full texts, 119 pp. \\
+\texttt{P09-C1..P15-C2} & \texttt{S1}--\texttt{S24} & 9 rows: VIBES, EGiME, Renggli, Agostinelli, Yang + \texttt{SubpopBench} tie audit, Shimabucoro TMLR 11/2024, VIBES git tree \& tie recomputation. \\
+\texttt{P16-C1..P26-C1} & \texttt{S25} & 11 rows: 5 \texttt{S24} leads (\texttt{LOVM}, \texttt{OOD-Chameleon}, \texttt{ACE}, \texttt{MARLA}, \texttt{ITM}) + Sarridis, LAION-C, SpuriVerse, MMVP, CDIM, $A^2$. \\
+\texttt{P27-C1..P39-C1} & \texttt{S26} & 13 rows: Expanded-scope \texttt{G6}--\texttt{G8} (\texttt{2608.19376}, \texttt{2611.00026}, \texttt{Conf-OT}, \texttt{CALCoDe}, \texttt{PCC}, \texttt{TTA-VLM}, \texttt{UnInfo}, \texttt{LMR}, \texttt{ORDER11}, \texttt{Anzaku}, \texttt{ReGT}, \texttt{REVEAL}, Herzog CVPR'26). \\
+\texttt{P40-C1..P52-C1} & \texttt{S27} & 14 rows (13 arXiv PDFs): \texttt{D3.1}--\texttt{D3.4} (Bruna--Mallat, ResNet, ConvNeXt, DINOv2) + \texttt{SCRC}, \texttt{Kandinsky CP}, \texttt{CLIPTTA}, \texttt{TTABC}, \texttt{2503.18258}, \texttt{RCAP}, \texttt{2610.06846}, TMLR'25 \texttt{2307.08187} \& \texttt{2507.07780}. \\
+\texttt{E01..E25, N01..N03} & \texttt{task2612*} & 25 CSV rows + 3 notes (local Tier~3 track, not yet promoted to \repo{notes/evidence.csv}): LDPP, ProtoNN, Müksch, Active Testing, CODA, Pareto Testing, GuideBO, Kuboyama, NCA, SqueezeFit, RAE, Kordos, NUCS, REDUCR, Li, Liu--Han, Edge CNN, ALT-MAS, Xu, PPAT. \\
+\bottomrule
+\caption{Consolidated traceability index across repository and local research records.}
+\end{longtable}
+\endgroup
+
+\section{Full-Title Hyperlinked References}
+\scriptsize
+\begin{itemize}
+  \item \textbf{D1--D2 Historical (\texttt{P01}--\texttt{P08}):}
+    R. A. Kirsch et al. (EJCC 1957), \textit{Experiments in Processing Pictorial Information with a Digital Computer} (\url{https://doi.org/10.1145/1457720.1457763});
+    W. W. Bledsoe \& I. Browning (EJCC 1959), \textit{Pattern Recognition and Reading by Machine} (\url{https://doi.org/10.1145/1460299.1460326});
+    T. Cover \& P. Hart (IEEE TIT 1967), \textit{Nearest Neighbor Pattern Classification} (\url{https://doi.org/10.1109/TIT.1967.1053964});
+    K. Fukushima (IJCAI 1979 / \textit{Biol. Cybern.} 1980), \textit{Neocognitron} (\url{https://ijcai.org/proceedings/1979/0066.pdf}; \url{https://doi.org/10.1007/BF00344251});
+    Y. LeCun et al. (\textit{Neural Comput.} 1989), \textit{Backpropagation Applied to Handwritten Zip Code Recognition} (\url{https://doi.org/10.1162/neco.1989.1.4.541});
+    Y. LeCun et al. (Proc. IEEE 1998), \textit{Gradient-Based Learning Applied to Document Recognition} (\url{https://doi.org/10.1109/5.726791});
+    G. Csurka et al. (ECCV W 2004), \textit{Visual Categorization with Bags of Keypoints} (\url{https://www.cse.psu.edu/~rtc12/CSE586/papers/bowCsurka-eccv-04.pdf});
+    J. Deng et al. (CVPR 2009), \textit{ImageNet: A Large-Scale Hierarchical Image Database} (\url{https://doi.org/10.1109/CVPR.2009.5206848}).
+
+  \item \textbf{D3 Primary Comparisons (\texttt{P40}--\texttt{P43}):}
+    J. Bruna \& S. Mallat (2012/2013), \textit{Invariant Scattering Convolution Networks} (\url{https://arxiv.org/abs/1203.1513});
+    K. He et al. (CVPR 2016), \textit{Deep Residual Learning for Image Recognition} (\url{https://arxiv.org/abs/1512.03385});
+    Z. Liu et al. (CVPR 2022), \textit{A ConvNet for the 2020s} (\url{https://arxiv.org/abs/2201.03545});
+    M. Oquab et al. (TMLR 01/2024), \textit{DINOv2: Learning Robust Visual Features without Supervision} (\url{https://arxiv.org/abs/2304.07193}).
+
+  \item \textbf{D4 Model Selection, Ties \& Calibration (\texttt{P09}--\texttt{P20}, \texttt{P48}--\texttt{P52}):}
+    C. Renggli et al. (2022), \textit{Which Model to Transfer? Finding the Needle in the Growing Haystack} (\url{https://arxiv.org/abs/2010.06402});
+    A. Agostinelli et al. (2022), \textit{Transferability Metrics for Selecting Source Model Ensembles} (\url{https://arxiv.org/abs/2204.01403});
+    Y. Yang et al. (ICML 2023), \textit{Change is Hard: A Closer Look at Subpopulation Shift} (\url{https://proceedings.mlr.press/v202/yang23s.html});
+    L. Shimabucoro et al. (TMLR 11/2024), \textit{Evaluating the Evaluators: Are Validation Procedures in Few-Shot Learning Fit for Purpose?} (\url{https://openreview.net/forum?id=dKKY2mDEnD});
+    J. Guerin et al. (BMVC 2025), \textit{VIBES: Vision Backbone Efficient Selection} (\url{https://bmvc2025.bmva.org/proceedings/788/});
+    H. Jin et al. (2026), \textit{EGiME} (\url{https://arxiv.org/abs/2610.27029});
+    Kwon et al. (2026), \textit{Good Rankings, Poor Choices?} (\url{https://arxiv.org/abs/2610.34685});
+    Jiang \& Teney (ICML 2025), \textit{OOD-Chameleon} (\url{https://proceedings.mlr.press/v267/jiang25g.html});
+    Daniels et al. (2025), \textit{ACE and Diverse Generalization via Selective Disagreement} (\url{https://arxiv.org/abs/2509.07955});
+    Gourabathina et al. (NeurIPS 2026), \textit{Rank-Constrained Adaptation for Reliable Real-World Performance (MARLA)} (\url{https://arxiv.org/abs/2602.06924});
+    Zheng et al. (NeurIPS 2025), \textit{Implicit Modeling for Transferability Estimation of Vision Foundation Models (ITM)} (\url{https://arxiv.org/abs/2510.23145});
+    V. Mulchandani \& J.-E. Kim (ICLR 2025), \textit{Severing Spurious Correlations with Data Pruning} (\url{https://arxiv.org/abs/2503.18258});
+    A. Hassan et al. (2026), \textit{RCAP: Robust, Class-Aware, Probabilistic Dynamic Dataset Pruning} (\url{https://arxiv.org/abs/2606.11761});
+    H. Deng, Z. Lin \& Y. Yang (2026), \textit{Does Group Robustness Survive a New Classifier Head?} (\url{https://arxiv.org/abs/2610.06846});
+    H. Naganuma et al. (TMLR 04/2025), \textit{An Empirical Study of Pre-trained Model Selection for OOD Generalization and Calibration} (\url{https://arxiv.org/abs/2307.08187});
+    M. Roschewitz et al. (TMLR 10/2025), \textit{Where Are We with Calibration Under Dataset Shift in Image Classification?} (\url{https://arxiv.org/abs/2507.07780}).
+
+  \item \textbf{VLM/OOD Failures \& Expanded Frontier (\texttt{P21}--\texttt{P39}, \texttt{P44}--\texttt{P47}):}
+    I. Sarridis et al. (ACM MM 2026), \textit{Scaling Vision-Language Models Is Not Enough to Mitigate Bias} (\url{https://arxiv.org/abs/2607.28211});
+    Z. Li et al. (ICML 2025), \textit{LAION-C} (\url{https://proceedings.mlr.press/v267/li25x.html});
+    Yang et al. (NeurIPS 2025 D\&B), \textit{Escaping the SpuriVerse} (\url{https://arxiv.org/abs/2506.18322});
+    S. Tong et al. (CVPR 2024), \textit{Eyes Wide Shut? (MMVP)} (\url{https://arxiv.org/abs/2401.06209});
+    Kim et al. (NeurIPS 2026), \textit{Bridging CLIP with DINO (CDIM)} (\url{https://arxiv.org/abs/2611.04489});
+    Rammohan et al. (NeurIPS 2026), \textit{$A^2$: Smaller Self-Supervised ViTs Localize Better} (\url{https://arxiv.org/abs/2606.03148});
+    Sharma \& Dutta (ECCV 2026 UNCV W), \textit{Does Marginal Coverage Guarantee Class-Conditional Safety for Zero-Shot VLMs Under Shift?} (\url{https://arxiv.org/abs/2608.19376});
+    Sahoo et al. (2026), \textit{The Margin Knows the Background} (\url{https://arxiv.org/abs/2611.00026});
+    Silva-Rodr\'iguez et al. (CVPR 2025), \textit{Conf-OT} (\url{https://arxiv.org/abs/2505.24693});
+    Akhtar \& Tanveer (2026), \textit{CALCoDe} (\url{https://arxiv.org/abs/2607.28696});
+    Octadion et al. (2026), \textit{PCC} (\url{https://arxiv.org/abs/2610.25349});
+    Y. Xu, W. Guo \& Z. Wei (2026), \textit{Selective Conformal Risk Control (SCRC)} (\url{https://arxiv.org/abs/2512.12844});
+    K. Bairaktari, J. Wu \& Z. S. Wu (2025), \textit{Kandinsky Conformal Prediction} (\url{https://arxiv.org/abs/2502.17264});
+    Sheng et al. (NeurIPS 2025 D\&B), \textit{The Illusion of Progress? (TTA-VLM)} (\url{https://arxiv.org/abs/2506.24000});
+    Adachi et al. (TMLR), \textit{Uniformity First (UnInfo)} (\url{https://arxiv.org/abs/2505.12912});
+    Huang et al. (ACM MM 2026), \textit{Local Margin Restoration (LMR)} (\url{https://arxiv.org/abs/2608.02216});
+    M. Lafon et al. (NeurIPS 2025), \textit{CLIPTTA: Robust Contrastive Vision-Language Test-Time Adaptation} (\url{https://arxiv.org/abs/2507.14312});
+    J. Huang et al. (NeurIPS 2026), \textit{What Drives Test-Time Adaptation for CLIP? (TTABC)} (\url{https://arxiv.org/abs/2606.14299});
+    Jhawar \& Wang (2026), \textit{ORDER11 Stream-Order TTA Selection} (\url{https://arxiv.org/abs/2609.11235});
+    Anzaku et al. (2025), \textit{PatchML / ImageNetV2-ML} (\url{https://arxiv.org/abs/2412.18409});
+    Kisel et al. (2026), \textit{ReGT} (\url{https://arxiv.org/abs/2603.06578});
+    Pang et al. (2025), \textit{REVEAL} (\url{https://arxiv.org/abs/2505.16149});
+    Herzog \& M\"uller (CVPR 2026), \textit{Reevaluating the Intra-Modal Misalignment Hypothesis in CLIP} (\url{https://arxiv.org/abs/2603.16100}).
+
+  \item \textbf{Tier 3 Constrained k-NN \& Methodology (\texttt{E01}--\texttt{E25}, \texttt{N01}--\texttt{N03}):}
+    Villegas \& Paredes (CVPR 2008, LDPP); Gupta et al. (ICML 2017, ProtoNN, \url{https://proceedings.mlr.press/v70/gupta17a.html});
+    M\"uksch et al. (2020, \url{https://arxiv.org/abs/2005.04968}); Kossen et al. (ICML 2021, Active Testing);
+    Kay et al. (ICCV 2025, CODA, \url{https://arxiv.org/abs/2507.23771}); Laufer-Goldshtein et al. (Pareto Testing \url{https://arxiv.org/abs/2210.07913}; GuideBO \url{https://arxiv.org/abs/2312.01692});
+    Kuboyama (2026, \url{https://arxiv.org/abs/2609.18622}); Ha et al. (ALT-MAS, \url{https://arxiv.org/abs/2104.04999});
+    Xu et al. (2024, \url{https://arxiv.org/abs/2406.10490}); Ashouritaklimi et al. (PPAT, \url{https://arxiv.org/abs/2607.08347});
+    McWhirter et al. (SqueezeFit, \url{https://arxiv.org/abs/1812.02768}); Zhang \& Zhao (RAE, \url{https://arxiv.org/abs/2509.25839});
+    Zhang et al. (NUCS, \url{https://arxiv.org/abs/2504.13234}); Bankes et al. (NeurIPS 2024, REDUCR);
+    Li et al. (2021, \url{https://arxiv.org/abs/2108.13465}); Liu \& Han (2026, \url{https://arxiv.org/abs/2609.22894});
+    Robinson, Saldanha \& McKoy (AHRQ 2011, \url{https://www.ncbi.nlm.nih.gov/books/NBK62483/}); Petersen et al. (IST 2015); Wohlin (EASE 2014); Tong et al. (REPRISE 2019).
+\end{itemize}
+\normalsize
+
 \end{document}
-
