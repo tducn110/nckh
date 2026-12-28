@@ -2,6 +2,12 @@
 
 This repository reviews labelled image recognition and classification from image capture through processing methods, CNNs and later pipelines. Its main purpose is to build context and identify a research gap that can be supported by prior work and tested with evidence.
 
+## Review for 29 December 2026
+
+Start with the [team brief in Vietnamese](giaoviec.md) and the updated [Vietnamese](latex/research_gap_report_vi.pdf) or [English](latex/research_gap_report_en.pdf) report. Gap 1, Gap 2 and Gap 3 in the reports correspond to `G1`, `G6` and `G7`. All three remain candidates. Independent review and the D4.5 decision are pending. No new model experiments have been run.
+
+The [search log](logs/source-search-history.md) and [evidence table](notes/evidence.csv) cover S28 with 65 evidence rows. The internal logbooks `main.pdf` and `main_vi.pdf` are S27 snapshots. S28 resolved the L-TTA access issue (O1) through the conference PDF. O2 is still open for the separate k-NN track.
+
 ## Start here
 
 1. Read this guide and [DELEGATES.md](.tmb/DELEGATES.md).
@@ -45,8 +51,8 @@ See the evidence-backed state in [ROADMAP.md](.tmb/ROADMAP.md). Completion of D1
 
 ## Needs deeper review
 
-1. **D3 · Model comparisons:** check the four planned comparisons against their original tables, including sample-size exceptions, normalization differences, evaluation protocols and training changes. Review whether recent CNN and non-CNN papers through the chosen cutoff support the historical account.
-2. **D4 · Research gaps:** `S25–S28` screening is synthesized in [gap-synthesis.md](topics/03_model_selection_and_research_gaps/gap-synthesis.md), [research-pathways.md](topics/03_model_selection_and_research_gaps/research-pathways.md), and [latex/research_gap_report_en.pdf](latex/research_gap_report_en.pdf). All four counterevidence targets (`SCRC`, `Kandinsky CP`, `L-TTA`, `CLIPTTA`) plus `TTABC` and `arXiv:2612.32927` are now full-PDF audited; choose 1 primary candidate (`G1` in-scope vs `G6` or `G7` expanded-scope), prespecify practical threshold `delta`, and obtain independent second-reader verification before D5.
+1. **D3 · Model comparisons.** S27 checked the four primary comparisons (`P40-C1` to `P43-C1`). Review the remaining architecture, scaling and device latency comparisons, then independently check the sample-size exceptions, normalization differences and evaluation protocols.
+2. **D4 · Research gaps.** Compare [the three candidates](topics/03_model_selection_and_research_gaps/research-pathways.md) against their closest prior work. S27 and S28 recorded first readings of SCRC, Kandinsky CP, CLIPTTA, TTABC, L-TTA and the logit standardization preprint. A second reader should verify the claims and the team should justify a minimum useful effect before advancing at most one candidate. G6 and G7 also need a scope decision.
 3. **G1 data constraint (`P15-C2`, audited):** pinned `VIBES` (`6e350f0`) stores **0 per-image predictions** (only 8 aggregate CSVs with `n_replicates=1` and 2 HDF5 split-index files; regenerating the 1,322-model pool needs `>1 TB`). Testing `G1` requires generating compact frozen-split per-image predictions after team approval.
 4. **Research value and feasibility:** identify who would use a result, what decision would change, what effect would be useful, and whether data and resources can measure it.
 5. **Scope discussion:** agree how broadly the review covers 2D and 3D images, image formation, capture devices and practical tasks. Keep detection, segmentation and multi-label classification distinct when their units or metrics differ.
@@ -73,6 +79,7 @@ Questions for the next discussion:
 - [Review protocol](notes/review-protocol.md) defines scope and source checks.
 - [LaTeX reports](latex/) contain the bilingual academic Research Gap Reports ([research_gap_report_en.tex](latex/research_gap_report_en.tex) / `research_gap_report_en.pdf`, [research_gap_report_vi.tex](latex/research_gap_report_vi.tex) / `research_gap_report_vi.pdf`, [references.bib](latex/references.bib)) and parallel internal progress logbooks ([main.tex](latex/main.tex) / `main.pdf`, [main_vi.tex](latex/main_vi.tex) / `main_vi.pdf`).
 - [LAYOUT.md](.tmb/LAYOUT.md) maps artifact ownership and project flow.
+- The [24 December exploratory scan](https://github.com/tducn110/nckh/blob/c9200549f6b7eca26266bc115bf2179ef7a9c820/research/image-classification-research-gap-scan.md) is available in the repository history. Its earlier candidate labels differ from those in the current synthesis.
 
 ## Commit and pull request
 

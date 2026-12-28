@@ -1,8 +1,10 @@
 # Research Gap Synthesis: Model Selection, Robustness, and Evaluation Limits (D1–D4)
 
-**Date:** 25 December 2026 *(Updated 27 December 2026 via `S27` Addendum in §6.3)*
+**Review history** · 25 December 2026, with S27 and S28 updates on 27 December. The S28 note below supersedes earlier access and screening statuses.
 **Project state:** D1–D2 complete (2/5 research phases); D3 primary tables (`D3.1`–`D3.4`) verified in `S27` (`P40-C1`–`P43-C1`, remaining D3 comparisons awaiting approval); D4 exploratory and open (**D4.5 gate NOT passed; novelty NOT proven**); D5 not started (`proposal.md` not created; zero model experiments executed).
-**Review status:** Single-reviewer selective synthesis integrating the D1–D2 primary-source ledger (`P01`–`P08`), preliminary D4 gap audits (`S1`–`S24`, `P09`–`P15`), the `S25` current-scope verification pass (`P16`–`P26`), the `S26` expanded-scope frontier pass (`P27`–`P39`), and the `S27` D3 + counterevidence resolution pass (`P40`–`P52`; 63 verified rows total). Independent human second-reader verification (`tducn`, `Tony`, or `Ân`) remains open in [DELEGATES.md](../../.tmb/DELEGATES.md).
+**Review status** · The [evidence table](../../notes/evidence.csv) contained 63 rows through S27. S28 added `P53-C1` and `P54-C1`, bringing the total to 65. Independent human verification is still open in [DELEGATES.md](../../.tmb/DELEGATES.md).
+
+**S28 update** · Earlier requests for the full texts of SCRC, Kandinsky CP and CLIPTTA were addressed in §6.3. The [search log](../../logs/source-search-history.md) records the L-TTA conference PDF (`P53-C1`, O1 resolved) and the exposure-gated logit standardization preprint (`P54-C1`). Their reported endpoints still need independent comparison with G7. O2 concerns the separate XG01 track. See the [current decision table](research-pathways.md).
 
 **Scope separation (per [PLAN.md](../../.tmb/PLAN.md) §7):**
 - **Part A (Sections 1–4, `G1`–`G5` and historical seeds `H1`–`H2`):** Current repository scope.

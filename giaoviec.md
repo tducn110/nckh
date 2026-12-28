@@ -1,7 +1,7 @@
 # Giao việc — Review phân loại ảnh có nhãn
 
 Cập nhật: 28/12/2026  
-Repo: [tducn110/nckh](https://github.com/tducn110/nckh)  
+Repo [tducn110/nckh](https://github.com/tducn110/nckh)<br>
 Nhánh làm việc ưu tiên: [tducn](https://github.com/tducn110/nckh/tree/tducn)  
 Mốc báo cáo đang dùng: 29/12/2026
 
@@ -18,50 +18,59 @@ Hoàn thiện bản review để nhóm có thể trình bày một mạch lập 
 
 Đây là tài liệu giao việc cho đợt review. Các hướng G1/G6/G7 đang là ứng viên để kiểm tra; chưa được xem là novelty đã xác nhận. Chỉ chọn tối đa một hướng chính để đưa sang proposal.
 
-## 2. Nguồn chuẩn trên nhánh tducn
+## 2. Tài liệu làm việc
 
-Dùng các file dưới đây làm nguồn làm việc. Khi hai file nói khác nhau, ghi lại mâu thuẫn và đối chiếu với sổ bằng chứng cùng roadmap.
+Dùng [nhật ký S28](logs/source-search-history.md) và [sổ bằng chứng](notes/evidence.csv) để tra những thay đổi sau S27. Hai bản `main*.pdf` ghi lại tiến độ đến S27. Khi trình bày trước nhóm, dùng [báo cáo tiếng Việt](latex/research_gap_report_vi.pdf) hoặc [bản tiếng Anh](latex/research_gap_report_en.pdf).
 
-- [Roadmap và trạng thái thực thi](https://github.com/tducn110/nckh/blob/tducn/.tmb/ROADMAP.md)
-- [Plan và các cổng quyết định D1–D5](https://github.com/tducn110/nckh/blob/tducn/.tmb/PLAN.md)
-- [Bảng giao việc/claim hiện tại](https://github.com/tducn110/nckh/blob/tducn/.tmb/DELEGATES.md)
-- [Tổng hợp gap và quyết định ứng viên](https://github.com/tducn110/nckh/blob/tducn/topics/03_model_selection_and_research_gaps/gap-synthesis.md)
-- [Ghi chú gap G1 và kiểm tra VIBES](https://github.com/tducn110/nckh/blob/tducn/topics/03_model_selection_and_research_gaps/gaps.md)
-- [Các pathway nghiên cứu và thiết kế thử nghiệm sơ bộ](https://github.com/tducn110/nckh/blob/tducn/topics/03_model_selection_and_research_gaps/research-pathways.md)
-- [Bản tổng quan tiếng Việt](https://github.com/tducn110/nckh/blob/tducn/latex/main_vi.tex)
-- [Báo cáo research gap tiếng Việt](https://github.com/tducn110/nckh/blob/tducn/latex/research_gap_report_vi.tex)
-- [Sổ bằng chứng](https://github.com/tducn110/nckh/blob/tducn/notes/evidence.csv)
-- [Lịch sử truy vấn và kiểm tra nguồn](https://github.com/tducn110/nckh/blob/tducn/logs/source-search-history.md)
+- [Roadmap và trạng thái thực thi](.tmb/ROADMAP.md)
+- [Plan và các cổng quyết định D1–D5](.tmb/PLAN.md)
+- [Bảng giao việc/claim hiện tại](.tmb/DELEGATES.md)
+- [Tổng hợp gap và quyết định ứng viên](topics/03_model_selection_and_research_gaps/gap-synthesis.md)
+- [Ghi chú gap G1 và kiểm tra VIBES](topics/03_model_selection_and_research_gaps/gaps.md)
+- [Các pathway nghiên cứu và thiết kế thử nghiệm sơ bộ](topics/03_model_selection_and_research_gaps/research-pathways.md)
+- [Bản tổng quan tiếng Việt](latex/main_vi.tex)
+- [Báo cáo research gap tiếng Việt](latex/research_gap_report_vi.tex)
+- [Sổ bằng chứng](notes/evidence.csv)
+- [Lịch sử truy vấn và kiểm tra nguồn](logs/source-search-history.md)
 
-## 3. Trạng thái đã kiểm tra
+## 3. Trạng thái đến S28
 
-| Hạng mục | Hiện trạng trên nhánh tducn | Việc còn lại |
+| Hạng mục | Hiện trạng theo bằng chứng | Việc còn lại |
 |---|---|---|
 | Historical context | Có chương lịch sử trong main_vi.tex; D1–D2 được roadmap ghi là hoàn tất. | Rà lại chuyển đoạn và bảo đảm câu chuyện giải thích cơ chế, lý do thay đổi, dữ liệu và giới hạn; không biến ví dụ đơn lẻ thành kết luận tổng quát. |
 | Topic & scope | Đã có đơn vị dự đoán, phương pháp review và ranh giới nhiệm vụ. | Nhóm cần xác nhận scope cuối; G6/G7 là đề xuất mở rộng scope theo PLAN §7. |
-| Research Questions | Có câu hỏi cho nhiều ứng viên trong synthesis/pathways. | Chốt một RQ chính sau khi nhóm so sánh bằng chứng, giá trị ứng dụng và khả năng kiểm chứng. |
+| Research Questions | Có câu hỏi cho nhiều ứng viên trong synthesis/pathways. | So sánh bằng chứng, giá trị ứng dụng và khả năng kiểm chứng trước khi chọn tối đa một RQ chính. |
 | Related work | Có nhiều nguồn sơ cấp, bảng so sánh và evidence.csv; D3.1–D3.4 đã được kiểm tra ở lượt S27. | Hoàn thiện phần còn mở, sắp xếp trực tiếp theo RQ đã chọn và nhờ người thứ hai rà claim trọng yếu. |
 | Research Gap | Có nhiều ứng viên và bảng quyết định. | D4.5 chưa qua: novelty chưa chứng minh; còn thiếu reviewer thứ hai, ngưỡng hiệu quả có căn cứ ứng dụng và một số kiểm tra dữ liệu/đối chứng. |
 | Research proposal | Có thiết kế sơ bộ trong research-pathways.md và báo cáo gap. | D5 chưa bắt đầu; chưa có proposal.md được duyệt; chưa chạy thí nghiệm mới. |
 
-### Ba ứng viên cần phân biệt
+### Ba ứng viên trong báo cáo
 
-- **G1 — đang nằm trong scope hiện tại:** chọn frozen pretrained backbone khi ít nhãn validation; kiểm tra worst-class recall và tác động của validation ties/tie-breaking. Vướng mắc dữ liệu: VIBES revision đã kiểm tra chỉ có aggregate CSV, không có per-image predictions.
-- **G6 — hướng mở rộng scope:** kết hợp selective abstention và conformal prediction theo lớp dưới distribution shift, khi target calibration ít nhãn. Còn cần kiểm tra toàn văn SCRC và Kandinsky CP, kiểm tra số lượng ảnh mỗi lớp và xin nhóm duyệt mở rộng scope.
-- **G7 — hướng mở rộng scope:** cổng quyết định unlabeled Adapt-vs-Keep cho VLM test-time adaptation, với guardrail calibration và worst-class. Còn cần kiểm tra toàn văn các counterevidence đã nêu trong roadmap, đặc biệt L-TTA và ClipTTA, và kiểm tra liệu temperature scaling có giải thích được hiệu ứng hay không.
+Gap 1, Gap 2 và Gap 3 tương ứng với G1, G6 và G7 trong sổ nghiên cứu. 65 dòng trong `evidence.csv` gồm các nhận định, kết quả rà mã nguồn và phép tính lại. Một paper có thể đóng góp nhiều dòng.
 
-G2–G5, G8, H1–H2 và XG01–XG05 được giữ trong synthesis ở vai trò dự phòng, đã hoãn hoặc ngoài sổ chính. Không gộp chúng thành ba ứng viên chính nếu chưa có quyết định scope.
+- **G1 · Chọn backbone khi ít nhãn.** Kiểm tra `worst-class recall` và ảnh hưởng của `tie-breaking`. Trong [bảng VIBES](topics/03_model_selection_and_research_gaps/vibes-ties.csv), 12/24 nhóm đồng hạng theo validation accuracy. `P15-C1/C2` chỉ có điểm tổng hợp. Để đo tác động lên từng lớp cần dự đoán từng ảnh, nhãn, split và ID mô hình.
+- **G6 · Selective abstention và conformal prediction.** S27 đã rà toàn văn SCRC và Kandinsky CP (`P44-C1`, `P45-C1`). Cần đối chiếu giả định dưới distribution shift, số ảnh được chấp nhận ở từng lớp và ngân sách nhãn calibration. Hướng này cần duyệt mở rộng scope.
+- **G7 · Adapt, Keep hoặc Reset.** S27 đã rà CLIPTTA và TTABC (`P46-C1`, `P47-C1`). S28 đã đọc L-TTA (`P53-C1`, giải quyết O1) và bài về chuẩn hóa logit (`P54-C1`). Cần đối chiếu quyết định của từng phương pháp với ECE và worst-class recall, gồm cả baseline dùng temperature scaling trên dữ liệu nguồn. Hướng này cần duyệt mở rộng scope.
+
+G2–G5, G8, H1–H2 và XG01–XG05 được ghi trong `research-pathways.md` ở vai trò dự phòng, đã hoãn hoặc ngoài sổ chính. Không gộp chúng thành ba ứng viên chính nếu chưa có quyết định scope.
 
 ## 4. Phân công
 
-Tên hai thành viên còn lại đang để placeholder. Điền tên thật và ngày nhận việc khi nhóm thống nhất; không tự gán tên.
+A và B là vai trò đề xuất. Mỗi bạn tự nhận việc và ghi tên người đọc chéo trong [bảng nhận việc](.tmb/DELEGATES.md#3-claim-task). Nhóm dùng các mốc tương đối dưới đây để chuẩn bị báo cáo ngày 29/12/2026.
+
+| Việc | Người làm dự kiến | Người đọc chéo dự kiến | Hạn | Bàn giao | Trạng thái |
+|---|---|---|---|---|---|
+| C1–C5 · Khung lịch sử và scope | Đức | A hoặc B | Trước buổi họp | [Bản tổng hợp](topics/01_image_processing_and_recognition/review.md) và danh sách RQ | Open |
+| R1–R5 · G1 | A | B | Trước buổi họp | [Bảng G1](topics/03_model_selection_and_research_gaps/gaps.md) và ID bằng chứng | Open |
+| R1–R5 · G6, G7 | B | A | Trước buổi họp | [Hai bảng đối chiếu](topics/03_model_selection_and_research_gaps/gap-synthesis.md) và ID bằng chứng | Open |
+| R6 · Kết luận và giới hạn | Đức tổng hợp | A và B | Sau thảo luận, trước báo cáo | [Roadmap](.tmb/ROADMAP.md) và bản báo cáo đã rà | Open |
 
 ### Đức — Lead, tích hợp và điều phối
 
 **Đầu việc**
 
 1. Dùng bảng trạng thái ở mục 3 làm checklist; rà tính nhất quán giữa roadmap, synthesis và hai báo cáo LaTeX.
-2. Chốt với nhóm scope cho bản báo cáo hiện tại và RQ sẽ được dùng làm trục tổ chức literature.
+2. Cùng nhóm thống nhất phạm vi báo cáo và các RQ dùng để sắp xếp tài liệu.
 3. Tổng hợp historical context thành một chương có trình tự: ảnh vật lý và số hóa → phép xử lý/biểu diễn → đưa nhãn vào nhận dạng → nearest-neighbour/đặc trưng → học phân cấp/CNN → dữ liệu và đánh giá hiện đại. Với mỗi chuyển tiếp, nêu cơ chế, động lực, bằng chứng và giới hạn.
 4. Nhận hai handoff, gỡ trùng, kiểm tra mọi kết quả định lượng với evidence ID và nguồn gốc.
 5. Viết phần kết luận gap theo mức chắc chắn thật: đã được trả lời, trả lời một phần, mâu thuẫn, hay chưa đủ bằng chứng.
@@ -70,7 +79,7 @@ Tên hai thành viên còn lại đang để placeholder. Điền tên thật v�
 **Bàn giao**
 
 - Bản tổng hợp theo sáu bước của đề bài.
-- Danh sách RQ cuối cùng và lý do chọn một hướng chính.
+- Danh sách RQ và lý do chọn hướng chính hoặc hoãn quyết định.
 - Bảng trạng thái còn thiếu/đang chờ, link tới nguồn và evidence ID.
 - Danh sách thay đổi cần thực hiện trong LaTeX; không ghi novelty là đã xác nhận khi cổng D4.5 còn mở.
 
@@ -92,8 +101,8 @@ Một bảng paper card theo mẫu mục 5, tối thiểu gồm các nguồn g�
 **Đầu việc**
 
 1. Tách G6 và G7 thành hai cụm; không gộp conformal/abstention với test-time adaptation thành một RQ.
-2. Với G6, rà các baseline conformal/abstention, giả định exchangeability, số partition cần thiết, class/group coverage, target labels và dataset shift. Hoàn thành các kiểm tra nguồn còn mở trong roadmap.
-3. Với G7, rà các baseline Adapt-vs-Keep/TTA, loại shift/stream, ECE, worst-class outcome, khả năng dùng nhãn target và đối chứng no-adapt/temperature scaling. Hoàn thành các kiểm tra nguồn còn mở trong roadmap.
+2. Với G6, đọc chéo `P27–P31` và `P44–P45`. Đối chiếu giả định exchangeability, cách chia tập, class/group coverage, ngân sách nhãn target và số mẫu mỗi lớp.
+3. Với G7, đọc chéo `P32–P35`, `P46–P47` và `P53–P54`. Ghi rõ hành động nào dùng nhãn target, loại shift, kiểu stream, ECE, worst-class recall và kết quả so với no-adapt hoặc source-fitted temperature scaling nếu paper có báo cáo.
 4. Đánh dấu rõ đây là scope mở rộng theo PLAN §7. Nêu điều gì làm hướng này có giá trị hơn G1 và điều gì khiến nó bị bác bỏ hoặc phải hoãn.
 
 **Bàn giao**
@@ -130,14 +139,14 @@ Hai bảng paper card riêng G6 và G7, kèm danh sách counterevidence đã ki�
 
 ### Trước buổi thảo luận nhóm
 
-- Đức: rà roadmap, scope và sự không nhất quán giữa cách báo cáo gọi “ba gap đã xác thực” với trạng thái D4.5 chưa qua.
+- Đức rà scope và cách gọi ba ứng viên trong abstract, bảng so sánh và kết luận. Ghi rõ quyết định D4.5 đang chờ nhóm đọc chéo.
 - A: hoàn thiện bảng G1 và nguồn phản bác/giới hạn.
 - B: hoàn thiện bảng G6/G7 và đánh dấu rõ các kiểm tra counterevidence còn thiếu.
 - Tất cả: gắn link/evidence ID vào bàn giao để người khác kiểm tra được.
 
 ### Trong buổi thảo luận
 
-- Chốt scope và một RQ chính.
+- Chốt scope. Chọn tối đa một RQ chính nếu đủ bằng chứng, hoặc ghi rõ lý do hoãn.
 - Kiểm tra paper gần nhất và bằng chứng đối lập.
 - Chốt trạng thái novelty theo bằng chứng.
 - Chốt phần nào có thể trình bày ở báo cáo hiện tại; phần nào phải ghi là giả thuyết/việc tiếp theo.
@@ -157,7 +166,7 @@ Bản review chỉ được coi là hoàn thành cho buổi báo cáo khi:
 - Mỗi RQ có phạm vi, comparator, outcome và điều kiện có thể bác bỏ.
 - Related work được tổ chức theo RQ đã chọn; mỗi claim chính truy được về nguồn và vị trí.
 - Research gap phân biệt novelty, giá trị ứng dụng và khả năng kiểm chứng.
-- Mâu thuẫn giữa báo cáo gap và roadmap được sửa hoặc ghi chú tường minh.
+- Cách trình bày về tính mới trong báo cáo khớp với quyết định D4.5 trên roadmap.
 - Proposal được gọi là sơ bộ cho đến khi qua D4.5 và được duyệt D5.
 - Chưa có phê duyệt thì không chạy thí nghiệm mới và không trình bày kết quả đề xuất như kết quả đã đo.
 
