@@ -1,0 +1,27 @@
+# Local personal task snapshots (PDFs, LaTeX drafts, HTML maps, notes)
+tasks/
+daily.md
+ytd.md
+
+# Local plugin / tool / credential directories
+.licenses/
+.aws/
+.agents/
+.codex/
+
+# LaTeX build artifacts
+latex/*.aux
+latex/*.bbl
+latex/*.bcf
+latex/*.blg
+latex/*.fdb_latexmk
+latex/*.fls
+latex/*.log
+latex/*.out
+latex/*.run.xml
+latex/*.synctex.gz
+latex/*.toc
+latex/*.xdv
+
+# OS / editor noise
+.DS_Store

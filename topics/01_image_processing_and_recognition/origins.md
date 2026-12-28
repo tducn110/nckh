@@ -1,6 +1,6 @@
 # From optical signals to character labels
 
-**D1.3, D2.1–D2.3 · 24 December 2026.** Both complete scans were read, including figures, tables, and discussion. IDs P01 and P02 follow the [plan](../../PLAN.md). Recalculations and interpretation are separated from values printed by the authors.
+**D1.3, D2.1–D2.3 · 24 December 2026.** Both complete scans were read, including figures, tables, and discussion. IDs P01 and P02 follow the [plan](../../.tmb/PLAN.md). Recalculations and interpretation are separated from values printed by the authors.
 
 **When did a machine begin to classify?** Look for where class names enter. In P01, a bit means only that a sampled location was dark enough. In P02, a one in the column for I means that the machine has seen that sensor-state combination in a training example labelled I. At prediction time, it accumulates evidence for each class and chooses the largest score. P02 is supervised learning. These are two illustrative milestones, not sufficient evidence for a “first” claim.
 

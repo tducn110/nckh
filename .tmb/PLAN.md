@@ -34,7 +34,7 @@ A unit is one static image with a specified boundary and one target label from a
 
 ### D1.3 · Initial reading set
 
-The completed D1/D2 ledger covers nine full-text versions and 119 pages: Kirsch et al. 1957; Bledsoe and Browning 1959; Cover and Hart 1967; Fukushima 1979 and 1980; LeCun et al. 1989 and 1998; Csurka et al. 2004; Deng et al. 2009. P04a and the Japanese 1979 journal full text are not counted because only citation/library records were checked. See [protocol](notes/review-protocol.md), [source notes](topics/01_image_processing_and_recognition/origins.md), [digits](topics/01_image_processing_and_recognition/digits.md), [datasets](topics/02_datasets_and_evaluation/datasets.md), and [evidence.csv](notes/evidence.csv).
+The completed D1/D2 ledger covers nine full-text versions and 119 pages: Kirsch et al. 1957; Bledsoe and Browning 1959; Cover and Hart 1967; Fukushima 1979 and 1980; LeCun et al. 1989 and 1998; Csurka et al. 2004; Deng et al. 2009. P04a and the Japanese 1979 journal full text are not counted because only citation/library records were checked. See [protocol](../notes/review-protocol.md), [source notes](../topics/01_image_processing_and_recognition/origins.md), [digits](../topics/01_image_processing_and_recognition/digits.md), [datasets](../topics/02_datasets_and_evaluation/datasets.md), and [evidence.csv](../notes/evidence.csv).
 
 ## 3. D2 · From image digitization to classification
 
@@ -80,7 +80,7 @@ DINOv2 Table 1 shows one training change moving k-NN by +0.9 points and linear e
 
 Search transferability/model-selection regret, few-shot backbone selection, worst-class and worst-group selection, validation ties, small-group estimation, calibration under shift, and recent evaluators. Seek counterevidence: metrics may rank differently yet choose the same best model, and gaps may be smaller than sampling variability. A public model mismatch must be described as a generalization test, not an exact replication.
 
-The initial exploratory D4 search seed was G2 (k-NN versus linear-probe feature selection). The later preliminary scan documents G1 (worst-class recall and validation ties) as the current candidate; G2 remains an alternative. This is a screening update, not an approved change to the project scope. See [the gap review](topics/03_model_selection_and_research_gaps/gaps.md). D4 remains open. Search results are discovery leads, not proof of novelty.
+The initial exploratory D4 search seed was G2 (k-NN versus linear-probe feature selection). The later preliminary scan documents G1 (worst-class recall and validation ties) as the current candidate; G2 remains an alternative. This is a screening update, not an approved change to the project scope. See [the gap review](../topics/03_model_selection_and_research_gaps/gaps.md). D4 remains open. Search results are discovery leads, not proof of novelty.
 
 ### Candidate decision table
 
@@ -121,7 +121,7 @@ D1 supplies scope, search method, and source inventory. D2–D3 supply history, 
 
 ## 8. Work allocation
 
-[DELEGATES.md](DELEGATES.md) contains the proposed workload, priority matrix and [claim table](DELEGATES.md#3-claim-task). Tony and Ân choose their own tasks. Use the following mapping to carry over the earlier A1–A8 draft. The board covers context and research gap discovery. Proposal development and final publication remain separate milestones.
+[DELEGATES.md](DELEGATES.md) contains the proposed workload, priority matrix and [claim table](DELEGATES.md#3-claim-task). `tducn`, Tony, and Ân choose their own tasks. Use the following mapping to carry over the earlier A1–A8 draft. The board covers context and research gap discovery. Proposal development and final publication remain separate milestones.
 
 | Plan milestone | Earlier draft | Board handoff |
 | --- | --- | --- |
@@ -135,3 +135,5 @@ D1 supplies scope, search method, and source inventory. D2–D3 supply history, 
 
 - 2026-12-24: D1/D2 approved; gap search authorized as preliminary research only. D3–D5 remain unapproved for full execution.
 - 2026-12-24: drafted self-assignment for context and gap discovery in place of fixed roles. G2 was the initial search question. The preliminary review raised G1 as another lead after checking prior work. Candidate selection remains open.
+- 2026-12-25: completed `S21–S26` primary-source audit and expanded-scope 2025–2026 image-classification screening (`G6`–`G8`), kept strictly separated in `topics/03_model_selection_and_research_gaps/gap-synthesis.md` Part B pending an explicit §7 scope decision (D3–D5 remain unapproved; D4.5 not passed). Reorganized management docs (`PLAN.md`, `ROADMAP.md`, `LAYOUT.md`, `DELEGATES.md`) into `.tmb/` and local personal snapshots into gitignored `tasks/`, requiring manual `roadmap_progress.py .tmb/ROADMAP.md` runs instead of root auto-hooks.
+- 2026-12-27: completed `S27` arXiv primary-source verification pass (`P40-C1`–`P52-C1`, raising `notes/evidence.csv` to 63 verified rows): verified `D3.1`–`D3.4` primary source tables (`1203.1513`, `1512.03385`, `2201.03545`, `2304.07193`), audited `G6`/`G7`/`G4`/`G3` arXiv counterevidence (`SCRC`, `Kandinsky CP`, `CLIPTTA`, `TTABC`, `RCAP`, `2503.18258`, `2610.06846`, TMLR 2025 `2307.08187` & `2507.07780`), logged OpenReview-gated `O1` (`L-TTA`) and `O2` (`Certified Stopping`) in the inaccessible registry, synthesized four strictly tier-separated entry pathways in `topics/03_model_selection_and_research_gaps/research-pathways.md`, completed a 3-agent EGM Goldfish adversarial review, and authorized parallel English (`latex/main.tex`) + Vietnamese (`latex/main_vi.tex`) master report compilation. Human second-reader sign-off, §7 scope approval for Tier 2/3, D4.5 gate, and D5 experiment approval remain open (0 experiments executed).
