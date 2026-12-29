@@ -1,8 +1,11 @@
 % !TEX program = xelatex
 % ==============================================================================
 % BÁO CÁO TỔNG HỢP RESEARCH GAP & CÁC CON ĐƯỜNG KHỞI ĐỘNG NGHIÊN CỨU (BẢN TIẾNG VIỆT)
-% Bản dịch song song 1-đối-1 từ latex/main.tex, giữ nguyên thuật ngữ kỹ thuật
-% tiếng Anh chuẩn theo quy tắc AGENTS.md.
+% Cấu trúc theo logic RQ-first: 1 Scoping Question (Chương 1) -> Câu hỏi dẫn dắt
+% từng chương nền tảng (Chương 2-4, Topic 1 theo mạch P01->P02->P04b/P04->P03)
+% -> 4 hướng ứng viên độc lập theo khối RQ -> Tiền lệ -> Gap -> Pilot-0 (Chương 5)
+% -> So sánh, cây quyết định & mẫu chuyển sang D5 (Chương 6) -> EGM & Sổ nguồn (Chương 7).
+% Song song 1-đối-1 với latex/main.tex | Đồng bộ S30 + FINAL.md + L1-L3 (81 dòng evidence.csv).
 % Engine: XeLaTeX | Encoding: UTF-8
 % ==============================================================================
 \documentclass[11pt,a4paper,oneside]{report}
@@ -41,7 +44,7 @@
 \setlist{nosep, leftmargin=1.5em}
 
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc}
 
 \usepackage{xcolor}
 \definecolor{ink}{HTML}{1B1A1A}
@@ -62,7 +65,7 @@
             urlcolor=secondary,
             bookmarks=true,
             bookmarksnumbered=true,
-            pdftitle={Phân loại ảnh có nhãn: Kiểm toán Research Gap và Các con đường khởi động nghiên cứu},
+            pdftitle={Phân loại ảnh có nhãn: Tổng hợp Nền tảng, Kiểm toán Research Gap và Các hướng Nghiên cứu},
             pdfauthor={tducn, Tony, và Ân}]{hyperref}
 
 \usepackage{truncate}
@@ -96,24 +99,26 @@
   left=3.5mm, right=3.5mm, top=2.5mm, bottom=2.5mm,
   before skip=6pt, after skip=7pt, breakable
 }
+\newtcolorbox{rqbox}[1][]{
+  colback=okbg, colframe=okgreen, coltitle=white, fonttitle=\bfseries,
+  title={#1}, boxrule=0.8pt, arc=2mm,
+  left=3.5mm, right=3.5mm, top=2.5mm, bottom=2.5mm,
+  before skip=6pt, after skip=7pt, breakable
+}
+\newtcolorbox{guidebox}[1][]{
+  colback=warmbg, colframe=secondary, coltitle=white, fonttitle=\bfseries\small,
+  title={#1}, boxrule=0.7pt, arc=1.8mm,
+  left=3.5mm, right=3.5mm, top=2.2mm, bottom=2.2mm,
+  before skip=5pt, after skip=6pt, breakable
+}
 \newtcolorbox{statusbox}[1][]{
   colback=warnbg, colframe=accent, coltitle=white, fonttitle=\bfseries,
   title={#1}, boxrule=0.8pt, arc=2mm,
   left=3.5mm, right=3.5mm, top=2.5mm, bottom=2.5mm,
   before skip=6pt, after skip=7pt, breakable
 }
-\newtcolorbox{sourcebox}[1][]{
-  colback=warmbg, colframe=bordercolor, coltitle=ink, fonttitle=\bfseries\small,
-  title={#1}, boxrule=0.7pt, arc=1.5mm,
-  left=3mm, right=3mm, top=2mm, bottom=2mm,
-  before skip=5pt, after skip=6pt, breakable
-}
 
 \newcommand{\repo}[1]{{\small\nolinkurl{#1}}}
-\newcommand{\tagok}{\textcolor{okgreen}{\textbf{[Hoàn thành]}}}
-\newcommand{\tagopen}{\textcolor{accent}{\textbf{[Đang mở]}}}
-\newcommand{\tagwait}{\textcolor{secondary}{\textbf{[Chờ duyệt]}}}
-\newcommand{\tagdef}{\textcolor{muted}{\textbf{[Tạm hoãn]}}}
 
 \begin{document}
 
@@ -121,44 +126,45 @@
 % TRANG BÌA
 % ==============================================================================
 \begin{titlepage}
-  \vspace*{0.9cm}
-  {\small\bfseries\color{accent}\texttt{BÁO CÁO TỔNG HỢP NGHIÊN CỨU \quad|\quad REPOSITORY: nckh \quad|\quad BẢN TIẾNG VIỆT}}\\[10pt]
-  {\Huge\bfseries\color{primary} Phân loại ảnh có nhãn:\\[4pt] Kiểm toán Research Gap \& Các con đường khởi động nghiên cứu}\\[12pt]
-  {\large\color{secondary} Từ số hóa ảnh và so sánh mô hình đến kiểm chứng Research Gap 2025--2026 và thiết kế Pilot-0 khả thi}\\[18pt]
+  \vspace*{0.1cm}
+  {\small\bfseries\color{accent}\texttt{BÁO CÁO TỔNG HỢP NGHIÊN CỨU \quad|\quad REPOSITORY: nckh \quad|\quad BẢN TIẾNG VIỆT}}\\[8pt]
+  {\Huge\bfseries\color{primary} Phân loại ảnh có nhãn:\\[4pt] Nền tảng Cơ chế, Kiểm toán Research Gap \& Các hướng Nghiên cứu}\\[10pt]
+  {\large\color{secondary} Tổ chức theo trục Câu hỏi nghiên cứu: từ Scoping Question và nền tảng D1--D3 đến năm hướng Falsifiable RQ độc lập (D4) trước cổng chọn đề tài D5}\\[10pt]
   \color{bordercolor}\hrule height 1.2pt
   \color{ink}
-  \vspace{14pt}
+  \vspace{7pt}
 
-  \begin{summarybox}[Mục tiêu và phạm vi của báo cáo tổng hợp]
-  Bản PDF độc lập này tổng hợp toàn bộ hồ sơ nghiên cứu của kho \texttt{nckh} cho các thành viên nhóm (\textbf{tducn}, \textbf{Tony}, \textbf{Ân}) và giảng viên hướng dẫn (song song 1-đối-1 với bản tiếng Anh \repo{latex/main.pdf}). Tài liệu tích hợp:
+  \begin{summarybox}[Mục tiêu, vai trò và cách đọc tài liệu này]
+  Bản PDF độc lập này tổng hợp toàn bộ hồ sơ nghiên cứu giai đoạn \texttt{D1}--\texttt{D4} của kho \texttt{nckh} cho các thành viên nhóm (\textbf{tducn}, \textbf{Tony}, \textbf{Ân}) và giảng viên hướng dẫn (song song 1-đối-1 với bản tiếng Anh \repo{latex/main.pdf}). \textbf{Tài liệu này dùng để tổng hợp nền tảng và lọc các Candidate Gaps trên nhiều hướng mở song song, chưa chốt một đề tài duy nhất:}
   \begin{enumerate}
-    \item Nền tảng lịch sử từ số hóa ảnh vật lý đến pipeline CNN (\texttt{D1}--\texttt{D2}, 9 toàn văn sơ cấp, 119 trang).
-    \item Các bảng so sánh mô hình đã kiểm chứng sơ cấp (\texttt{D3.1}--\texttt{D3.4}, kiểm trực tiếp từ PDF arXiv trong lượt \texttt{S27}).
-    \item Kiểm toán Research Gap hợp nhất và tách tầng chặt chẽ cho toàn bộ \textbf{15 ứng viên} thuộc ba tầng phạm vi (\texttt{G1}--\texttt{G8}, hạt giống lịch sử \texttt{H1}--\texttt{H2}, và nhánh nén k-NN ngày 26/12 \texttt{XG01}--\texttt{XG05}).
-    \item \textbf{Bốn con đường khởi động nghiên cứu (Pilot-0) cụ thể và có thể bác bỏ}, cây quyết định loại trừ lẫn nhau cho buổi họp nhóm/giảng viên, và kết quả phản biện độc lập từ 3 agent EGM Goldfish.
+    \item \textbf{Chương 1--2:} Một \texttt{Scoping Question} rộng cho toàn dự án, phân tầng quản trị, ký hiệu chuẩn và phương pháp luận kiểm chứng (\texttt{D1}).
+    \item \textbf{Chương 3--4:} Bối cảnh lịch sử và so sánh cơ chế (\texttt{D2}--\texttt{D3}), trong đó mỗi chương có một câu hỏi dẫn dắt riêng và Chủ đề~1 đi theo đúng mạch \texttt{P01 $\to$ P02 $\to$ P04b/P04 $\to$ P03}, tách bạch khỏi các hướng gap.
+    \item \textbf{Chương 5:} Năm hướng nghiên cứu ứng viên độc lập (\texttt{G1}, \texttt{G6}, \texttt{G7}, \texttt{G9}, \texttt{XG01}), mỗi hướng trình bày khép kín theo đúng thứ tự: \textbf{Falsifiable Research Question $\to$ Nghiên cứu trước đã trả lời được gì $\to$ Research Gap còn bỏ ngỏ $\to$ Pilot-0 \& Kill-Gate}.
+    \item \textbf{Chương 6--7:} Đối chiếu toàn bộ 16 ứng viên (\texttt{G1}--\texttt{G9}, \texttt{H1}--\texttt{H2}, \texttt{XG01}--\texttt{XG05}), cây quyết định chọn tối đa một hướng, phán quyết giữ \texttt{G1} ở \texttt{D4} theo \repo{FINAL.md}, khung mẫu chuyển tiếp sang \texttt{D5} (\texttt{proposal.md}), bản ghi phản biện 3-agent EGM Goldfish và sổ bằng chứng 81 dòng (\texttt{S1}--\texttt{S30}).
   \end{enumerate}
   \end{summarybox}
 
-  \vspace{10pt}
-  \small
+  \vspace{6pt}
+  {\footnotesize
+  \renewcommand{\arraystretch}{1.08}
   \setlength{\tabcolsep}{4.5pt}
-  \begin{tabular}{L{4.3cm} L{11.8cm}}
+  \begin{tabular}{L{4.1cm} L{12.0cm}}
     \toprule
-    \textbf{Chỉ số dự án} & \textbf{Giá trị xác thực (tính đến 27/12/2026)} \\
+    \textbf{Chỉ số dự án} & \textbf{Giá trị xác thực (tính đến 29/12/2026)} \\
     \midrule
     Nhóm nghiên cứu & \texttt{tducn}, Tony, và Ân \\
-    Trạng thái các phase & \texttt{D1}--\texttt{D2} hoàn tất (lượt 1); bảng sơ cấp \texttt{D3.1}--\texttt{D3.4} đã kiểm chứng (phần còn lại của D3 đang mở); kiểm toán arXiv \texttt{D4} hoàn tất (\textbf{cổng người đọc thứ hai D4.5 đang mở}); \texttt{D5} chưa mở \\
-    Sổ bằng chứng xác thực & \textbf{63 dòng} (\texttt{P01-C1}--\texttt{P52-C1}) trong \repo{notes/evidence.csv} + \textbf{25+3 dòng cục bộ} (\texttt{E01}--\texttt{E25}, \texttt{N01}--\texttt{N03}) trong \repo{tasks/task2612*} \\
-    Độ phủ nhật ký tra cứu & \texttt{OR1}--\texttt{OR3}, \texttt{SD1}--\texttt{SD7}, \texttt{SC1}--\texttt{SC4}, \texttt{S1}--\texttt{S27} (2 PDF OpenReview chưa mở được ghi tại \texttt{O1}--\texttt{O2}) \\
-    Phản biện độc lập & Hoàn tất phản biện đối kháng 3-agent EGM Goldfish và đã sửa toàn bộ lỗi; ký duyệt \texttt{second reader} bởi thành viên người thật vẫn mở tại \repo{.tmb/DELEGATES.md} \\
-    Thí nghiệm đã chạy & \textbf{0} (chưa chạy bất kỳ thí nghiệm GPU/CPU nào trước khi duyệt \texttt{D5}) \\
+    Trạng thái các phase & \texttt{D1}--\texttt{D2} hoàn tất (lượt 1); bảng sơ cấp \texttt{D3.1}--\texttt{D3.4} đã kiểm chứng (phần còn lại của D3 mở); kiểm toán \texttt{D4} hoàn tất tới \texttt{S30} (\repo{FINAL.md} giữ \texttt{G1} ở \texttt{D4}; \textbf{cổng \texttt{D4.5} mở}); \texttt{D5} chưa mở \\
+    Sổ bằng chứng xác thực & \textbf{81 dòng} (\texttt{P01-C1}--\texttt{P70-C1}) trong \repo{notes/evidence.csv} + \textbf{25+3 dòng cục bộ} (\texttt{E01}--\texttt{E25}, \texttt{N01}--\texttt{N03}) trong \repo{tasks/task2612*} \\
+    Độ phủ nhật ký tra cứu & \texttt{OR1}--\texttt{OR3}, \texttt{SD1}--\texttt{SD7}, \texttt{SC1}--\texttt{SC4}, \texttt{S1}--\texttt{S30} (3 vòng OpenAlex 970$\to$97 ID; \texttt{O1} đã gỡ; còn \texttt{O2}/\texttt{O3} bị cổng OpenReview) \\
+    Phản biện độc lập & Hoàn tất phản biện 3-agent EGM Goldfish + đối chứng \repo{FINAL.md}; gói kiểm 5 mục \texttt{L4} cho người đọc thứ hai mở tại \repo{.tmb/DELEGATES.md} §3.1 \\
+    Thí nghiệm đã chạy & \textbf{0} (chưa chạy bất kỳ thí nghiệm GPU/CPU nào trước khi chốt đề cương \texttt{D5}) \\
     Bản song ngữ & Tiếng Anh (\repo{latex/main.pdf}) và Tiếng Việt (\repo{latex/main_vi.pdf}) \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
 
   \vfill
   \begin{flushleft}
-    {\small\color{muted} Nguồn chuẩn: \repo{topics/}, \repo{notes/evidence.csv}, \repo{logs/source-search-history.md}, và \repo{.tmb/}. Biên dịch bằng XeLaTeX UTF-8. Giữ nguyên thuật ngữ kỹ thuật tiếng Anh chuẩn theo \repo{AGENTS.md}.}
+    {\footnotesize\color{muted} Nguồn chuẩn: \repo{topics/}, \repo{notes/evidence.csv}, \repo{logs/source-search-history.md}, và \repo{.tmb/}. Biên dịch bằng XeLaTeX UTF-8. Giữ nguyên thuật ngữ kỹ thuật tiếng Anh chuẩn theo \repo{AGENTS.md}.}
   \end{flushleft}
 \end{titlepage}
 
@@ -166,16 +172,21 @@
 % MỤC LỤC
 % ==============================================================================
 \pagenumbering{roman}
-{\setlength{\parskip}{1.2pt}\small\tableofcontents}
+{\setlength{\parskip}{0.4pt}\footnotesize\tableofcontents}
 \clearpage
 \pagenumbering{arabic}
 
 % ==============================================================================
-% CHƯƠNG 1: TỔNG QUAN DỰ ÁN, PHÂN TẦNG QUẢN TRỊ & KÝ HIỆU
+% CHƯƠNG 1: TỔNG QUAN DỰ ÁN, SCOPING QUESTION & PHÂN TẦNG QUẢN TRỊ
 % ==============================================================================
-\chapter[Tổng quan, Phân tầng \& Ký hiệu]{Tổng quan dự án, Phân tầng quản trị \& Hệ thống ký hiệu}
+\chapter[Tổng quan, Scoping Question \& Phân tầng]{Tổng quan dự án, Scoping Question \& Phân tầng quản trị}
 
-Báo cáo này bám theo một trục khoa học thống nhất xuyên suốt pipeline phân loại ảnh đơn nhãn có giám sát: \textbf{ở những điểm nào các thước đo tổng hợp (aggregate metrics) che giấu lỗi quyết định theo lớp, theo dịch chuyển phân phối (distribution shift), hoặc theo giới hạn tài nguyên, và quy tắc gọn nhẹ, kiểm toán được nào có thể ngăn chặn chúng một cách tin cậy?}
+\begin{rqbox}[Scoping Question chung cho toàn dự án (Giai đoạn D1--D4 · Chưa chốt 1 đề tài)]
+\textbf{Câu hỏi dẫn dắt rộng:} \emph{Xuyên suốt pipeline phân loại ảnh đơn nhãn có giám sát, ở những điểm quyết định nào các thước đo tổng hợp (\texttt{aggregate metrics}) che giấu lỗi theo lớp yếu nhất, theo dịch chuyển phân phối (\texttt{distribution shift}), hoặc theo giới hạn tài nguyên---và quy tắc gọn nhẹ, kiểm toán được nào có thể ngăn chặn chúng một cách tin cậy?}
+
+\smallskip
+\textbf{Mục tiêu của báo cáo này:} Tổng hợp nền tảng cơ chế (\texttt{D1}--\texttt{D3}) và lọc các \texttt{Candidate Gaps} (\texttt{D4}) trên \textbf{nhiều hướng mở độc lập}, trong đó mỗi hướng ứng viên ở Chương~5 giải quyết đúng một \texttt{Falsifiable Research Question} riêng biệt. Việc chốt duy nhất một hướng và viết đề cương đơn tuyến chỉ diễn ra khi mở Phase \texttt{D5} (\repo{proposal.md}, xem Mục~\ref{sec:d5template_vi}).
+\end{rqbox}
 
 \begin{figure}[h]
 \centering
@@ -192,8 +203,8 @@ Báo cáo này bám theo một trục khoa học thống nhất xuyên suốt pi
   \node[done] (d1) {\textbf{D1 · Phạm vi}\\Protocol \& sổ nguồn\\\textit{Hoàn tất (lượt 1)}};
   \node[done, right=of d1] (d2) {\textbf{D2 · Nền tảng}\\P01--P08 (119 tr.)\\\textit{Hoàn tất (lượt 1)}};
   \node[part, right=of d2] (d3) {\textbf{D3 · So sánh}\\D3.1--D3.4 đã kiểm\\\textit{Phần còn lại mở}};
-  \node[part, right=of d3] (d4) {\textbf{D4 · Kiểm Gap}\\S1--S27 + EGM\\\textit{Cổng D4.5 mở}};
-  \node[open, right=of d4] (d5) {\textbf{D5 · Đề cương}\\Khóa protocol\\\textit{Chưa chạy (0 runs)}};
+  \node[part, right=of d3] (d4) {\textbf{D4 · Kiểm Gap}\\S1--S30 + EGM\\\textit{Cổng D4.5 mở}};
+  \node[open, right=of d4] (d5) {\textbf{D5 · Đề cương}\\1 RQ duy nhất\\\textit{Chưa chạy (0 runs)}};
 
   \draw[arr] (d1) -- (d2);
   \draw[arr] (d2) -- (d3);
@@ -201,46 +212,48 @@ Báo cáo này bám theo một trục khoa học thống nhất xuyên suốt pi
   \draw[arr] (d4) -- (d5);
 \end{tikzpicture}%
 }
-\caption{Chuỗi 5 phase nghiên cứu theo \repo{.tmb/PLAN.md} và trạng thái thực tế tính đến 27/12/2026.}
+\caption{Chuỗi 5 phase nghiên cứu theo \repo{.tmb/PLAN.md} và trạng thái thực tế tính đến 29/12/2026.}
 \end{figure}
 
 \section{Trục pipeline chung và Ba tầng phạm vi quản trị}
 
-Bốn con đường khởi động nghiên cứu ở Chương~5--6 tương ứng trực tiếp với bốn điểm ra quyết định trên cùng một pipeline phân loại ảnh:
+Năm hướng nghiên cứu ứng viên ở Chương~5 không phải năm phiên bản tương đương của cùng một đề tài; chúng giải quyết năm câu hỏi nghiên cứu (\texttt{RQ-A} đến \texttt{RQ-E}) tại năm điểm quyết định khác nhau dọc theo cùng một pipeline phân loại ảnh:
 
 \begin{figure}[h]
 \centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[
-  node distance=6mm and 6.5mm,
+  node distance=5mm and 4.5mm,
   stage/.style={rectangle, rounded corners=2mm, draw=secondary, fill=lightbg,
-                text width=3.55cm, align=center, font=\footnotesize, minimum height=1.5cm},
+                text width=2.95cm, align=center, font=\scriptsize, minimum height=1.55cm},
   arr/.style={-{Stealth[length=2.2mm]}, thick, color=primary}
 ]
-  \node[stage] (s1) {\textbf{Giai đoạn 1: Chọn model}\\Chọn frozen backbone khi thiếu nhãn\\\textit{Con đường A (\texttt{G1} · Tầng 1)}};
-  \node[stage, right=of s1] (s2) {\textbf{Giai đoạn 2: An toàn}\\Selective abstention \& conformal đuôi lớp\\\textit{Con đường B (\texttt{G6} · Tầng 2)}};
-  \node[stage, right=of s2] (s3) {\textbf{Giai đoạn 3: Shift online}\\Cổng Adapt-vs-Keep không nhãn cho VLM-TTA\\\textit{Con đường C (\texttt{G7} · Tầng 2)}};
-  \node[stage, right=of s3] (s4) {\textbf{Giai đoạn 4: Nén mô hình}\\Nén bank k-NN \& xác minh chủ động\\\textit{Con đường D (\texttt{XG01} · Tầng 3)}};
+  \node[stage] (s1) {\textbf{1. Chọn model}\\Chọn frozen backbone khi thiếu nhãn\\\textit{Hướng A (\texttt{G1} · Tầng 1)}};
+  \node[stage, right=of s1] (s2) {\textbf{2. An toàn}\\Selective abstention \& conformal đuôi lớp\\\textit{Hướng B (\texttt{G6} · Tầng 2)}};
+  \node[stage, right=of s2] (s3) {\textbf{3. Shift online}\\Cổng Adapt-vs-Keep cho VLM-TTA\\\textit{Hướng C (\texttt{G7} · Tầng 2)}};
+  \node[stage, right=of s3] (s4) {\textbf{4. Cache CNN nhỏ}\\Tái sử dụng đặc trưng \texttt{GuardNet} $\to$ \texttt{MainNet}\\\textit{Hướng E (\texttt{G9} · Tầng 2)}};
+  \node[stage, right=of s4] (s5) {\textbf{5. Nén k-NN}\\Nén bank k-NN \& xác minh chủ động\\\textit{Hướng D (\texttt{XG01} · Tầng 3)}};
 
   \draw[arr] (s1) -- (s2);
   \draw[arr] (s2) -- (s3);
   \draw[arr] (s3) -- (s4);
+  \draw[arr] (s4) -- (s5);
 \end{tikzpicture}%
 }
-\caption{Liên kết bốn con đường khởi động nghiên cứu dọc theo một pipeline phân loại ảnh thống nhất.}
+\caption{Vị trí của năm hướng ứng viên độc lập (\texttt{RQ-A}--\texttt{RQ-E}) dọc theo pipeline phân loại ảnh.}
 \end{figure}
 
-Theo \repo{.tmb/PLAN.md} (§1, §5, §7), toàn bộ ứng viên được tách thành \textbf{ba tầng quản trị riêng biệt} nhằm tránh trôi phạm vi không được duyệt:
+Theo \repo{.tmb/PLAN.md} (§1, §5, §7), toàn bộ 16 ứng viên được tách thành \textbf{ba tầng quản trị riêng biệt} nhằm tránh trôi phạm vi không được duyệt:
 \begin{itemize}
   \item \textbf{Tầng 1 --- Lõi trong phạm vi repo (\texttt{G1}--\texttt{G5}, hạt giống lịch sử \texttt{H1}--\texttt{H2}):} Nằm trọn trong phạm vi \texttt{D1}--\texttt{D4} đã duyệt; không cần thủ tục mở rộng phạm vi §7.
-  \item \textbf{Tầng 2 --- Đề xuất mở rộng biên 2025--2026 (\texttt{G6}--\texttt{G8}):} Giữ chặt trong image processing và image classification (loại object detection, segmentation, video và bài toán ngoài thị giác), nhưng \textbf{bị chặn ở bước phê duyệt mở rộng phạm vi \texttt{PLAN.md} §7} trước khi vào \texttt{D5}.
+  \item \textbf{Tầng 2 --- Đề xuất mở rộng biên 2025--2026 (\texttt{G6}--\texttt{G9}):} Giữ chặt trong image processing và image classification (loại object detection, segmentation, video và bài toán ngoài thị giác), nhưng \textbf{cần phê duyệt mở rộng phạm vi \texttt{PLAN.md} §7} trước khi vào \texttt{D5}.
   \item \textbf{Tầng 3 --- Nhánh nén k-NN cục bộ ngày 26/12 (\texttt{XG01}--\texttt{XG05}):} Ghi nhận thăm dò cục bộ (\repo{tasks/task2612*}); ở trạng thái \textbf{ngoài sổ bằng chứng chung / tạm hoãn} cho đến khi khôi phục file thí nghiệm thiếu (\texttt{runs.csv}, \texttt{X1\_X2.html}), đưa các dòng đã kiểm vào \repo{notes/evidence.csv}, và đọc toàn văn bài OpenReview chưa truy cập được (\texttt{O2}).
 \end{itemize}
 
 \begin{statusbox}[Cổng thực thi thống nhất trước D5 \& Cam kết trung thực kiểm chứng]
-Cả bốn con đường đều tuân thủ đúng một chuỗi 5 bước thống nhất:
-\textbf{(1) Kiểm tra 0-GPU \& Người đọc thứ hai $\to$ (2) Chọn tối đa 1 con đường (+ duyệt §7 nếu thuộc Tầng 2/3) $\to$ (3) Khóa đề cương \texttt{D5} (\texttt{proposal.md}) $\to$ (4) Chạy Pilot-0 bác bỏ $\to$ (5) Thực nghiệm đầy đủ hoặc Dừng.}
-Hiện có \textbf{0} thí nghiệm GPU/CPU nào được chạy. Toàn bộ các lượt rà \texttt{S21}--\texttt{S27} (\texttt{P16}--\texttt{P52}) do \textbf{một người đọc thực hiện} kèm phản biện đối kháng tự động của 3 agent EGM Goldfish (Chương~7); ký duyệt \texttt{second reader} độc lập bởi thành viên người thật (\texttt{tducn}, Tony hoặc Ân) vẫn đang mở tại \repo{.tmb/DELEGATES.md}.
+Cả năm hướng ứng viên đều tuân thủ đúng một chuỗi 5 bước thống nhất:
+\textbf{(1) Kiểm tra 0-GPU \& Người đọc thứ hai $\to$ (2) Chọn tối đa 1 hướng (+ duyệt §7 nếu thuộc Tầng 2/3) $\to$ (3) Khóa đề cương \texttt{D5} (\texttt{proposal.md}) theo mẫu 1 RQ duy nhất $\to$ (4) Chạy Pilot-0 bác bỏ $\to$ (5) Thực nghiệm đầy đủ hoặc Dừng.}
+Hiện có \textbf{0} thí nghiệm GPU/CPU nào được chạy. Toàn bộ các lượt rà \texttt{S21}--\texttt{S30} (\texttt{P16}--\texttt{P70}) do \textbf{một người đọc thực hiện}, đã bổ sung kiểm toán số liệu công bố tầng \texttt{L1}--\texttt{L3} (\repo{PLAN1.md}, \repo{notes/verification-audit.md}), bản phản biện đối chứng \repo{FINAL.md} (giữ \texttt{G1} ở \texttt{D4} sau \texttt{S30}) và phản biện tự động 3-agent EGM Goldfish cho \texttt{G1}/\texttt{G6}/\texttt{G7}/\texttt{XG01} (Chương~7); gói ký duyệt \texttt{L4} 5 mục cho người đọc thứ hai (\texttt{tducn}, Tony hoặc Ân) vẫn mở tại \repo{.tmb/DELEGATES.md} §3.1.
 \end{statusbox}
 
 \section{Hệ thống ký hiệu, Nhãn nguồn bằng chứng và Từ điển thuật ngữ}
@@ -256,23 +269,24 @@ Bảng~\ref{tab:glossary_vi} chuẩn hóa toàn bộ nhãn bằng chứng, chữ
 \textbf{[Reported]} & Con số hoặc nhận định do tác giả in trong nguồn sơ cấp đã kiểm, gắn rõ trang/bảng/hình. \\
 \textbf{[Recalculated]} & Giá trị được tính lại độc lập từ số đếm in hoặc CSV công khai (vd: \texttt{102/2,007 = 5.082\%}; \texttt{vibes-ties.csv}). \\
 \textbf{[Audited]} & Kiểm tra trực tiếp toàn văn PDF, hồ sơ nhà xuất bản, cây git hoặc mã nguồn (\texttt{SubpopBench}, \texttt{vibes-fsl}). \\
-\textbf{[Open/Unverified]} & Toàn văn chưa truy cập được (\texttt{O1}, \texttt{O2}), biến chưa đo, số trang kỷ yếu đang chờ, hoặc chờ ký duyệt \texttt{second reader}. \\
+\textbf{[Open/Unverified]} & Toàn văn chưa truy cập được (\texttt{O2}), biến chưa đo, số trang kỷ yếu đang chờ, hoặc chờ ký duyệt \texttt{second reader}. \\
 \midrule
 \textbf{VLM / SSL / OOD} & Vision-Language Model (\texttt{CLIP}: softmax contrastive; \texttt{SigLIP}: pairwise sigmoid contrastive) / Self-Supervised Learning (\texttt{DINOv2}) / Out-of-Distribution. \\
 \textbf{WGA / ECE / pp} & Worst-Group Accuracy ($\uparrow$) / Expected Calibration Error ($\downarrow$, thấp hơn tốt hơn) / percentage points (điểm phần trăm). \\
 \textbf{TTA / CP / APS} & Test-Time Adaptation / Conformal Prediction / Adaptive Prediction Sets (\textbf{RAPS}: Regularized APS; \textbf{Mondrian CP}: CP điều kiện theo nhóm/lớp rời nhau). \\
 \textbf{LOO-CV} & Leave-One-Out Cross-Validation. \\
 \midrule
-$m_{\text{val}}$ và $m_{\text{cal}}$ & Số ảnh validation có nhãn mỗi lớp ở Con đường~A (\texttt{G1}) và số ảnh target calibration có nhãn mỗi lớp ở Con đường~B (\texttt{G6}). \\
+$m_{\text{val}}$ vs $m_{\text{cal}}$ vs $n_{\text{test}}$ & Số ảnh validation mỗi lớp ở Hướng~A (\texttt{G1}) vs số ảnh target calibration mỗi lớp ở Hướng~B (\texttt{G6}) vs số ảnh test mỗi lớp (quyết định độ chính xác của phép đo, vd: ngưỡng $\sim$35 ảnh/lớp trong \texttt{PCC} \texttt{P31-C1}). \\
 $N_{\text{resamp}},\, K,\, \alpha,\, \delta$ & Số lần lấy mẫu lại validation phân tầng (tách khỏi recall $R_c$ và \texttt{ImageNet-R}); số lớp $K$; mức rủi ro miscoverage hoặc Type~I $\alpha$; ngưỡng hữu ích thực tiễn chốt trước $\delta$ (pp). \\
 $R_c(f),\, \widehat{R}_c(f)$ & Recall trên tập test và trên tập validation của bộ phân loại $f$ tại lớp thật $c$. \\
-$D(f),\, \tau,\, q,\, B$ & Con đường~D: mức mất recall ròng lớn nhất $D(f) = \max_c [R_c(f_0) - R_c(f)]$ so với baseline $f_0$; ngưỡng mất cho phép $\tau$ (pp); ngân sách ảnh mở nhãn duy nhất $q$; trần dung lượng serialized $B$ (byte). \\
-$A_G,\, S_G,\, M_G,\, \Delta S$ & Con đường~D: biến cơ hội $A_G \in \{0,1\}$ (tồn tại model đạt $B$ và $D(f)\le\tau$ trong lưới $G$), thành công $S_G \in \{0,1\}$ trong $q$ nhãn, bỏ lỡ $M_G = A_G - S_G$, và hiệu trung bình ghép cặp $\Delta S = \Delta A - \Delta M$ (\texttt{joint} trừ \texttt{dim}). \\
+$D(f),\, \tau,\, q,\, B$ & Hướng~D: mức mất recall ròng lớn nhất $D(f) = \max_c [R_c(f_0) - R_c(f)]$ so với baseline $f_0$; ngưỡng mất cho phép $\tau$ (pp); ngân sách ảnh mở nhãn duy nhất $q$; trần dung lượng serialized $B$ (byte). \\
+$A_G,\, S_G,\, M_G,\, \Delta S$ & Hướng~D: biến cơ hội $A_G \in \{0,1\}$ (tồn tại model đạt $B$ và $D(f)\le\tau$ trong lưới $G$), thành công $S_G \in \{0,1\}$ trong $q$ nhãn, bỏ lỡ $M_G = A_G - S_G$, và hiệu trung bình ghép cặp $\Delta S = \Delta A - \Delta M$ (\texttt{joint} trừ \texttt{dim}). \\
 \bottomrule
 \caption{Chuẩn hóa nhãn nguồn bằng chứng, chữ viết tắt và ký hiệu toán học song ngữ Anh--Việt.}\label{tab:glossary_vi}
 \end{longtable}
 \endgroup
 
+\clearpage
 \section{Bản đồ sở hữu kho lưu trữ}
 
 \begingroup\footnotesize\setlength{\tabcolsep}{4.5pt}
@@ -281,15 +295,18 @@ $A_G,\, S_G,\, M_G,\, \Delta S$ & Con đường~D: biến cơ hội $A_G \in \{0
 \textbf{Đường dẫn (từ gốc repo)} & \textbf{Vai trò và ranh giới nguồn chuẩn} \\
 \midrule
 \endhead
-\repo{README.md}, \repo{AGENTS.md} & Cổng vào dự án, hướng dẫn Git/PR và quy tắc thuật ngữ/đọc tài liệu tiếng Anh. \\
+\repo{README.md}, \repo{FINAL.md}, \repo{AGENTS.md} & Cổng vào dự án, bản bàn giao phản biện chủ quản tiền-\texttt{D4.5} (\texttt{S30}) và quy tắc thuật ngữ/đọc tài liệu. \\
+\repo{D5_reason.md}, \repo{READING.md} & Luận giải gốc \texttt{S29} (\texttt{Rule E} \& ánh xạ \texttt{TAO.md}) và cẩm nang đọc đầy đủ 53 tệp trong kho. \\
 \repo{.tmb/PLAN.md}, \repo{.tmb/ROADMAP.md} & Phạm vi/cổng quyết định đã duyệt (ghi \texttt{Deviations}) và checklist trạng thái gắn bằng chứng. \\
-\repo{.tmb/DELEGATES.md}, \repo{.tmb/LAYOUT.md} & Bảng nhận việc (\texttt{C1}--\texttt{C5}, \texttt{R1}--\texttt{R6}), mẫu Decision Card và bản đồ sở hữu file. \\
-\repo{topics/01_image_processing_and_recognition/} & Tổng hợp lịch sử (\texttt{review.md}), \texttt{P01}--\texttt{P02} (\texttt{origins.md}) và \texttt{P03}/\texttt{P04b}/\texttt{P04} (\texttt{digits.md}). \\
+\repo{.tmb/DELEGATES.md}, \repo{.tmb/LAYOUT.md} & Bảng nhận việc (\texttt{C1}--\texttt{C5}, \texttt{R1}--\texttt{R6}, gói \texttt{L4} §3.1), mẫu Decision Card và bản đồ sở hữu file. \\
+\repo{topics/01_image_processing_and_recognition/} & Tổng hợp lịch sử (\texttt{review.md}), \texttt{P01}--\texttt{P02} (\texttt{origins.md}) và \texttt{P04b}/\texttt{P04}/\texttt{P03} (\texttt{digits.md}). \\
 \repo{topics/02_datasets_and_evaluation/datasets.md} & So sánh protocol đánh giá trên USPS, MNIST, Bag of Keypoints và ImageNet (\texttt{P05}--\texttt{P08}). \\
-\repo{topics/03_model_selection_and_research_gaps/} & Bản tổng hợp sau \texttt{S27} \texttt{research-pathways.md}, \texttt{gap-synthesis.md}, \texttt{gaps.md}, \texttt{vibes-ties.csv}. \\
-\repo{notes/review-protocol.md}, \repo{notes/evidence.csv} & Quy tắc phạm vi, sổ đọc 9 bài D1--D2 và \textbf{63 dòng bằng chứng xác thực} (\texttt{P01-C1}--\texttt{P52-C1}). \\
-\repo{logs/source-search-history.md} & Nhật ký tra cứu hợp nhất (\texttt{OR1}--\texttt{OR3}, \texttt{SD1}--\texttt{SD7}, \texttt{SC1}--\texttt{SC4}, \texttt{S1}--\texttt{S27}, cùng \texttt{O1}--\texttt{O2}). \\
+\repo{topics/03_model_selection_and_research_gaps/} & Tổng hợp \texttt{research-pathways.md}, \texttt{gap-synthesis.md}, \texttt{gaps.md}, \texttt{vibes-ties.csv}. \\
+\repo{notes/review-protocol.md}, \repo{notes/evidence.csv} & Quy tắc phạm vi, sổ đọc 9 bài D1--D2 và \textbf{81 dòng bằng chứng xác thực} (\texttt{P01-C1}--\texttt{P70-C1}). \\
+\repo{PLAN1.md}, \repo{notes/verification-audit.md} & Thang kiểm chứng ``chưa ai làm'' 4 tầng \texttt{L1}--\texttt{L4} và kiểm toán số công bố (353 token, 0 bịa đặt; cập nhật \texttt{S30}). \\
+\repo{logs/source-search-history.md} & Nhật ký tra cứu hợp nhất (\texttt{OR1}--\texttt{OR3}, \texttt{SD1}--\texttt{SD7}, \texttt{SC1}--\texttt{SC4}, \texttt{S1}--\texttt{S30}, cùng \texttt{O2}/\texttt{O3}). \\
 \repo{latex/main.tex}, \repo{latex/main_vi.tex} & Báo cáo tổng hợp song ngữ Anh (\texttt{main.pdf}) và Việt (\texttt{main\_vi.pdf}). \\
+\repo{latex/research_gap_report_en.tex}, \repo{_vi.tex} & Báo cáo Research Gap chuẩn học thuật kèm BibTeX 72 mục (\repo{latex/references.bib}). \\
 \repo{tasks/} (gitignored) & Bản chụp cá nhân theo ngày (\texttt{task2512/}, \texttt{task2612*}), không đẩy lên repo chung. \\
 \bottomrule
 \caption{Cấu trúc kho lưu trữ và ranh giới single-source-of-truth.}
@@ -300,6 +317,10 @@ $A_G,\, S_G,\, M_G,\, \Delta S$ & Con đường~D: biến cơ hội $A_G \in \{0
 % CHƯƠNG 2: QUY TẮC RÀ SOÁT & PHƯƠNG PHÁP LUẬN (PHASE D1)
 % ==============================================================================
 \chapter[Quy tắc \& Phương pháp luận (Phase D1)]{Quy tắc rà soát, Khung bằng chứng \& Phương pháp luận (Phase D1)}
+
+\begin{guidebox}[Câu hỏi dẫn dắt Chương 2 (Phase D1 · Kiểm soát phạm vi \& bằng chứng)]
+\emph{Một đơn vị dự đoán (\texttt{prediction unit}) hợp lệ được định nghĩa thế nào để so sánh công bằng không bị \texttt{data leakage}, và bằng cơ chế nào ta phân biệt một \texttt{research gap} thực sự khỏi sự thiếu hụt ngẫu nhiên trong một bài báo đơn lẻ?}
+\end{guidebox}
 
 Nguồn gốc: \repo{notes/review-protocol.md}, \repo{.tmb/PLAN.md} (§2) và \repo{tasks/task2612_3/nguon-phuong-phap.md}.
 
@@ -331,7 +352,7 @@ Nhiều quyết định nhị phân chấm bằng ROC/AUC & Báo cáo riêng & A
 
 \section{Phương pháp luận nhận diện Research Gap (AHRQ/Robinson, Mapping, Snowballing)}
 
-Theo Robinson, Saldanha \& McKoy (AHRQ 2011), \textbf{research gap} là phần bằng chứng còn thiếu hoặc chưa đủ sức thuyết phục để đi đến kết luận cho một câu hỏi cụ thể, còn \textbf{research need} xuất hiện khi khoảng trống đó cản trở quyết định thực tế của người sử dụng. Mỗi ứng viên gap ở Chương~5 được chẩn đoán theo đúng bốn nhóm thiếu hụt bằng chứng của AHRQ:
+Theo Robinson, Saldanha \& McKoy (AHRQ 2011), \textbf{research gap} chỉ tồn tại \emph{for a given question}: đó là phần bằng chứng còn thiếu hoặc chưa đủ sức thuyết phục để đi đến kết luận cho một câu hỏi cụ thể, còn \textbf{research need} xuất hiện khi khoảng trống đó cản trở quyết định thực tế của người sử dụng. Mỗi hướng ứng viên ở Chương~5 được chẩn đoán theo đúng bốn nhóm thiếu hụt bằng chứng của AHRQ:
 \begin{enumerate}
   \item \textbf{Insufficient or imprecise information:} cỡ mẫu theo lớp quá nhỏ hoặc khoảng bất định rộng (vd: $m_{\text{val}} \in \{2,4\}$ ở \texttt{G1}; chỉ 2 cặp nhẹ hơn tại 5~pp ở \texttt{XG01}).
   \item \textbf{Biased information:} ngưỡng rejection chỉnh trực tiếp trên tập test (\texttt{P03-C3}), trung bình thô sau active sampling không hiệu chỉnh trọng số (\texttt{E05}), hoặc khớp ngưỡng abstention và conformal trên cùng một tập nhãn đích.
@@ -346,20 +367,48 @@ Quy trình rà cứu kết hợp systematic mapping theo cơ chế (Petersen et 
 % ==============================================================================
 \chapter[Nền tảng lịch sử \& Bộ dữ liệu (Phase D2)]{Nền tảng lịch sử, Bộ dữ liệu \& Giới hạn đánh giá (Phase D2)}
 
+\begin{guidebox}[Câu hỏi dẫn dắt Chương 3 (Phase D2 · Bối cảnh pipeline, tách khỏi 4 hướng gap)]
+\emph{Trong lịch sử phát triển từ số hóa ảnh đến nhận dạng chữ số và ảnh tự nhiên, thông tin ảnh đi qua đâu, nhãn lớp (\texttt{label}) đi vào hệ thống ở bước nào, đặc trưng được tạo ra bằng cơ chế gì, và bộ dữ liệu/thước đo đánh giá ẩn giấu những giới hạn nào?}
+
+\smallskip
+\textbf{Lưu ý ranh giới:} Chương~3 cung cấp bối cảnh lịch sử để hiểu toàn bộ pipeline phân loại ảnh. Bản thân Chương~3 \textbf{không} tự chứng minh bất kỳ \texttt{research gap} nào ở Chương~5 và không ép \texttt{P01}--\texttt{P08} vào \texttt{G1}/\texttt{G6}/\texttt{G7}/\texttt{XG01}.
+\end{guidebox}
+
 Nguồn gốc: \repo{topics/01_image_processing_and_recognition/} và \repo{topics/02_datasets_and_evaluation/datasets.md}.
 
-\section{Chủ đề 1: Từ số hóa vật lý đến học đặc trưng bằng Backpropagation (\texttt{P01}--\texttt{P04})}
+\section{Chủ đề 1: Mạch tiến hóa cơ chế \texttt{P01} $\to$ \texttt{P02} $\to$ \texttt{P04b/P04} $\to$ \texttt{P03}}
 
-Câu hỏi xuyên suốt Chủ đề~1 là \textbf{nhãn lớp đi vào pipeline ở bước nào} và thông tin nào bị loại bỏ tại mỗi chuyển tiếp:
+Đọc bốn mốc Chủ đề~1 theo đúng thứ tự thời gian và tiến hóa cơ chế (\textbf{1957 $\to$ 1959 $\to$ 1979/1980 $\to$ 1989}), mỗi công trình trả lời trực tiếp một câu hỏi ngắn về biểu diễn ảnh, vị trí đi vào của nhãn lớp và cách tạo đặc trưng:
 
+\begin{table}[h]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{L{2.4cm} L{3.5cm} Y L{4.0cm}}
+\toprule
+\textbf{Mốc (Năm)} & \textbf{Câu hỏi paper trả lời} & \textbf{Cơ chế \& bằng chứng xác thực} & \textbf{Giới hạn cần giữ} \\
+\midrule
+\textbf{\texttt{P01}} Kirsch et al. (1957, 9 tr.) & Ảnh vật lý biến thành dữ liệu số và phép xử lý cục bộ ra sao? & Quét trống quay thành lưới nhị phân $176\times 176 = 30{,}976$ bit ($704$ từ = \textbf{46,9\%} RAM SEAC); đếm vùng, căn giữa, tách biên $3\times 3$. Hình tỏa tia (vật thể~3) và vòng kín (vật thể~8) sau nén đều cho diện tích \textbf{142} (\texttt{P01-C2}). & Chưa có nhãn lớp; chưa có thí nghiệm phân loại train/test. \\
+\textbf{\texttt{P02}} Bledsoe \& Browning (1959, 8 tr.) & Nhãn lớp (\texttt{label}) đi vào máy học như thế nào trước thời CNN? & $150$ cảm biến nhị phân chia $75$ cặp ngẫu nhiên trỏ tới từ 36-bit khi \textit{teaching}; đọc ảnh mới bằng cộng điểm lớp (biểu diễn do người thiết kế). Ở cùng $10{,}800$ bit, $n=1\to 2$ đảo chiều \textbf{$-2{,}11$~pp} (tách) vs \textbf{$+21{,}21$~pp} (gộp) (\texttt{P02-C1/C2}). & \texttt{writer-disjoint split} \texttt{[Open/Unverified]}; mốc 94,32\% dùng từ điển 677 từ (loại khỏi so sánh ký tự cô lập). \\
+\textbf{\texttt{P04b}/\texttt{P04}} Fukushima (1979 / 1980, 3+10 tr.) & Làm sao mạng tự học các bộ phát hiện mẫu chịu dịch chuyển vị trí? & \textit{Neocognitron} xen kẽ tầng S (phát hiện mẫu cục bộ chia sẻ trọng số) và tầng C (gộp vị trí có ức chế và bão hòa, không đơn thuần là \texttt{max}). Tự tổ chức không giám sát (\texttt{unsupervised self-organization}), không dùng \texttt{backpropagation} và không nhận nhãn lớp. & $5$ mẫu $16\times 16 \times 20 = 100$ lượt trình bày; hình 1979/1980 trùng lặp; không có mẫu số tập test độc lập. \\
+\textbf{\texttt{P03}} LeCun et al. (1989, 11 tr.) & Điều gì xảy ra khi dùng nhãn đích + \texttt{backpropagation} học bộ lọc cục bộ dùng chung? & Chia sẻ trọng số giảm $64{,}660$ kết nối xuống \textbf{9.760 tham số tự do} ($-84{,}91\%$) trên 9.298 chữ số USPS ($7{,}291$ train / $2{,}007$ test). Lỗi test tái tính \texttt{102/2,007} = \textbf{5,082\%} (in 5,0\%, \texttt{P03-C1}); giữ \texttt{conditional error} $\sim$1\% cần reject \textbf{12,1\%} (CNN) vs \textbf{19,4\%} (FC) (\texttt{P03-C3}). & Ảnh đã cắt sẵn; FC 8,1\% đổi nhiều biến; \texttt{writer split} chưa xác minh; ngưỡng \texttt{abstention} chỉnh trực tiếp trên tập test (\texttt{data leakage}). \\
+\bottomrule
+\end{tabularx}
+\caption{Mạch bốn câu hỏi ngắn của Chủ đề~1 (\texttt{P01 $\to$ P02 $\to$ P04b/P04 $\to$ P03}), kiểm chứng từ \repo{origins.md} và \repo{digits.md}.}
+\end{table}
+
+\textbf{Chi tiết bổ sung của bốn mốc (\texttt{[Reported]/[Recalculated]/[Audited]}):}
 \begin{itemize}
-  \item \textbf{\texttt{P01} --- Kirsch et al. (EJCC 1957, tr.~221--229, PDF NIST 9 tr.):} Kết nối máy quét trống quay với máy tính SEAC (11/1956). Lấy mẫu ảnh 44~mm ở bước 0,25~mm tạo lưới $176\times 176 = 30{,}976$ bit nhị phân ($704$ từ 44-bit = \textbf{46,9\%} bộ nhớ RAM 1.500 từ của SEAC) [\texttt{P01-C1}, Reported]. \textbf{Phản ví dụ mất thông tin (\texttt{P01-C2}, Fig.~5):} một hình tỏa tia (vật thể~3) và một vòng khép kín (vật thể~8) sau nén đều cho đúng giá trị diện tích vô hướng \textbf{142}; bộ phân loại phía sau chỉ nhận con số này sẽ không thể tách biệt hai hình.
-  \item \textbf{\texttt{P02} --- Bledsoe \& Browning (EJCC 1959, tr.~225--232, bản scan 8 tr.):} Nhãn lớp đi vào ở giai đoạn dạy qua $10\times 15 = 150$ cảm biến nhị phân chia thành 75 cặp rời nhau ngẫu nhiên trỏ tới bảng tra cứu 36-bit theo lớp. \textbf{Đảo chiều khi gộp mẫu (\texttt{P02-C1/C2}, tr.~228):} tại cùng dung lượng bảng lý thuyết ($2^n(150/n)\times 36 = 10{,}800$ bit), tăng từ $n=1$ lên $n=2$ làm giảm độ chính xác \textbf{$-2{,}11$~pp} ($56{,}12\% \to 54{,}01\%$) khi huấn luyện riêng 5 bảng chữ cái, nhưng lại tăng \textbf{$+21{,}21$~pp} ($46{,}42\% \to 67{,}63\%$) khi gộp chung (\texttt{writer-disjoint split} \textbf{[Open/Unverified]}). Con số tiêu đề 94,32\% (\texttt{P02-C3}) dùng từ điển ngữ cảnh 677 từ nên bị loại khỏi so sánh ký tự cô lập.
-  \item \textbf{\texttt{P04b}/\texttt{P04} --- Fukushima (IJCAI 1979, 3 tr.; \textit{Biol. Cybern.} 1980, 10 tr.):} Đề xuất \textit{Neocognitron} với các tầng xen kẽ S (phát hiện mẫu cục bộ chia sẻ trọng số) và C (gộp chịu dịch chuyển có ức chế/bão hòa), tự tổ chức không giám sát (5 mẫu gốc $16\times 16 \times 20$ lượt = 100 lượt trình chiếu). Hình minh họa trùng lặp giữa hai bài và không có mẫu số kiểm thử độc lập cho accuracy tổng thể.
-  \item \textbf{\texttt{P03} --- LeCun et al. (\textit{Neural Comput.} 1(4), 1989, tr.~541--551, scan 11 tr.):} Áp dụng backpropagation có giám sát với trọng số cục bộ dùng chung trên 9.298 chữ số bưu chính USPS đã cắt sẵn kích thước $16\times 16$ (7.291 train / 2.007 test; chưa xác minh tách người viết). Chia sẻ trọng số giảm 64.660 kết nối xuống \textbf{9.760 tham số tự do} ($-84{,}91\%$). \textbf{[Recalculated]} Lỗi test \texttt{102/2,007} = \textbf{5,082\%} so với 5,0\% in trên bài (\texttt{P03-C1}); baseline FC 8,1\% thay đổi đồng thời độ sâu/kết nối (\texttt{P03-C2}). \textbf{Mốc lịch sử về abstention (\texttt{P03-C3}):} để giữ \texttt{conditional error} gần 1\%, CNN phải reject \textbf{12,1\%} (\texttt{automatic coverage} 87,9\%) so với FC reject \textbf{19,4\%} (80,6\%), \textbf{[Audited] nhưng ngưỡng rejection được hiệu chỉnh trực tiếp trên tập test}.
+  \item \textbf{\texttt{P01} (Kirsch et al., EJCC 1957, tr.~221--229):} Gắn máy quét lên SEAC (11/1956), quét ô 0,25~mm trên ảnh 44~mm; bài toán đếm vùng phải nén ngang 4 lần do giới hạn bộ nhớ 1.500 từ, trực tiếp minh họa việc rút gọn về một con số vô hướng (diện tích 142) có thể xóa sạch thông tin phân biệt hình dạng.
+  \item \textbf{\texttt{P02} (Bledsoe \& Browning, EJCC 1959, tr.~225--232):} Học có giám sát xuất hiện trước CNN 30 năm bằng tra cứu trạng thái cặp cảm biến (\texttt{00/01/10/11}); cùng dung lượng bảng lý thuyết $2^n(150/n)\times 36 = 10{,}800$ bit nhưng hướng biến thiên độ chính xác đảo dấu giữa học riêng 5 bảng chữ cái ($56{,}12\% \to 54{,}01\%$) và gộp chung ($46{,}42\% \to 67{,}63\%$), cảnh báo hiện tượng bão hòa bảng tra cứu và tương tác gộp mẫu.
+  \item \textbf{\texttt{P04b}/\texttt{P04} (Fukushima, IJCAI 1979 \& \textit{Biol. Cybern.} 1980):} Giải quyết vấn đề vị trí nét chữ bằng cặp tầng S/C và chọn một tế bào đại diện cập nhật chung cho cả mặt phẳng S; tuy nhiên để dùng cho phân loại có nhãn vẫn cần thêm bước ánh xạ riêng từ tế bào đầu ra sang lớp và kiểm thử độc lập (lưu ý \texttt{P03} tr.~544 trích dẫn trực tiếp Fukushima cho động cơ bảo toàn vị trí tương đối).
+  \item \textbf{\texttt{P03} (LeCun et al., \textit{Neural Comput.} 1(4), 1989, tr.~541--551):} Khép lại chuỗi bằng cập nhật trọng số cục bộ dùng chung theo lỗi nhãn thực qua backpropagation; đồng thời đặt mốc lịch sử về đánh đổi \texttt{automatic coverage} (87,9\% CNN vs 80,6\% FC) và \texttt{conditional error} ($\sim$1\%), kèm bài học kinh điển về rò rỉ ngưỡng khi hiệu chỉnh trên tập test.
 \end{itemize}
 
 \section{Chủ đề 2: Bộ dữ liệu, Cách chia tập và Giới hạn đánh giá (\texttt{P05}--\texttt{P08})}
+
+\textit{Câu hỏi dẫn dắt mục 3.2:} Khi chuyển từ lý thuyết tiệm cận và chữ số cô lập sang ảnh tự nhiên quy mô lớn, tiền xử lý, cách chia tập và thước đo tổng hợp làm sai lệch kết luận so sánh mô hình ở những điểm nào?
 
 \begingroup\footnotesize\setlength{\tabcolsep}{4.5pt}
 \begin{longtable}{L{2.5cm} L{3.9cm} L{3.8cm} L{5.0cm}}
@@ -380,6 +429,10 @@ Câu hỏi xuyên suốt Chủ đề~1 là \textbf{nhãn lớp đi vào pipeline
 % CHƯƠNG 4: SO SÁNH MÔ HÌNH & LỖI THẤT BẠI HIỆN ĐẠI (PHASE D3)
 % ==============================================================================
 \chapter[So sánh mô hình \& Lỗi hiện đại (Phase D3)]{So sánh mô hình đã kiểm chứng \& Chế độ thất bại 2024--2026 (Phase D3)}
+
+\begin{guidebox}[Câu hỏi dẫn dắt Chương 4 (Phase D3 · Biến nhiễu so sánh \& giới hạn VLM hiện đại)]
+\emph{Vì sao thứ hạng giữa các biểu diễn, quy tắc quyết định và kiến trúc có thể đảo chiều theo cỡ mẫu, \texttt{training recipe} hay bộ đánh giá proxy---và vì sao mở rộng tham số trên \texttt{VLM} giai đoạn 2024--2026 vẫn chưa xóa bỏ được thất bại trên \texttt{worst-group}, nhiễu \texttt{OOD} và đường tắt giả tạo?}
+\end{guidebox}
 
 \section{Kiểm chứng bảng sơ cấp \texttt{D3.1}--\texttt{D3.4} (Lượt kiểm toán \texttt{S27})}
 
@@ -407,20 +460,35 @@ Kiểm chứng toàn văn PDF trong lượt \texttt{S25} cho thấy mở rộng 
 \begin{itemize}
   \item \textbf{Tăng tham số thất bại trước worst-group bias (\texttt{P21-C1}, Sarridis et al., ACM MM 2026, \texttt{arXiv:2607.28211}):} Trên 194 VLM zero-shot (16 họ mô hình, 24 tập pretraining), số tham số tương quan mạnh với ImageNet ($\rho=+0{,}68^{***}$) và vừa với CelebA WGA ($\rho=+0{,}48^{***}$), nhưng \textbf{không tương quan có ý nghĩa với UrbanCars WGA} ($\rho=+0{,}05$ n.s.; tăng cỡ ViT cô lập làm UrbanCars WGA giảm $-4{,}22\%$). Ngược lại, lọc dữ liệu pretraining ở cùng cỡ $\sim$2B tăng UrbanCars WGA thêm \textbf{$+24{,}6$~pp} (\texttt{DFNDR-2B} $78{,}7\pm 5{,}0\%$ so với \texttt{CommonCrawl-2.5B} $54{,}1\pm 18{,}7\%$).
   \item \textbf{Nhiễu OOD mới (\texttt{P22-C1}, LAION-C, ICML 2025, PMLR v267):} Trên 48.000 mẫu và 6 kiểu biến dạng mới, \texttt{GPT-4o} (54,1\%) và \texttt{Gemini 1.5 Pro} (50,2\%) thua \texttt{EVA-G-P14-560} (67,5\%), \texttt{ViT-L-CLIP} (57,8\%) và người giỏi nhất (55,2\%), còn \texttt{RN50} rớt xuống 19,9\%.
-  \item \textbf{Đường tắt giả tạo (\texttt{P23-C1}, SpuriVerse, NeurIPS 2025 D\&B, \texttt{arXiv:2506.18322}):} Toàn bộ 15 LVLM thử nghiệm đạt điểm \textbf{thấp hơn mức đoán ngẫu nhiên 40,70\%} trên các mẫu neo spurious thực tế (tỷ lệ lỗi 62,10\%--84,68\%; \texttt{GPT-4o} 15,32\% neo so với 82,74\% không spurious). Fine-tuning tổng hợp tăng neo lên 78,4--80,0\% nhưng kéo tụt mạnh độ chính xác non-spurious (\texttt{Llama-3.2-11B} $73{,}44\% \to 56{,}80\%$).
+  \item \textbf{Đường tắt giả tạo (\texttt{P23-C1}, SpuriVerse, NeurIPS 2025 D\&B, \texttt{arXiv:2506.18322}):} Toàn bộ 15 LVLM thử nghiệm đạt điểm \textbf{thấp hơn mức đoán ngẫu nhiên 40,70\%} trên các mẫu neo spurious thực tế (phần bù lỗi \texttt{[Recalculated]} 62,10\%--84,68\% từ Table~2 acc.; \texttt{GPT-4o} 15,32\% neo so với 82,74\% không spurious). Fine-tuning tổng hợp tăng neo lên 78,40--80,00\% nhưng kéo tụt mạnh độ chính xác non-spurious (\texttt{Llama-3.2-11B} $73{,}44\% \to 56{,}80\%$).
   \item \textbf{Điểm mù thị giác tinh \& fusion 2026 (\texttt{P24-C1}--\texttt{P26-C1}):} \texttt{MMVP} (CVPR 2024) chỉ ra các cặp ảnh mù CLIP (19,3\%--39,3\% MMVP-VLM dù ImageNet-1k zero-shot đạt 75,5\%--84,4\%), trong khi hai bài NeurIPS 2026 đã khai thác mạnh fusion DINOv2+CLIP cho OOD corruptions (\texttt{CDIM}, \texttt{P25-C1}: IN-C 34,6\% vs TENT 23,5\% kèm giảm ECE) và WGA ($A^2$, \texttt{P26-C1}: Waterbirds 94,4\% vs 92,8\%).
 \end{itemize}
 
 % ==============================================================================
-% CHƯƠNG 5: KIỂM TOÁN RESEARCH GAP TOÀN DIỆN (TẦNG 1, 2, 3)
+% CHƯƠNG 5: BỐN HƯỚNG NGHIÊN CỨU ỨNG VIÊN (MỖI HƯỚNG = 1 FALSIFIABLE RQ)
 % ==============================================================================
-\chapter[Kiểm toán Research Gap (Phase D4)]{Kiểm toán Research Gap toàn diện trên cả 15 ứng viên (Phase D4)}
+\chapter[Năm hướng ứng viên (Mỗi hướng = 1 RQ)]{Năm hướng nghiên cứu ứng viên: Cấu trúc RQ $\to$ Tiền lệ $\to$ Gap $\to$ Pilot-0 (Phase D4)}
 
-Nguồn gốc: \repo{topics/03_model_selection_and_research_gaps/research-pathways.md}, \repo{gap-synthesis.md}, \repo{gaps.md}, \repo{vibes-ties.csv}, và \repo{tasks/task2612*}.
+Thay vì trộn kết quả phản chứng của nhiều nhánh trước khi nêu câu hỏi, Chương~5 trình bày \textbf{năm hướng ứng viên độc lập} (\texttt{G1}, \texttt{G6}, \texttt{G7}, \texttt{XG01}, và \texttt{G9}). \textbf{Cả năm hướng đều đang mở (chưa chốt hướng nào)} và mỗi hướng đi theo đúng một cấu trúc bốn phần khép kín: \textbf{(1)~Falsifiable Research Question $\to$ (2)~Nghiên cứu trước đã trả lời được gì $\to$ (3)~Research Gap còn bỏ ngỏ $\to$ (4)~Thiết kế Pilot-0 \& Kill-Gate} (chỉ chạy sau khi được duyệt ở \texttt{D5}).
 
-\section{Kiểm toán Tầng 1: Tái tính VIBES ties (\texttt{P15-C1/C2}) và rà soát \texttt{S21}--\texttt{S27}}
+Nguồn gốc: \repo{topics/03_model_selection_and_research_gaps/research-pathways.md}, \repo{gap-synthesis.md}, \repo{gaps.md}, \repo{vibes-ties.csv}, \repo{logs/source-search-history.md} (\texttt{S1}--\texttt{S29}), và \repo{tasks/task2612*}.
 
-Tái tính độc lập toàn bộ 8 file CSV công khai của VIBES tại commit \texttt{6e350f0} (\textbf{24 nhóm, 1.322 model/nhóm}, dùng \texttt{score\_val\_1} chưa làm tròn) cho thấy \textbf{12/24 nhóm có đồng hạng điểm validation cao nhất} (và 12/24 nhóm không đồng hạng). Kiểm toán trực tiếp mã nguồn \repo{extract_all_backbone_performance.py} (\texttt{P15-C2}) xác nhận kho lưu \textbf{0 per-image predictions} (tái trích xuất cả 1.322 model cần $>1$~TB), do đó không thể tính \texttt{worst-class recall} từ CSV công khai của VIBES.
+% ------------------------------------------------------------------------------
+% HƯỚNG A: G1
+% ------------------------------------------------------------------------------
+\section{Hướng A (\texttt{G1} · Tầng 1 Trong phạm vi \#1): Chọn Backbone theo Worst-Class Recall \& Validation Ties}
+
+\begin{rqbox}[Falsifiable RQ-A (Giai đoạn Chọn mô hình · \texttt{m\_val} nhỏ · Đang giữ ở \texttt{D4} sau \texttt{S30})]
+\emph{Trên các bài toán phân loại ảnh đa lớp chưa bão hòa ($K \le 100$) ở chế độ khan hiếm nhãn validation theo lớp ($m_{\text{val}} \in \{2,4,8\}$), việc chọn một \texttt{frozen pretrained vision backbone} theo cực đại \texttt{worst-class recall} rời rạc kèm phá hòa bằng mean recall (\texttt{Rule B}) sau khi refit head mang lại mức cải thiện \texttt{test worst-class recall} ghép cặp (pp) bao nhiêu so với cực đại mean recall (\texttt{Rule A}), phá hòa đều (\texttt{Rule C}), phân vị đuôi (\texttt{Rule D}), loss validation liên tục theo lớp yếu nhất trên toàn pool (\texttt{Rule E}) hay trong tập hòa (\texttt{Rule E$_S$}), và đối chứng CV khả thi (\texttt{5/10-Fold Stratified CV} hoặc Ridge Hat-matrix LOO)?}
+\end{rqbox}
+
+\subsection{Nghiên cứu trước đã trả lời được gì cho \texttt{RQ-A}?}
+\begin{itemize}
+  \item \textbf{Xác lập vấn đề đánh đổi tổng thể--từng lớp:} \texttt{Csurka et al. 2004} (\texttt{P06-C1}) chứng minh giảm lỗi tổng $28\% \to 15\%$ (và nâng cực tiểu toàn cột $44\% \to 55\%$) vẫn có thể làm một lớp cụ thể là \texttt{phone recall} tụt $70\% \to 55\%$. \texttt{Yang et al. 2023} (\texttt{P13-C1}, PMLR v202 Table~5 tr.~7 \& Table~12 tr.~21) chứng minh chọn theo validation worst-class accuracy thu hẹp khoảng cách worst-group trên tập validation lớn ($-1{,}8$ vs.\ $-2{,}7$~pp của balanced accuracy tức $+0{,}9$~pp, và vs.\ $-15{,}0$~pp của overall accuracy), còn \texttt{MARLA} (\texttt{P19-C1}, NeurIPS 2026) áp dụng trực tiếp tiêu chí này cho HPO trên một backbone cố định.
+  \item \textbf{Phương sai đánh giá few-shot \& nhiễu validation lệch:} \texttt{Shimabucoro et al.} (\texttt{P14-C1}, TMLR 11/2024 Table~5 tr.~10) chỉ ra Hold-Out few-shot kém ổn định hơn LOO-CV và Oracle (CIFAR-FS: $71{,}65\%$ vs $73{,}29\%$ vs $80{,}11\%$), còn \texttt{Deng et al.} (\texttt{P50-C1}, \texttt{arXiv:2610.06846v2} 12/2026) chọn $L_2$ cho từng head bằng \texttt{worst-class accuracy} phá hòa theo \texttt{overall accuracy} và ghi nhận nhiễu trên tập val lệch khi tái sử dụng frozen backbone (GroupDRO tụt $85{,}7\% \to 45{,}5\%$ WGA dưới linear head mới).
+  \item \textbf{Tái tính độc lập dữ liệu VIBES (\texttt{P15-C1/C2}):} Rà toàn bộ 8 CSV công khai của VIBES tại commit \texttt{6e350f0} (\textbf{24 nhóm, 1.322 model/nhóm}, dùng \texttt{score\_val\_1} chưa làm tròn) xác nhận \textbf{12/24 nhóm có đồng hạng điểm validation cao nhất} (Bảng~\ref{tab:vibes_main_vi}), với biên độ test accuracy giữa các model hòa nhau lên tới \textbf{5,22~pp} (\texttt{cifar10\_10shots/nearest\_centroid}) và tối đa \textbf{80 model hòa} (\texttt{flowers102\_10shots/logistic}).
+  \item \textbf{Kiểm tra phản chứng \texttt{S21}--\texttt{S30} (\texttt{[Audited]}):} Kiểm tra \texttt{SubpopBench} (\texttt{P13-C2}: 0 nhắc tie trong 40 tr., \texttt{.argmax}/sort) và \texttt{Shimabucoro} (\texttt{P14-C1}) chưa xét hòa; tuy nhiên lượt \texttt{S30} (\repo{FINAL.md}, 3 vòng OpenAlex 970$\to$97 ID) phát hiện các \textbf{tiền lệ từng phần rất gần}: \texttt{P50 v2} chọn $L_2$ bằng 2 bước gần \texttt{Rule B}, \texttt{Zhang Boundary Mass} (\texttt{P59-C1}, 40 cặp CIFAR-100, 4 frozen backbones), \texttt{Marchenko \& Somov} (\texttt{P60-C1}, tách 3 cách phá hòa prompt), \texttt{Liu}/\texttt{Nikolaou}/\texttt{ProME}/\texttt{CCDB}/\texttt{LaBonte} (\texttt{P61}--\texttt{P65}), cùng phép tính DP trên \texttt{ImageNet-X} (\texttt{P68-C1}: 99,9999\% cả 4 model cùng $W=0$ ở $m=4$ trên 1.000 lớp). Do đó \texttt{G1} được \textbf{giữ ở \texttt{D4}} để kiểm tần suất $A \ne B$ tại $K \le 100$ và hoàn tất \texttt{L4}.
+\end{itemize}
 
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{L{3.5cm} L{2.7cm} R{1.5cm} R{1.2cm} R{1.6cm} R{1.6cm} R{1.8cm}}
@@ -442,169 +510,285 @@ Tái tính độc lập toàn bộ 8 file CSV công khai của VIBES tại commi
 \texttt{gtsrb\_40shots} & \texttt{logistic} & 95,76 & \textbf{2} & 91,44 & 91,48 & 0,04 \\
 \textit{12 nhóm không tie} & \textit{đa dạng} & 74,65--100,00 & 1 & --- & --- & 0,00 \\
 \bottomrule
-\caption{Toàn bộ 12 nhóm có tie (và tóm tắt 12 nhóm không tie) tái tính từ \repo{vibes-ties.csv} (\texttt{P15-C1}). Biên độ chỉ mang tính mô tả, không phải expected regret.}
+\caption{Toàn bộ 12 nhóm có tie (và tóm tắt 12 nhóm không tie) tái tính từ \repo{vibes-ties.csv} (\texttt{P15-C1}). Biên độ chỉ mang tính mô tả, không phải expected regret.}\label{tab:vibes_main_vi}
 \end{longtable}
 \endgroup
 
-\textbf{Kết quả phản chứng trọng yếu \texttt{S21}--\texttt{S27} (\texttt{[Audited]}):}
+\subsection{Research Gap còn bỏ ngỏ của \texttt{RQ-A} (Đã thu hẹp sau \texttt{S30})}
+Các công trình trước (kể cả các tiền lệ từng phần \texttt{P50 v2} và \texttt{P59}--\texttt{P67} tìm thấy ở \texttt{S30}) chưa cung cấp bằng chứng định lượng tại $K \le 100$ sau refit head để tách bạch tần suất đổi quyết định ($A \ne B$), phần đóng góp của \texttt{tie-breaking} trong tập hòa $S$ (\texttt{B$-$C}), và so sánh trực diện với phân vị đuôi (\texttt{Rule D}), loss liên tục theo lớp yếu nhất (\texttt{Rule E$_S$}/\texttt{Rule E}) hay CV khả thi (\texttt{5/10-Fold CV}/Ridge Hat) trên pool \texttt{frozen pretrained backbones} tại $m_{\text{val}} \in \{2,4,8\}$ (tại $m_{\text{val}}=1$, đẳng thức giải tích chứng minh \texttt{Rule B == Rule A}, còn ở 1.000 lớp \texttt{ImageNet-X} \texttt{P68-C1} cho thấy 99,9999\% sụp $W=0$ tại $m_{\text{val}}=4$). Ngoài ra, kiểm toán \repo{extract_all_backbone_performance.py} (\texttt{P15-C2}) xác nhận kho VIBES lưu \textbf{0 per-image predictions} (tái tạo cả 1.322 model cần $>1$~TB). \emph{Lưu ý phân biệt:} \texttt{RQ-A} xét $m_{\text{val}}$ nhỏ để \emph{chọn model}, tách hẳn với vấn đề $n_{\text{test}}$ nhỏ để \emph{đo lường} (đã được \texttt{PCC} \texttt{P31-C1} chỉ ra ngưỡng $\sim$35 ảnh test/lớp).
+
+\subsection{Thiết kế Pilot-0 \& Kill-Gate (Chỉ chạy sau kiểm $K\le 100$, duyệt \texttt{L4} \& khóa D5)}
+\textit{Tài nguyên:} $\sim$2 giờ 1-GPU lưu đặc trưng $\to$ vài phút CPU.
+\begin{enumerate}
+  \item \textbf{Bộ dữ liệu chưa bão hòa:} Chính \textbf{\texttt{CIFAR-100}} ($K=100$, 100 ảnh test/lớp; tránh trần 95\%+ của \texttt{CIFAR-10}); phụ tách riêng \textbf{\texttt{FGVC-Aircraft}} hoặc \textbf{\texttt{DTD}}. Chạy \texttt{duplicate checks} chính xác + \texttt{phash} trước khi fit.
+  \item \textbf{Tập backbone đóng băng \& chuẩn hóa công bằng:} 8 checkpoint công khai (\texttt{convnext\_base}, \texttt{vit\_base\_patch16\_224}, \texttt{dinov2\_vitb14}, \texttt{dinov2\_vitl14}, \texttt{CLIP ViT-B/16}, \texttt{CLIP ViT-L/14}, \texttt{SigLIP ViT-B/16}, \texttt{resnet50}); áp $L_2$-norm + \texttt{StandardScaler} chặt trong từng training fold trước logistic regression $L_2$ cố định.
+  \item \textbf{Đối chứng \& kiểm soát huấn luyện lại:} 5 tập train 10-shot phân tầng $\times$ $N_{\text{resamp}}=200$ lượt lấy mẫu validation lồng nhau ($m_{\text{val}}\in\{1,2,4,8\}$), kèm retrain đầu tuyến tính trên đủ $10+m_{\text{val}}$ nhãn và CV khả thi (\texttt{5/10-Fold Stratified CV} hoặc Ridge Hat-matrix LOO thay cho 35,2 triệu lần fit logistic LOO vét cạn). So \texttt{Rule A}, \texttt{Rule B}, \texttt{Rule C} (kỳ vọng đều chính xác trên tập hòa $S$), \texttt{Rule D} (bottom-20\% classes), \texttt{Rule E$_S$} (loss liên tục trong $S$) và \texttt{Rule E} (loss liên tục $\max_c \widehat{\text{CE}}_c$/Brier toàn pool). Khẳng định \texttt{Rule B == Rule A} tại $m_{\text{val}}=1$ trước khi mở test; lưu đầy đủ \texttt{per-image predictions} (kèm tổng bình phương xác suất cho Brier).
+  \item \textbf{Quy tắc 3 vùng \& Kill-Gate:} Chốt trước $\delta$ (vd: 1,5~pp) trước khi xem test ($\text{LB}>\delta$ có ích; $\text{UB}<\delta$ chưa đủ; cắt $\delta$ chưa phân định). \textbf{Kill-Gate:} Dừng tuyên bố về \texttt{Rule B} rời rạc nếu tỷ lệ $A \ne B$ quá nhỏ để vượt $\delta$, hoặc \texttt{Rule D}/\texttt{E}/\texttt{CV} triệt tiêu nhiễu tie và vượt \texttt{Rule B} $\ge \delta$.
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% HƯỚNG B: G6
+% ------------------------------------------------------------------------------
+\section{Hướng B (\texttt{G6} · Tầng 2 Mở rộng §7 \#1): Selective Abstention \& Conformal Safety đuôi lớp cho VLM}
+
+\begin{rqbox}[Falsifiable RQ-B (Giai đoạn An toàn chọn lọc · VLM dưới shift, \texttt{m\_cal} $\le$ 5)]
+\emph{Với các \texttt{VLM} đóng băng hoặc thích nghi few-shot (\texttt{CLIP}, \texttt{OpenCLIP}, \texttt{SigLIP}) dưới \texttt{distribution shift} và khan hiếm nhãn target calibration ($m_{\text{cal}} \in \{0,1,2,5\}$ ảnh/lớp), liệu kết hợp \texttt{selective abstention} nhận thức hình học/mật độ với hiệu chỉnh conformal đuôi lớp điều chuẩn theo không gian \texttt{text embedding} có thể đồng thời nâng \texttt{worst-class accepted coverage} (pp), bảo đảm sàn chấp nhận tối thiểu từng lớp ($\ge 50\%$), và giới hạn chênh lệch tỷ lệ abstention giữa các lớp/nhóm mà không phình cỡ tập dự đoán hay không?}
+\end{rqbox}
+
+\subsection{Nghiên cứu trước đã trả lời được gì cho \texttt{RQ-B}?}
 \begin{itemize}
-  \item \textbf{Tầng 1 (\texttt{G1}--\texttt{G5}):} \texttt{Yang et al. 2023} + \texttt{SubpopBench} (\texttt{P13-C1/C2}: Table~5 $-1{,}8$ vs $-15{,}0$~pp so với oracle, 0 lần nhắc tie, \texttt{tie-breaking} ngầm qua \texttt{.argmax}/sort trên tập val lớn), \texttt{Shimabucoro TMLR 11/2024} (\texttt{P14-C1}: Table~5 tr.~10, 0 lần nhắc tie), cả 5 bài trích dẫn xuôi \texttt{S24} (\texttt{P16}--\texttt{P20}: \texttt{LOVM}, \texttt{OOD-Chameleon}, \texttt{ACE}, \texttt{MARLA}, \texttt{ITM}), và truy vấn arXiv API \texttt{S27-14} đều cho \textbf{0 trùng lặp trực tiếp} với \texttt{G1}. Thêm vào đó, \texttt{Deng et al.} (10/2026, \texttt{P50-C1}) ghi nhận độc lập hiện tượng nhiễu chọn L2 theo worst-class trên tập val lệch khi kiểm toán tái sử dụng frozen backbone (GroupDRO tụt $85{,}7\% \to 45{,}5\%$ WGA dưới linear head mới). Hai chuẩn TMLR 2025 lớn (\texttt{Naganuma} \texttt{P51-C1}, \texttt{Roschewitz} \texttt{P52-C1}) xác nhận \texttt{G3} (shift calibration) tiếp tục \textbf{Tạm hoãn}, còn \texttt{P48-C1} (ICLR'25 pruning) và \texttt{P49-C1} (\texttt{RCAP}) giữ \texttt{G4} ở vai trò dự phòng thu hẹp.
-  \item \textbf{Tầng 2 (\texttt{G6}--\texttt{G8}):} Trong lượt \texttt{S27}, cả hai PDF phản chứng arXiv của \texttt{G6} đã được kiểm toán toàn văn: \texttt{SCRC} (\texttt{P44-C1}, \texttt{arXiv:2512.12844v2}, 25 tr.; chỉ kiểm marginal selective CRC trên CIFAR-10/DRD IID với ResNet-34) và \texttt{Kandinsky CP} (\texttt{P45-C1}, \texttt{arXiv:2502.17264}, 28 tr.; lý thuyết quantile regression trên $(X,Y)$ giả định i.i.d.\ hoặc biết tỷ số mật độ, chi phí $O(|\mathcal{Y}| T_{\text{qr}})$ lúc test) đều có \textbf{0} lần nhắc CLIP, SigLIP, VLM, worst-class hay disparity (được giữ làm baseline/ranh giới thu hẹp cùng \texttt{CALCoDe} \texttt{P30-C1} và \texttt{PCC} \texttt{P31-C1}). Với \texttt{G7}, NeurIPS 2025 \texttt{CLIPTTA} (\texttt{P46-C1}, \texttt{arXiv:2507.14312}, IN-C 41,1\%) và NeurIPS 2026 \texttt{TTABC} (\texttt{P47-C1}, \texttt{arXiv:2606.14299}, khẳng định \textit{``no silver bullet for TTA''}, \texttt{R-TPT} 4,54\% / \texttt{BCA} 3,93\% trên IN-C, \texttt{TPT} online không reset sụp $<10\% \to 3\%$) đều có \textbf{0} lần nhắc toàn từ về ECE, worst-class, SigLIP, gating hay stopping. Tuy nhiên, bài ICLR 2026 \texttt{L-TTA} trên OpenReview (\texttt{O1}) chưa mở được toàn văn nên \texttt{G7} được giữ ở trạng thái \textbf{Tạm hoãn} cho đến khi kiểm toán xong.
+  \item \textbf{Bằng chứng sự cố lặp lại:} Nối tiếp bài toán rejection từ \texttt{LeCun 1989} (\texttt{P03-C3}), \texttt{Sharma \& Dutta} (\texttt{P27-C1}, ECCV 2026 UNCV W) chỉ ra trên ImageNet-Sketch ($\alpha=0{,}10$), CLIP APS chịu \textbf{0,00 worst-class coverage} trên cả split-CP (marginal cov 0,862, size 26,7), source-Mondrian (0,873, size 45,3), clustered CP (0,830) và \texttt{Conf-OT} (\texttt{P29-C1}, CVPR 2025: 0,898, size 27,9), trong khi \texttt{SigLIP-so400m} vẫn để \textbf{11\% số lớp dưới 0,70}. Song song, \texttt{Sahoo et al.} (\texttt{P28-C1}, 10/2026) chứng minh softmax-margin abstention gây \textbf{chênh lệch bao phủ nhóm gấp 2,5--5,5 lần} so với max-logit trên Waterbirds (mức 80\% coverage), nhưng max-logit lại làm lỗi worst-context trên NICO++ tăng $+5{,}4$ đến $+6{,}6$~pp.
+  \item \textbf{Kiểm toán toàn văn bốn tiền lệ gần nhất (\texttt{S26}--\texttt{S28}):}
+    (i)~\texttt{SCRC} (\texttt{P44-C1}, \texttt{arXiv:2512.12844v2}, 25 tr.) kết hợp abstention và conformal risk control nhưng chỉ xét marginal risk trên ResNet-34 IID (CIFAR-10/DRD; \textbf{0} lần nhắc CLIP/SigLIP/VLM/worst-class/disparity);
+    (ii)~\texttt{Kandinsky CP} (\texttt{P45-C1}, \texttt{arXiv:2502.17264}, 28 tr.) xử lý nhóm chồng $(X,Y)$ nhưng đòi hỏi i.i.d.\ hoặc biết tỷ số mật độ và chi phí $O(|\mathcal{Y}| T_{\text{qr}})$ lúc test (\textbf{0} VLM/abstention/worst-class);
+    (iii)~\texttt{CALCoDe} (\texttt{P30-C1}, \texttt{arXiv:2607.28696}, 26 tr.) nâng worst-class accepted cov trên VLM y tế ít lớp (ISIC 2019: 0,970) nhưng đòi \textbf{4 phân hoạch có nhãn rời nhau} (\texttt{ref}, \texttt{val}, \texttt{gate}, \texttt{cal}), làm cạn mẫu lớp hiếm khi thiếu nhãn đích;
+    (iv)~\texttt{PCC} (\texttt{P31-C1}, \texttt{arXiv:2610.25349}, 23 tr.) dùng hình học đầu phân loại trên mô hình có giám sát IID (đồng thời xác lập sàn đo lường $\sim$35 ảnh test/lớp; \textbf{0} VLM/shift/abstention). Truy vấn arXiv \texttt{S28-3} (\texttt{"worst-class" AND "conformal" AND "CLIP"}) chỉ trả về đúng 2 bài đã kiểm (\texttt{P27}, \texttt{P30}).
 \end{itemize}
 
-\section{Kiểm toán Tầng 3: Nhánh nén k-NN \& xác minh chủ động ngày 26/12 (\texttt{XG01}--\texttt{XG05})}
+\subsection{Research Gap còn bỏ ngỏ của \texttt{RQ-B}}
+Trong toàn bộ văn liệu 2025--2026 đã kiểm toán, chưa có cơ chế nào giải quyết đồng thời hai yêu cầu cho \textbf{VLM đa lớp dưới distribution shift ở chế độ thiếu nhãn đích ($m_{\text{cal}} \le 5$)}: (a) điều chuẩn ngưỡng conformal cho các lớp đuôi mà không cần 4 phân hoạch rời nhau kiểu \texttt{CALCoDe} hay biết trước tỷ số mật độ kiểu \texttt{Kandinsky CP}, và (b) chặn trò chơi lách luật từ chối 100\% lớp khó bằng sàn chấp nhận tối thiểu từng lớp kèm kiểm soát chênh lệch abstention.
 
-Nhánh mở rộng cục bộ ngày 26/12 (\repo{tasks/task2612/}, \repo{tasks/task2612_3/}) kiểm toán 25 dòng (\texttt{E01}--\texttt{E25}) cộng 3 ghi chú bổ sung (\texttt{N01}--\texttt{N03}) trên 5 câu hỏi:
+\subsection{Thiết kế Pilot-0 \& Cổng dừng \texttt{AND} (Chỉ chạy sau duyệt §7 và D5)}
+\textit{Tài nguyên:} 1 consumer GPU (lưu sẵn VLM logits).
+\begin{enumerate}
+  \item \textbf{Tách bạch bộ dữ liệu không suy biến:} Dùng nhị phân \textbf{\texttt{Waterbirds}} ($K=2$, kích thước nhóm test 642--2.255) \textbf{chỉ riêng cho chênh lệch selective abstention} (loại khỏi đánh giá cỡ tập conformal đa lớp). Dùng \textbf{\texttt{CIFAR-100-C}} ($K=100$, 100 ảnh test/lớp) và \textbf{\texttt{ImageNet-R}} ($K=200$, đa miền; báo minh bạch $\min n_c$, không tự ý lọc bỏ lớp đuôi $<35$) cho an toàn conformal + abstention đa lớp trên \texttt{CLIP}, \texttt{OpenCLIP}, \texttt{SigLIP}.
+  \item \textbf{Phân hoạch rời nhau chặt chẽ (0 rò rỉ calibration):} Tách rời tập adaptation, tập khớp ngưỡng abstention, tập conformal calibration ($m_{\text{cal}}$) và tập test --- hoặc dùng hiệu chỉnh transductive kiểu \texttt{SCRC-T} khi $m_{\text{cal}}$ quá nhỏ để tách tiếp.
+  \item \textbf{Đầy đủ baseline gần nhất:} \texttt{Split-CP} (APS/RAPS), \texttt{Source-Mondrian CP}, \texttt{Conf-OT} (\texttt{P29}), \texttt{SCRC-I/T} (\texttt{P44}), phân vùng kiểu \texttt{CALCoDe} (\texttt{P30}), bản tương đương text-embedding của \texttt{PCC} (\texttt{P31}), \texttt{Max-Logit} \& \texttt{Softmax-Margin} (\texttt{P28}), và \texttt{Oracle Target-Mondrian}.
+  \item \textbf{Cổng dừng \texttt{AND} chống lách luật:} Tại $\alpha=0{,}10$ và 80\% mức chấp nhận chung, đòi hỏi \textbf{đồng thời cả ba}: (i) thu hẹp $\ge 25\%$ khoảng cách từ baseline không-oracle tốt nhất tới Oracle về worst-class accepted coverage, (ii) giữ \textbf{sàn chấp nhận tối thiểu từng lớp} ($\ge 50\%$ mỗi lớp), và (iii) giữ ngang kích thước tập dự đoán trung bình của baseline.
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% HƯỚNG C: G7
+% ------------------------------------------------------------------------------
+\section{Hướng C (\texttt{G7} · Tầng 2 Mở rộng §7 Đồng \#1): Cổng Gating không nhãn cho VLM-TTA}
+
+\begin{rqbox}[Falsifiable RQ-C (Giai đoạn Thích nghi online · \texttt{CLIP} \& \texttt{SigLIP} · Đã gỡ chặn \texttt{L-TTA} ở \texttt{S28})]
+\emph{Trên các luồng ảnh không nhãn hỗn hợp gồm tác vụ fine-grained sạch, nhiễu xử lý ảnh (\texttt{CIFAR-100-C}) và luồng tương quan thời gian Dirichlet cho cả \texttt{CLIP} lẫn \texttt{SigLIP}, liệu một cổng \texttt{gating} gọn nhẹ không nhãn có tính đến phân phối lớp tiên nghiệm (kiểm thử nghiêm ngặt theo \texttt{leave-corruption-family-out} và \texttt{cross-backbone}) chọn \textbf{Adapt vs.\ Keep Zero-Shot vs.\ Reset} có thể ngăn bùng nổ \texttt{ECE} (pp) và sụp đổ \texttt{worst-class / bottom-5\% recall} (pp) so với chạy TTA liên tục và các baseline hiện có hay không?}
+\end{rqbox}
+
+\subsection{Nghiên cứu trước đã trả lời được gì cho \texttt{RQ-C}?}
 \begin{itemize}
-  \item \textbf{\texttt{XG01} (Mở rộng không gian tìm kiếm \texttt{dim} $\to$ \texttt{joint}):} Các tuyên bố rộng về nén đồng thời (\texttt{LDPP} \texttt{E01}, \texttt{ProtoNN} \texttt{E02}), active evaluation (\texttt{Active Testing} \texttt{E05}, \texttt{CODA} \texttt{E06}, \texttt{ALT-MAS} \texttt{N01}, \texttt{PPAT} \texttt{N03}) và kiểm soát đa rủi ro (\texttt{Pareto Testing} \texttt{E07}, \texttt{GuideBO} \texttt{E08}, \texttt{Kuboyama 2026} \texttt{E09}) đều đã có tiền lệ. Câu hỏi hẹp hơn phân rã tỷ lệ chọn được mô hình vừa trần byte $B$ và đạt ràng buộc recall trong ngân sách $q$ nhãn thành hiệu giữa cơ hội và phần bỏ lỡ:
-  \[
-    \Delta S = \Delta A - \Delta M, \qquad M_G = A_G - S_G \in \{0,1\}, \qquad D(f) = \max_c \bigl[R_c(f_0) - R_c(f)\bigr] \le \tau.
-  \]
-  Ngay cả khi lưới lồng nhau bảo đảm $\Delta A \ge 0$, việc bỏ lỡ cấu hình đạt ($\Delta M > \Delta A$) vẫn có thể khiến $\Delta S < 0$. \textbf{Phản ví dụ mẫu số chưa biết (\texttt{check.py}):} khi đã có 19 ảnh thật lớp $c$ với 1 lần mất ròng, ảnh thứ 20 chưa mở nhãn mà $f_0$ và $f$ \textit{đoán giống nhau} sẽ cho mức mất $1/20 = 5{,}0\%$ (đạt tại $\tau=5$~pp) nếu $y=c$, nhưng thành $1/19 \approx 5{,}26\%$ (trượt) nếu $y \neq c$. Rào cản hiện tại: \texttt{runs.csv} / \texttt{X1\_X2.html} chưa có trong repo, \texttt{dim-4} vs \texttt{joint-20} trộn số ứng viên với chọn mẫu, và bài ICLR 2027 \texttt{Certified Stopping} (\texttt{O2}) chưa đọc được toàn văn.
-  \item \textbf{\texttt{XG02} (Bảo toàn hàng xóm và bảo toàn quyết định):} Với unweighted $k$-NN, thay đổi $r$ ID hàng xóm làm giảm chênh lệch phiếu hạng nhất--hạng nhì tối đa $2r$; do đó margin ban đầu $> 2r$ đủ bảo đảm giữ nguyên winner, còn cùng mức trùng $2/3$ ID hàng xóm vẫn có thể giữ hoặc đảo nhãn dự đoán tùy nhãn của hàng xóm bị thay (\texttt{check.py}). Phù hợp làm công cụ chẩn đoán trong Con đường~D.
-  \item \textbf{\texttt{XG03} (Thứ tự PCA và prototype selection):} Với cùng tập chỉ số $I$ và cùng phép chiếu affine $D$, ta luôn có $D(X_I) = D(X)_I$. Thứ tự chỉ làm thay đổi dự đoán qua (a) đổi ID do hình học không gian hoặc (b) fit lại trục PCA trên tập con --- có thể cô lập sạch bằng ma trận 4 nhánh chạy CPU.
-  \item \textbf{\texttt{XG04} \& \texttt{XG05}:} \texttt{XG04} (phân bổ quota prototype theo lớp) tạm hoãn đến khi quan sát được lớp yếu lặp lại ổn định (lưu ý \texttt{NUCS} \texttt{E18}--\texttt{E19} và \texttt{REDUCR} \texttt{E20}); \texttt{XG05} (chi phí hòa vốn vòng đời; vd: tính lại GPU Wh bảng 3 của \texttt{Li et al.} \texttt{E23} cho VGG16/APoZ cần $\lceil 15{,}68 / 3{,}32\times 10^{-7}\rceil \approx 47{,}23$ triệu lượt inference) giữ làm lăng kính đánh giá triển khai.
+  \item \textbf{Bằng chứng sự cố lặp lại trên 5 hội nghị/tạp chí:}
+    \texttt{TTA-VLM} (\texttt{P32-C1}, NeurIPS 2025 D\&B) chứng minh \textbf{7/8} phương pháp TTA từng ảnh làm giảm độ chính xác fine-grained của \texttt{SigLIP} ($73{,}89\% \to 68{,}94\%$--$73{,}78\%$), \textbf{12/12} phương pháp làm xấu nghiêm trọng \texttt{ECE} của CLIP-RN50 trên ImageNet-X ($6{,}07\% \to 11{,}53\%$--$52{,}95\%$, tăng $+5{,}46$ đến $+46{,}88$~pp), và 7/7 hạ OOD AUROC.
+    \texttt{TTABC} (\texttt{P47-C1}, NeurIPS 2026) đánh giá $>20$ phương pháp CLIP-TTA và kết luận \textbf{``no silver bullet''}: cập nhật tầng chuẩn hóa (\texttt{DeYO} 34,98\%, \texttt{SAR} 31,62\%) thắng trên corruptions trong khi \texttt{R-TPT} (4,54\%) và \texttt{BCA} (3,93\%) sụp đổ; \texttt{OnZeta} (69,39\%) dẫn đầu fine-grained; \texttt{TPT} chạy liên tục không reset sụp $<10\% \to 3\%$.
+    \texttt{UnInfo} (\texttt{P33-C1}, TMLR) và \texttt{LMR} (\texttt{P34-C1}, ACM MM 2026) xác nhận thêm nhiều baseline tụt dưới zero-shot ở từng nhiễu/shift cụ thể, còn \texttt{ORDER11} (\texttt{P35-C1}, đang phản biện ICLR 2027) chứng minh luồng tương quan thời gian làm đảo ngược hành động TTA tối ưu ở 33/36 cặp trên CNN.
+  \item \textbf{Kiểm toán toàn văn bốn công trình phản chứng mạnh nhất (\texttt{S27}--\texttt{S28}):}
+    (i)~\texttt{CLIPTTA} (\texttt{P46-C1}, NeurIPS 2025, 25 tr., IN-C 41,1\%): \textbf{0} lần nhắc toàn từ về \texttt{ECE}, \texttt{calibration}, \texttt{worst-class}, \texttt{SigLIP}, \texttt{gating} hay \texttt{stopping};
+    (ii)~\texttt{TTABC} (\texttt{P47-C1}, NeurIPS 2026, 25 tr.): \textbf{0} lần nhắc \texttt{ECE}, \texttt{worst-class}, \texttt{SigLIP}, \texttt{gating} hay \texttt{stopping};
+    (iii)~\textbf{Cập nhật \texttt{S28-1} --- \texttt{L-TTA}} (\texttt{P53-C1}, Wang et al., PDF chính thức ICLR 2026, 39 tr., gỡ chặn cựu \texttt{O1}): xử lý accuracy/Macro-F1 đuôi dài trên CLIP và SigLIP (HM LT-CDB 67,20, LT-CB 46,08), nhưng kiểm toán toàn văn xác nhận \textbf{0} lần nhắc \texttt{ECE}, \texttt{calibration}, \texttt{worst-class}, \texttt{gating} hay \texttt{stopping};
+    (iv)~\textbf{Cập nhật \texttt{S28-2} --- Feng 12/2026 (đã kiểm \texttt{L2})} (\texttt{P54-C1}, \texttt{arXiv:2612.32927}, 8 tr.): kiểm thử \texttt{C100-C} (Contrast sev.~5) và \texttt{C100-G} (Gaussian sev.~3), báo cáo \texttt{MRec}/\texttt{MinR} (30\% lớp hiếm nhất: Source CLIP 43,17\%, NEO 50,42\%, RA-LAST 50,69\%, Mean-Only 46,72\%), và dùng \emph{exposure-rate gating} cho chuẩn hóa logit EMA theo lớp (\texttt{RA-LAST}/\texttt{PI-LAST}, $+7{,}79$~pp dưới burst) trên CLIP. Bài vẫn có \textbf{0} lần nhắc \texttt{ECE}, single \texttt{worst-class}, \texttt{SigLIP}, \texttt{stopping} hay cổng cấp mô hình \texttt{Adapt-vs-Keep-vs-Reset}---từ đó thu hẹp \texttt{G7}. Truy vấn arXiv \texttt{S28-4} (\texttt{"test-time adaptation" AND "SigLIP" AND "calibration"}) chỉ trả về đúng 1 bài là \texttt{TTA-VLM} (\texttt{P32-C1}).
 \end{itemize}
 
-\section{Bảng quyết định 4 cột theo \texttt{PLAN.md} §5 và Danh mục tạm hoãn}
+\subsection{Research Gap còn bỏ ngỏ của \texttt{RQ-C}}
+Các công trình TTA 2025--2026 tối ưu độ chính xác trung bình hoặc Macro-F1 nhưng chưa giải quyết quyết định điều hành cốt lõi lúc triển khai: \textbf{khi nào nên thích nghi, khi nào nên giữ nguyên zero-shot, và khi nào phải reset} trên luồng hỗn hợp cho cả \texttt{CLIP} lẫn \texttt{SigLIP} mà không làm bùng nổ \texttt{ECE} và không đánh sập \texttt{worst-class / bottom-5\% recall} (đồng thời phân biệt được luồng Dirichlet tập trung nhãn thật với sự sụp đổ mô hình).
+
+\subsection{Thiết kế Pilot-0 \& Kill-Gate (Chỉ chạy sau duyệt §7 và D5)}
+\textit{Tài nguyên:} 1 consumer GPU (tận dụng mã nguồn mở \texttt{TTA-VLM}, \texttt{UnInfo}, \texttt{TTABC}, \texttt{CLIPTTA}, \texttt{L-TTA}).
+\begin{enumerate}
+  \item \textbf{Môi trường hai chế độ:} Kiểm tra \textbf{đồng thời} \texttt{CIFAR-100-C} (sạch + 15 nhiễu, luồng IID + Dirichlet) \textbf{lẫn} fine-grained sạch (\texttt{Flowers102}/\texttt{FGVC-Aircraft}) trên \texttt{CLIP ViT-B/16} và \texttt{SigLIP ViT-B/16}, so \texttt{Zero-Shot}, \texttt{TDA}, \texttt{UnInfo}, \texttt{LMR}, \texttt{CLIPTTA}, \texttt{L-TTA} và \texttt{RA-LAST}.
+  \item \textbf{Đối chứng không rò rỉ nhãn:} Tách bạch \textbf{source-fitted Temperature Scaling (TS)} (baseline không nhãn hợp lệ) khỏi \textbf{target-fitted TS} (chỉ làm cận trên oracle). Mọi meta-gate kiểu \texttt{ORDER11} phải kiểm thử theo \texttt{leave-corruption-family-out} và \texttt{cross-backbone}; đo riêng tỷ lệ báo động giả trên luồng Dirichlet không sụp đổ.
+  \item \textbf{Kill-Gate định lượng:} Dừng ngay \texttt{G7} nếu \texttt{CLIPTTA}, \texttt{LMR} hoặc \texttt{L-TTA} kết hợp source-fitted TS hợp lệ đã giữ mức tăng \texttt{ECE} $< +3$~pp và mức tụt \texttt{worst-class / bottom-5\% recall} $< 2$~pp trên \texttt{SigLIP} ở cả fine-grained sạch lẫn luồng nhiễu Dirichlet.
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% HƯỚNG D: XG01
+% ------------------------------------------------------------------------------
+\section{Hướng D (\texttt{XG01} + \texttt{XG03}/\texttt{XG02} · Tầng 3 Cục bộ): Nén k-NN có ràng buộc \& Xác minh chủ động}
+
+\begin{rqbox}[Falsifiable RQ-D (Giai đoạn Nén mô hình biên · Tạm hoãn / Ngoài sổ chờ \texttt{O2} \& \texttt{runs.csv})]
+\emph{Với một bank phân loại \texttt{k-NN} cố định dưới trần bộ nhớ thực $B$ (serialized bytes) và ngân sách mở nhãn duy nhất $q$, liệu mở rộng lưới cấu hình từ chỉ giảm chiều (\texttt{dim}: PCA) sang giảm đồng thời chiều và mẫu (\texttt{joint}: PCA + prototype selection) có làm tăng xác suất chọn được mô hình vừa $B$ và giữ mức mất recall tối đa theo lớp $D(f) = \max_c [R_c(f_0) - R_c(f)] \le \tau$ trên lô độc lập hay không ($\Delta S = \Delta A - \Delta M$), và cơ chế nào (đổi tập ID \texttt{XG03}, bảo toàn hàng xóm vs.\ vote margin \texttt{XG02}, hay mẫu số lớp chưa biết) quyết định kết quả?}
+\end{rqbox}
+
+\subsection{Nghiên cứu trước đã trả lời được gì cho \texttt{RQ-D}?}
+\begin{itemize}
+  \item \textbf{Nén đồng thời k-NN:} \texttt{LDPP} (\texttt{E01}, CVPR 2008) và \texttt{ProtoNN} (\texttt{E02}, ICML 2017) đã học đồng thời phép chiếu và prototype dưới giới hạn kích thước mô hình; \texttt{Müksch et al.} (\texttt{E03}, 2020) chỉ ra giới hạn của ProtoNN trên RGB CIFAR-10 dưới 32~KB.
+  \item \textbf{Đánh giá \& chọn mô hình chủ động với ít nhãn:} \texttt{Bennett et al.} (\texttt{E04}, WSDM 2017), \texttt{Active Testing} (\texttt{E05}, ICML 2021), \texttt{CODA} (\texttt{E06}, ICCV 2025), \texttt{ALT-MAS} (\texttt{N01}, 2021) và \texttt{PPAT} (\texttt{N03}, 2026) đã giải quyết ước lượng nhiều metric và chọn mô hình tiết kiệm nhãn; \texttt{Pareto Testing} (\texttt{E07}, 2022), \texttt{GuideBO} (\texttt{E08}, 2023), \texttt{Xu et al.} (\texttt{N02}, 2024) và \texttt{Kuboyama} (\texttt{E09}, 2026) đã kiểm soát đa rủi ro và tách số nhãn chứng minh winner trên pool cố định.
+  \item \textbf{Cơ chế phụ trợ (\texttt{XG02}--\texttt{XG05}):} \texttt{NCA} (\texttt{E11}), \texttt{SqueezeFit} (\texttt{E12}) và \texttt{RAE} (\texttt{E13}) nghiên cứu bảo toàn hàng xóm/phân lớp; \texttt{Kordos} (\texttt{E14}) thử thứ tự feature vs.\ instance selection cho mạng nơ-ron; \texttt{NUCS} (\texttt{E18}--\texttt{E19}) và \texttt{REDUCR} (\texttt{E20}) phân bổ dữ liệu theo lớp; \texttt{Li et al.} (\texttt{E23}, tái tính GPU Wh cho VGG16/APoZ cần $\lceil 15{,}68 / 3{,}32\times 10^{-7}\rceil \approx 47{,}23$ triệu lượt hòa vốn) và \texttt{Liu \& Han} (\texttt{E24}) phân tích chi phí vòng đời.
+\end{itemize}
+
+\subsection{Research Gap còn bỏ ngỏ và Các rào cản bắt buộc của \texttt{RQ-D}}
+Ba tuyên bố rộng (nén đồng thời, active testing đa metric, kiểm soát rủi ro theo lớp) đều đã có tiền lệ trực tiếp. Câu hỏi hẹp hơn nằm ở phân rã giữa \textbf{cơ hội tăng thêm} ($\Delta A$) và \textbf{bỏ lỡ khi chọn dưới ngân sách nhãn $q$} ($\Delta M$):
+\[
+  \Delta S = \Delta A - \Delta M, \qquad M_G = A_G - S_G \in \{0,1\}, \qquad D(f) = \max_c \bigl[R_c(f_0) - R_c(f)\bigr] \le \tau.
+\]
+Ngay cả trên lưới lồng nhau ($\Delta A \ge 0$), việc bỏ lỡ tăng thêm ($\Delta M > \Delta A$) vẫn có thể khiến $\Delta S < 0$. Hai kết quả đại số hữu hạn đã kiểm bằng \repo{tasks/task2612/check.py}: (i)~\textbf{phản ví dụ mẫu số chưa biết} --- với 19 ảnh thật lớp $c$ đã mở (1 lần mất ròng), một ảnh thứ 20 mà $f_0$ và $f$ \textit{đoán giống nhau} vẫn cho mức mất $1/20 = 5{,}0\%$ (đạt tại $\tau=5$~pp) nếu $y=c$ so với $1/19 \approx 5{,}26\%$ (trượt) nếu $y \neq c$; (ii)~\textbf{bất biến margin (\texttt{XG02})} --- trong unweighted $k$-NN, đổi $r$ ID hàng xóm giảm chênh phiếu tối đa $2r$, nên margin $>2r$ bảo đảm giữ winner, trong khi cùng $2/3$ overlap vẫn có thể giữ hoặc đảo nhãn. Ngoài ra (\texttt{XG03}), với tập chỉ số $I$ và phép chiếu affine $D$ cố định, $D(X_I)=D(X)_I$ đồng nhất, nên thứ tự chỉ tác động qua đổi ID do hình học hoặc refit trục PCA.
+
+\textbf{Bốn rào cản chặn \texttt{RQ-D} hiện tại:} (1)~bài nộp ICLR 2027 \texttt{Certified Stopping for Active Model Selection} (\texttt{O2}, \nolinkurl{openreview.net/forum?id=n7HVyAoPNh}) chưa đọc được toàn văn do cổng OpenReview; (2)~thiếu file \texttt{runs.csv} và \texttt{X1\_X2.html} trong repo để kiểm lại 225 dòng (và \texttt{dim-4} vs \texttt{joint-20} trộn số ứng viên với chọn mẫu); (3)~25+3 dòng \texttt{E01}--\texttt{E25}/\texttt{N01}--\texttt{N03} chưa đưa vào \repo{notes/evidence.csv}; (4)~chưa khóa ranh giới tính byte thực tế của trần $B$ (vector-index riêng hay tính cả encoder + PCA + bank).
+
+\subsection{Thiết kế Pilot-0 \& Tiêu chí dừng cứng (Chỉ chạy sau khi gỡ 4 rào cản và duyệt D5)}
+\textit{Tài nguyên:} Chỉ cần CPU.
+\begin{enumerate}
+  \item \textbf{Bước 1 (Ma trận cơ chế 4 nhánh \texttt{XG03}):} Khóa bộ chọn prototype (thử riêng \texttt{farthest-first} và \texttt{class-balanced k-medoids}), $k$, khoảng cách và chuẩn hóa tập train trên \texttt{MNIST} và \texttt{CIFAR-10} có biên byte rõ. Chạy \textbf{Nhánh~1} (ID hình học gốc + PCA toàn train), \textbf{Nhánh~2} (ID hình học sau PCA + cùng PCA toàn train; cô lập đổi ID), \textbf{Nhánh~3} (ID Nhánh~1 + refit PCA trên subset; cô lập refit), \textbf{Nhánh~4} (ID Nhánh~2 + refit PCA trên subset), và \textbf{Control} cùng ID cố định.
+  \item \textbf{Bước 2 (Chẩn đoán \texttt{XG02}):} Kiểm tra liệu \texttt{overlap + vote margin} dự báo lỗi \texttt{đúng $\to$ sai} theo lớp tốt hơn \texttt{margin} đơn thuần tại cùng số nhãn hay không.
+  \item \textbf{Bước 3 (Chọn có ràng buộc \texttt{XG01}):} So lưới lồng nhau và lưới cùng số lượng (\texttt{dim-$M$} vs \texttt{joint-$M$}) dùng ước lượng trọng số theo disagreement (giữ uniform random làm baseline), rủi ro Type~I $\alpha$ tường minh, tách chế độ \texttt{biết $N_c$} vs \texttt{ẩn $N_c$}.
+  \item \textbf{Tiêu chí dừng cứng:} Dừng phát triển active search nếu (a) riêng \texttt{dim} đã thỏa $D(f)\le\tau$ trong trần $B$, (b) \texttt{O2} đã giải bài toán dừng chính xác, hoặc (c) quy tắc đơn giản \textit{``chỉ mở sang \texttt{joint} khi \texttt{dim} không thỏa $D(f)\le\tau$ trong trần $B$''} tương đương adaptive search.
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% HƯỚNG E: G9
+% ------------------------------------------------------------------------------
+\section{Hướng E (\texttt{G9} · Tầng 2 Mở rộng §7 Sơ bộ sau \texttt{S29}/\texttt{S30}): Tái sử dụng đặc trưng \& Bộ đệm có chứng nhận từ CNN nhỏ}
+
+\begin{rqbox}[Falsifiable RQ-E (Giai đoạn Tăng tốc suy luận bằng CNN nhỏ · Tầng 2 Sơ bộ chờ §7, rà đầy đủ \& EGM)]
+\emph{Trên các bài toán phân loại ảnh đa lớp có độ khó lớp bất đối xứng và có nhiễu phân phối (\texttt{CIFAR-10/10-C}, \texttt{CIFAR-100/100-C}, $K \in \{10, 50, 100\}$), khi đặt một \texttt{CNN} nhỏ kiểm soát 1-Lipschitz (\texttt{GuardNet}) làm tầng trích xuất đặc trưng và bộ đệm ngữ nghĩa trước \texttt{MainNet} đóng băng (\texttt{ResNet-18/50}), liệu cơ chế lọc đồng thuận \texttt{GuardNet--MainNet} kết hợp siết bán kính có điều kiện theo lớp có giữ được mức tụt \texttt{worst-class recall} $\le \delta_{\text{wc}}$ (vd: $\le 1{,}5$~pp) và chặn lỗi im lặng trên hit trong khi vẫn đạt tăng tốc thực đo ($S_{\text{time}} > 1{,}15\times$ ở batch-1 hoặc giảm $\ge 20\%$ lượt gọi \texttt{MainNet}) so với \texttt{LipCache} mặc định và cascade không cache (\texttt{GATEKEEPER}) hay không?}
+\end{rqbox}
+
+\subsection{Nghiên cứu trước đã trả lời được gì cho \texttt{RQ-E}? (Kiểm toán \texttt{S29})}
+\begin{itemize}
+  \item \textbf{Certified semantic feature caching bằng CNN nhỏ đã chạy được trên 10 lớp sạch:} \texttt{LipCache} (Xiang et al., 08/2026, \texttt{arXiv:2608.13144v1}, 21 tr., \texttt{P55-C1}) đặt một \texttt{GuardNet} 1-Lipschitz nhẹ ($0{,}282\text{M}$ tham số / $1{,}08$~MiB FP32, $d=64$) trước \texttt{ResNet-50} và định nghĩa bán kính tái sử dụng có chứng nhận $r_i = m_i / (\sigma_{\max}(W)\sqrt{2})$ cùng bản chặt theo cặp lớp $r^*_i$ (Remark 5.1, tr.~9). Trên 3 tác vụ 10 lớp (\texttt{CIFAR-10}, \texttt{Tiny-10}, \texttt{SVHN}), \texttt{LipCache} đạt tight hit rate $34{,}2\% / 47{,}2\% / 50{,}2\%$, accuracy $92{,}1\% / 86{,}7\% / 96{,}0\%$ và tăng tốc thực đo $1{,}32\times / 1{,}31\times / 1{,}65\times$ ($1{,}22\times$--$1{,}42\times$ trên NPU Atlas 200I DK A2 cộng RTT 2--40~ms).
+  \item \textbf{Model cascades không cần cache và lỗi dưới nhiễu:} \texttt{GATEKEEPER} (Rabanser et al., NeurIPS 2025, \texttt{arXiv:2502.19335v3}, \texttt{P57-C1}) hiệu chỉnh độ tự tin cho \texttt{SmallCNN}/\texttt{MobileNetV3-Small} $\to$ \texttt{ResNet-18/50} (cải thiện deferral $0{,}72\times$/$2\times$ trên CIFAR-100/TinyImageNet200). Tuy nhiên \texttt{CascadePerturb} (Mitra et al., 08/2026, \texttt{arXiv:2608.17711v2}, \texttt{P56-C1}) chứng minh dưới \texttt{CIFAR-10-C} Noise-1, định tuyến của \texttt{SmallCNN} bị hỏng ($s_d$: $0{,}686 \to 0{,}35$, mất $\approx 19$~pp accuracy mà \texttt{ResNet-18} cứu được) và dưới \texttt{CIFAR-10/100-P}, tỷ lệ đẩy lên model lớn bị đè giảm ($0{,}505 \to 0{,}34$--$0{,}39$), tạo ra dự đoán ``ổn định giả'' nhưng sai.
+  \item \textbf{Tái sử dụng tầng đầu bằng Model Stitching:} \texttt{Mai et al.} (CVPR 2026, \texttt{arXiv:2603.12433v3}, \texttt{P58-C1}) nối tầng đầu của một backbone đóng băng sang tầng sâu của backbone khác bằng \texttt{Final Feature Matching + Task Loss} (\texttt{VFM Stitch Tree} chia sẻ 22 tầng đầu với $+4{,}3\%$ chi phí cho 45\% lợi ích của 2 VFM), nhưng nhắm vào Transformer VFM chứ không giải bài toán cache CNN nhỏ có chứng nhận.
+\end{itemize}
+
+\subsection{Research Gap còn bỏ ngỏ \& Giới hạn nghiêm trọng của \texttt{LipCache} (\texttt{RQ-E})}
+Phần nền tảng ``dùng CNN nhỏ trích đặc trưng để tái sử dụng nhãn trên 10 lớp sạch'' \textbf{đã có người làm xong} (\texttt{P55-C1}); do đó hướng \texttt{G9} chỉ có giá trị nghiên cứu khi khoan thẳng vào \textbf{bốn giới hạn cốt lõi} bộc lộ qua kiểm toán toàn văn \texttt{P55-C1}--\texttt{P58-C1} (và truy vấn bảo vệ arXiv \texttt{S29-6} trả về \textbf{0 kết quả}):
+\begin{enumerate}
+  \item \textbf{Chứng nhận chỉ bảo vệ nội bộ \texttt{GuardNet} (Remark 5.2, tr.~9):} Lemma 5.1 bảo chứng $y^G(x_{\text{new}}) = y^G_i$, \textbf{không bảo chứng đồng thuận với \texttt{MainNet} hay nhãn thật}; các hit sai tập trung sát biên ($\|z_q-z_i\|_2/r_i \approx 0{,}89$--$0{,}91$, margin $1{,}49$--$1{,}97$, Fig.~8).
+  \item \textbf{Sụp đổ hit rate theo số lớp $K$ (Sec.~6.7, Fig.~10):} Trên \texttt{Tiny-ImageNet}, cross-entropy chuẩn tụt hit từ $47{,}2\%$ ($K=10$) xuống $5{,}6\%$ ($20$), $0{,}47\%$ ($30$) và $0{,}04\%$ ($50$); ngay cả với \textit{enhanced recipe} (4 thành phần loss), hit vẫn tụt về $12{,}4\%$ ở $K=50$ (\texttt{CIFAR-100} được nhắc 2 lần ở tr.~10 \& 18 như \emph{untested future work}, 0 thí nghiệm).
+  \item \textbf{Điểm mù \texttt{worst-class} và \texttt{ECE}:} Cả 4 bài \texttt{P55}--\texttt{P58} có \textbf{0} lần nhắc \texttt{worst-class}, \texttt{imbalance}, \texttt{long-tail}, hay \texttt{ECE}; bán kính tỷ lệ với margin của \texttt{GuardNet} dễ dồn lỗi im lặng vào các lớp khó.
+  \item \textbf{Đứt gãy dưới shift \& biên phần cứng (Sec.~6.8, Figs.~11--13):} Crop/scale mạnh kéo hit CIFAR-10 từ $34{,}3\% \to 9{,}3\%/15{,}2\%$; ở batch-128, GPU cloud (\texttt{ResNet-50}: $0{,}207$~ms/ảnh) chạy nhanh hơn NPU \texttt{GuardNet} ($0{,}81$--$1{,}34$~ms) và edge bão hòa tại $1{,}000$~qps (p99 $177{,}4$ vs $27{,}8$~ms).
+\end{enumerate}
+
+\textbf{Cổng tiền đề trước D5:} Đợt \texttt{S30} (\texttt{P70-C1}) đã tách rõ cơ chế 3 bài cache/retrieval cũ (\texttt{Semantic Memory} ACM MM 2021, \texttt{RetrievalGuard} ICML 2022, \texttt{DeepCache} MobiCom 2018); vẫn cần rà đối chứng đầy đủ, duyệt mở rộng §7, phản biện EGM Goldfish và ký duyệt \texttt{second reader} \texttt{L4}.
+
+\subsection{Thiết kế Pilot-0 \& Kill-Gate cứng 3 điều kiện (Chỉ chạy sau cổng tiền đề \& duyệt D5)}
+\textit{Tài nguyên:} 1 GPU phổ thông (train 1-Lipschitz \texttt{GuardNet} + đo thời gian thực).
+\begin{enumerate}
+  \item \textbf{Bộ chuẩn \& chế độ phần cứng:} \texttt{CIFAR-10/10-C} ($K=10$) và \texttt{CIFAR-100/100-C} ($K=100$) với \texttt{MainNet} đóng băng (\texttt{ResNet-18/50}) và \texttt{GuardNet} ($d \in \{32, 64\}$, $\sim 0{,}3\text{M}$). Đo tường minh thời gian thực ở cả \textbf{batch-1} (miền edge có lợi) lẫn \textbf{batch-32/128} (miền batch GPU).
+  \item \textbf{Baseline bắt buộc:} All-\texttt{MainNet}; \texttt{LipCache} mặc định (\texttt{proxy-label}, $r^*_i$ đồng nhất); \texttt{LipCache} + lọc đồng thuận Alg.~1 L10 ($y^G_i = y^M_i$) + siết bán kính toàn cục; \texttt{GATEKEEPER} cascade không cache (\texttt{P57-C1}); và phương pháp đề xuất siết bán kính theo lớp + kiểm tra đồng thuận dưới shift.
+  \item \textbf{Thước đo giải gộp:} Bắt buộc báo \texttt{worst-class recall}, \texttt{bottom-10\% class recall}, phân tán hit rate theo lớp, tỷ lệ lỗi im lặng trên hit ($y_{\text{cache}} \neq y_{\text{Main}}$ và $\neq y_{\text{true}}$), \texttt{ECE}, và tăng tốc thực đo $S_{\text{time}} = T_{\text{Main}} / (T_{\text{guard}} + T_{\text{search}} + T_{\text{fallback}})$.
+  \item \textbf{Kill-Gate cứng 3 điều kiện:} Loại ngay \texttt{G9} nếu (i) trên \texttt{CIFAR-100}, hit rate có chứng nhận $< 10\%$ và speedup batch-1 $S_{\text{time}} \le 1{,}05\times$; (ii) chỉ riêng lọc $y^G_i = y^M_i$ + siết toàn cục đã giữ tụt \texttt{worst-class recall} $< 1{,}0$~pp ở $\ge 90\%$ speedup gốc; hoặc (iii) \texttt{GATEKEEPER} cascade không cần cache vượt trội cả về \texttt{worst-class}, độ bền \texttt{CIFAR-C} lẫn độ trễ ở cùng số lượt gọi \texttt{MainNet}.
+\end{enumerate}
+
+% ==============================================================================
+% CHƯƠNG 6: TỔNG HỢP ĐỐI CHIẾU, HƯỚNG ĐÃ LOẠI & KHUNG CHUYỂN SANG D5
+% ==============================================================================
+\chapter[Đối chiếu, Cây quyết định \& Mẫu D5]{Đối chiếu toàn bộ 16 ứng viên, Cây quyết định \& Khung chuyển tiếp sang D5}
+
+\section{Bảng quyết định 4 cột theo \texttt{PLAN.md} §5 (Năm hướng hoạt động)}
 
 \begingroup\scriptsize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{L{2.1cm} L{3.1cm} L{3.9cm} L{2.9cm} L{3.2cm}}
 \toprule
-\textbf{Ứng viên (Tầng)} & \textbf{1. Vấn đề có lặp lại?} & \textbf{2. Phần bỏ ngỏ so với bài gần nhất} & \textbf{3. Ai đổi quyết định \& đơn vị?} & \textbf{4. Khả thi \& Kết luận} \\
+\textbf{Hướng (Tầng)} & \textbf{1. Vấn đề có lặp lại?} & \textbf{2. Phần bỏ ngỏ so với bài gần nhất} & \textbf{3. Ai đổi quyết định \& đơn vị?} & \textbf{4. Khả thi \& Kết luận (sau \texttt{S30})} \\
 \midrule
 \endhead
-\textbf{G1} \textit{(Tầng 1 · Trong phạm vi \#1)} & Một phần \texttt{[Rep/Rec]}: \texttt{P06-C1}, \texttt{P13-C1}, \texttt{P15-C1} (12/24 nhóm VIBES tie, tới 5,22~pp), \texttt{P50-C1} nhiễu val lệch. Tần suất tie worst-class \texttt{[Open]}. & 0 trùng lặp trực tiếp (\texttt{P13}--\texttt{P20}, \texttt{S27-14}); còn mở: tách \texttt{B$-$A} vs \texttt{B$-$C} so với loss liên tục (\texttt{Rule E}) \& LOO-CV tại $m_{\text{val}}\in\{2,4,8\}$. & Kỹ sư ML chọn 1 frozen backbone khi thiếu nhãn. Đơn vị: chênh \texttt{worst-class recall} test ghép cặp (pp) so với $\delta$. & Dùng \texttt{CIFAR-100} / \texttt{FGVC-Aircraft} + frozen backbones giải bài toán \texttt{P15-C2}. \textbf{Giữ chờ khóa D5 \& 2nd reader (Ứng viên \#1 trong phạm vi).} \\
-\textbf{G6} \textit{(Tầng 2 · Mở rộng §7 \#1)} & Có \texttt{[Rep]}: \texttt{P27-C1} (0,00 worst-class cov trên Sketch), \texttt{P28-C1} (chênh abstention 2,5--5,5$\times$), \texttt{P30-C1}, gốc \texttt{P03-C3}. & Đã thu hẹp đối chiếu \texttt{SCRC} (\texttt{P44}), \texttt{Kandinsky} (\texttt{P45}), \texttt{CALCoDe} (\texttt{P30}), \texttt{PCC} (\texttt{P31}). Còn mở: VLM dưới shift với $m_{\text{cal}}\le 5$ giữ đồng thời cov đuôi \& tỷ lệ nhận tối thiểu từng lớp. & Đội triển khai phân loại an toàn có cơ chế reject sang người duyệt. Đơn vị: worst-class cov (pp), min-class accept (pp), cỡ tập dự đoán. & 1 GPU; \texttt{CIFAR-100-C}, \texttt{ImageNet-R}, \texttt{Waterbirds} (chỉ abstention). \textbf{Chờ duyệt mở rộng §7 \& khóa D5 (Ứng viên mở rộng \#1).} \\
-\textbf{G7} \textit{(Tầng 2 · Mở rộng §7 Đồng \#1)} & Có \texttt{[Rep]} ở 5 hội nghị/tạp chí: \texttt{P32} (12/12 tăng ECE $+5{,}46..+46{,}88$~pp; 7/8 hại SigLIP), \texttt{P33}, \texttt{P34}, \texttt{P47} (``no silver bullet''). & \texttt{CLIPTTA} (\texttt{P46}) \& \texttt{TTABC} (\texttt{P47}) có 0 ECE/worst-class/SigLIP/gating. \textbf{Đang mở:} ICLR'26 \texttt{L-TTA} (\texttt{O1}) chưa đọc toàn văn. & Kỹ sư Edge AI quyết định bật/giữ zero-shot/reset VLM-TTA online. Đơn vị: ECE (pp), worst/bottom-5\% recall (pp), regret (pp). & Có sẵn code + 1 GPU (\texttt{CIFAR-100-C} + fine-grained sạch). \textbf{Tạm hoãn chờ đọc PDF \texttt{O1} \& duyệt §7.} \\
-\textbf{XG01} \textit{(Tầng 3 · Nhánh cục bộ)} & Một phần \texttt{[Rep/Open]}: 2/15 cặp nhẹ trượt lô mới tại 5~pp, nhưng thiếu \texttt{runs.csv} và trộn \texttt{dim-4} vs \texttt{joint-20}. & \texttt{ProtoNN}, \texttt{Pareto}, \texttt{GuideBO}, \texttt{Kuboyama} đã giải nhiều phần; $\Delta S = \Delta A - \Delta M$ còn hở, nhưng ICLR'27 \texttt{Certified Stopping} (\texttt{O2}) chưa đọc. & Kỹ sư thiết bị biên xác minh k-NN nén dưới trần byte $B$ \& phí mở nhãn $q$. Đơn vị: $\Delta S$ (pp), $q$, $B$. & \texttt{XG03}/\texttt{XG02} chạy CPU ngay; \texttt{XG01} cần \texttt{runs.csv}, đưa vào CSV chung, khóa $B$. \textbf{Ngoài sổ / Tạm hoãn chờ \texttt{O2}.} \\
+\textbf{Hướng A · G1} \textit{(Tầng 1 · Giữ ở \texttt{D4} \#1)} & Một phần \texttt{[Rep/Rec]}: \texttt{P06-C1}, \texttt{P13-C1} ($+0{,}9/+1{,}0$~pp vs balanced), \texttt{P15-C1} (12/24 VIBES tie), \texttt{P68-C1} (\texttt{ImageNet-X} 99,9999\% $W=0$ ở $m=4$, 1.000 lớp). & \textbf{Thu hẹp sau \texttt{S30}:} có tiền lệ từng phần (\texttt{P50 v2}, \texttt{P59}--\texttt{P67}); còn mở: $A \ne B$ tại $K \le 100$ sau refit, tách \texttt{B$-$C} và \texttt{Rule D}/\texttt{E$_S$}/\texttt{E}. & Kỹ sư ML chọn 1 frozen backbone khi thiếu nhãn. Đơn vị: chênh \texttt{worst-class recall} test (pp) vs $\delta$, guardrail $-\varepsilon$. & \texttt{CIFAR-100} + 8 frozen backbones (dùng 5/10-Fold CV hoặc Ridge Hat thay 35,2M fit LOO). \textbf{Giữ ở \texttt{D4} theo \repo{FINAL.md} (chờ $K\le 100$ \& \texttt{L4}).} \\
+\textbf{Hướng B · G6} \textit{(Tầng 2 · Mở rộng §7 \#1)} & Có \texttt{[Rep]}: \texttt{P27-C1} (0,00 worst-class cov Sketch), \texttt{P28-C1} (chênh 2,5--5,5$\times$), \texttt{P30-C1}, gốc \texttt{P03-C3}. & Đã tách sạch khỏi \texttt{SCRC} (\texttt{P44}), \texttt{Kandinsky} (\texttt{P45}), \texttt{CALCoDe} (\texttt{P30}), \texttt{PCC} (\texttt{P31}); \texttt{S28-3} chỉ 2 bài arXiv. & Đội triển khai an toàn dùng reject option trên VLM. Đơn vị: worst-class cov (pp), min-class accept (pp), cỡ tập. & 1 GPU; \texttt{CIFAR-100-C}, \texttt{ImageNet-R}, \texttt{Waterbirds} (chỉ abstention). \textbf{Sẵn sàng ở Tầng 2 (chờ duyệt §7, D5 \& 2nd reader).} \\
+\textbf{Hướng C · G7} \textit{(Tầng 2 · Mở rộng §7 Đồng \#1)} & Có \texttt{[Rep]} ở 5 hội nghị/tạp chí: \texttt{P32} (12/12 xấu ECE $+5{,}46..+46{,}88$~pp; 7/8 hại SigLIP), \texttt{P33}, \texttt{P34}, \texttt{P47}. & \textbf{Đã thu hẹp sau \texttt{L2}:} \texttt{P46}, \texttt{P47}, \texttt{P53} đều có 0 ECE/worst-class/gating; \texttt{P54} báo \texttt{C100-C}, \texttt{MinR} (30\% hiếm) \& exposure-rate gating nhưng vẫn 0 ECE, single worst-class, SigLIP hay Adapt-vs-Keep-vs-Reset. & Kỹ sư Edge AI bật/giữ zero-shot/reset VLM-TTA online. Đơn vị: ECE (pp), worst/bottom-5\% recall (pp), regret (pp). & Có sẵn code + 1 GPU (\texttt{CIFAR-100-C} + fine-grained sạch). \textbf{Đã gỡ \texttt{O1}; sẵn sàng Tầng 2 (đã thu hẹp; chờ §7, D5 \& 2nd reader).} \\
+\textbf{Hướng E · G9} \textit{(Tầng 2 · Sơ bộ \texttt{S29}/\texttt{S30})} & Có \texttt{[Rep]} ở \texttt{P55}--\texttt{P56}: \texttt{LipCache} tụt hit $47{,}2\%\to 0{,}04\%$ ($12{,}4\%$ enhanced) ở 50 lớp, chứng nhận nội bộ \texttt{GuardNet}; \texttt{SmallCNN} hỏng dưới \texttt{CIFAR-C}. & \textbf{Sơ bộ \texttt{S29}/\texttt{S30}:} \texttt{P55}--\texttt{P58} có 0 \texttt{worst-class}/\texttt{ECE}; \texttt{P70-C1} tách cơ chế \texttt{DeepCache}/\texttt{Semantic Memory}/\texttt{RetrievalGuard}. Còn chờ rà đầy đủ \& EGM. & Kỹ sư edge quyết định dùng cache CNN nhỏ bỏ qua \texttt{MainNet}. Đơn vị: tụt worst-class (pp), lỗi hit (\%), $S_{\text{time}}$. & 1 GPU; \texttt{CIFAR-10/100-C} + 1-Lip \texttt{GuardNet} vs \texttt{Gatekeeper}. \textbf{Tầng 2 Sơ bộ (chờ §7, rà đầy đủ, EGM \& \texttt{L4}).} \\
+\textbf{Hướng D · XG01} \textit{(Tầng 3 · Cục bộ)} & Một phần \texttt{[Rep/Open]}: 2/15 cặp nhẹ trượt tại 5~pp, nhưng thiếu \texttt{runs.csv} và trộn \texttt{dim-4} vs \texttt{joint-20}. & \texttt{ProtoNN}, \texttt{Pareto}, \texttt{GuideBO}, \texttt{Kuboyama} đã giải nhiều phần; $\Delta S = \Delta A - \Delta M$ còn hở, nhưng \texttt{O2} (\texttt{Certified Stopping}) chưa đọc. & Kỹ sư thiết bị biên xác minh k-NN nén dưới trần byte $B$ \& phí nhãn $q$. Đơn vị: $\Delta S$ (pp), $q$, $B$. & \texttt{XG03}/\texttt{XG02} chạy CPU ngay; \texttt{XG01} cần \texttt{runs.csv}, đưa vào CSV chung, khóa $B$. \textbf{Ngoài sổ / Tạm hoãn chờ \texttt{O2}.} \\
 \bottomrule
-\caption{Bảng quyết định 4 cột theo \texttt{PLAN.md} §5 cho bốn ứng viên hoạt động.}\label{tab:d4decision_vi}
+\caption{Bảng quyết định 4 cột theo \texttt{PLAN.md} §5 cho năm hướng hoạt động (cập nhật sau lượt kiểm toán \texttt{S30} \& \repo{FINAL.md}).}\label{tab:d4decision_vi}
 \end{longtable}
 \endgroup
 
-\textbf{Trạng thái 11 hạng mục còn lại:} \texttt{XG02}/\texttt{XG03} = mô-đun chẩn đoán trong Con đường~D; \texttt{G4} (Tầng~1 \#2) = hướng dự phòng thu hẹp (\texttt{P21-C1} đã giải ở quy mô pretraining; \texttt{P48}--\texttt{P51} thu hẹp nhánh pruning/head reuse); \textbf{Tạm hoãn (8 mục):} \texttt{G2} (trùng \texttt{P11}/\texttt{P09}), \texttt{G3} (đã phủ bởi TMLR'25 \texttt{P51}/\texttt{P52} \& \texttt{CDIM} \texttt{P25}), \texttt{G5} (đông đúc với NeurIPS'26 \texttt{CDIM} \texttt{P25} \& $A^2$ \texttt{P26}), \texttt{G8} (đã phủ mạnh bởi \texttt{P36}/\texttt{P37}, nhãn \texttt{ReGT} chưa công khai), \texttt{H1}/\texttt{H2} (hạt giống lịch sử chưa rà D4), \texttt{XG04} (chờ lớp yếu lặp lại) và \texttt{XG05} (tiêu chí đánh giá triển khai).
+\section{Bảng kiểm kê tuần tự toàn bộ \texttt{G1}--\texttt{G9}, \texttt{H1}--\texttt{H2}, \texttt{XG01}--\texttt{XG05} \& Sổ nguồn chưa mở}
 
-\textbf{Danh mục tài liệu chưa truy cập được (\texttt{PLAN.md} §2 D1.2(4)):}
-\begin{enumerate}
-  \item \textbf{\texttt{O1}:} Wang et al., \textit{Long-tailed Test-Time Adaptation for Vision-Language Models} (\texttt{L-TTA}, ICLR 2026, OpenReview) --- bị cổng xác minh trình duyệt (không vượt rào); bắt buộc người thật tải và kiểm toàn văn trước khi đẩy \texttt{G7}.
-  \item \textbf{\texttt{O2}:} \textit{Certified Stopping for Active Model Selection} (bản nộp ICLR 2027, \nolinkurl{openreview.net/forum?id=n7HVyAoPNh}) --- bị cổng xác minh trình duyệt (không vượt rào); bắt buộc tải và kiểm toàn văn trước khi đẩy \texttt{XG01}.
-\end{enumerate}
+Để tránh hiểu nhầm rằng các mã \texttt{G2}--\texttt{G5} hay \texttt{G8} bị bỏ sót trong chuỗi \texttt{G1}--\texttt{G9} ở Chương~5, Bảng~\ref{tab:all15_vi} liệt kê tuần tự toàn bộ 16 ứng viên đã sàng lọc cùng lý do giữ lại, thu hẹp hoặc tạm hoãn:
 
-% ==============================================================================
-% CHƯƠNG 6: BỐN CON ĐƯỜNG CỤ THỂ ĐỂ BẮT ĐẦU NGHIÊN CỨU
-% ==============================================================================
-\chapter[Bốn con đường khởi động]{Bốn con đường cụ thể để bắt đầu hướng nghiên cứu}
+\begingroup\scriptsize\setlength{\tabcolsep}{3.8pt}
+\begin{longtable}{L{1.8cm} L{3.6cm} L{2.4cm} L{7.4cm}}
+\toprule
+\textbf{Mã (Tầng)} & \textbf{Chủ đề ứng viên} & \textbf{Trạng thái} & \textbf{Lý do \& bằng chứng sơ cấp quyết định} \\
+\midrule
+\endhead
+\textbf{\texttt{G1}} (T1) & \texttt{Worst-class recall} \& validation ties ($m_{\text{val}}=2..8$) & \textbf{Mở · A (Giữ ở \texttt{D4})} & Thu hẹp sau \texttt{S30} (\texttt{P13} balanced $+0{,}9/+1{,}0$~pp, \texttt{P50 v2}, \texttt{P59}--\texttt{P67}, \texttt{ImageNet-X} \texttt{P68-C1}); giữ ở \texttt{D4} theo \repo{FINAL.md} chờ $K \le 100$ \& \texttt{L4}. \\
+\textbf{\texttt{G2}} (T1) & \texttt{k-NN} vs.\ linear probe chọn backbone & \textbf{Tạm hoãn} & Trùng tiền lệ nặng với \texttt{Renggli 2022} (\texttt{P11-C1}, 19 tác vụ VTAB) và \texttt{VIBES} (\texttt{P09-C1}, BMVC 2025). \\
+\textbf{\texttt{G3}} (T1) & Calibration (\texttt{ECE}) trên \texttt{LAION-C} & \textbf{Tạm hoãn} & Đã phủ rộng bởi hai benchmark TMLR 2025 (\texttt{P51-C1}, \texttt{P52-C1}) \& \texttt{CDIM} (\texttt{P25-C1}); đổi bộ dữ liệu riêng lẻ vi phạm \texttt{PLAN.md} D4.5. \\
+\textbf{\texttt{G4}} (T1) & Data curation vs.\ chọn backbone cho WGA & \textbf{Thu hẹp (Dự phòng)} & Quy mô pretraining đã giải bởi \texttt{Sarridis 2026} (\texttt{P21-C1}, 194 VLM); nhánh pruning downstream bị thu hẹp bởi \texttt{P48-C1}, \texttt{RCAP} (\texttt{P49-C1}), \texttt{P50-C1}. \\
+\textbf{\texttt{G5}} (T1) & Fusion \texttt{DINOv2+CLIP} cho OOD \& WGA & \textbf{Thu hẹp / Loại} & Quá đông đúc năm 2026: bị phủ trực tiếp bởi NeurIPS'26 \texttt{CDIM} (\texttt{P25-C1}) và $A^2$ (\texttt{P26-C1}). \\
+\textbf{\texttt{G6}} (T2) & \texttt{Selective abstention} \& conformal đuôi lớp (VLM) & \textbf{Mở · Hướng B} & Đã tách sạch khỏi \texttt{SCRC} (\texttt{P44}), \texttt{Kandinsky} (\texttt{P45}), \texttt{CALCoDe} (\texttt{P30}), \texttt{PCC} (\texttt{P31}); \texttt{S28-3} chỉ 2 bài arXiv. \\
+\textbf{\texttt{G7}} (T2) & Cổng \texttt{Adapt-vs-Keep-vs-Reset} (VLM-TTA) & \textbf{Mở · C (Đã thu hẹp)} & \texttt{O1} đã gỡ (\texttt{S28}); \texttt{P46}/\texttt{P47}/\texttt{P53} 0 ECE/worst-class/gating; \texttt{P54} kiểm \texttt{C100-C}/\texttt{MinR} + exposure gating, vẫn 0 ECE/SigLIP/single worst-class/cổng cấp mô hình. \\
+\textbf{\texttt{G8}} (T2) & Méo thứ hạng single-label vs.\ multi-label & \textbf{Thu hẹp / Hoãn} & Đã phủ mạnh bởi \texttt{PatchML} (\texttt{P36-C1}, 315 DNN) \& \texttt{ReGT} (\texttt{P37-C1}, nhãn chưa công khai). \\
+\textbf{\texttt{G9}} (T2) & Cache đặc trưng CNN nhỏ có chứng nhận (\texttt{LipCache}-style) & \textbf{Mở · Hướng E (Sơ bộ)} & 10 lớp sạch đã do \texttt{LipCache} (\texttt{P55-C1}) giải; \texttt{S30} (\texttt{P70-C1}) tách cơ chế \texttt{DeepCache}/\texttt{Semantic Memory}/\texttt{RetrievalGuard}; chờ §7, rà đầy đủ, EGM \& \texttt{L4}. \\
+\textbf{\texttt{H1}, \texttt{H2}} (T1) & Hạt giống lịch sử (\texttt{P02} writer; \texttt{P03} crop reject) & \textbf{Tạm hoãn} & Chưa rà D4 riêng; \texttt{H2} đã tiến hóa trực tiếp thành hướng hiện đại \texttt{G6}. \\
+\textbf{\texttt{XG01}} (T3) & Mở rộng \texttt{dim} $\to$ \texttt{joint} k-NN + xác minh & \textbf{Ngoài sổ · Hướng D} & Tạm hoãn chờ đọc \texttt{O2} (\texttt{Certified Stopping}), khôi phục \texttt{runs.csv}, đưa vào \repo{evidence.csv} \& khóa byte $B$. \\
+\textbf{\texttt{XG02}, \texttt{XG03}} (T3) & Bảo toàn hàng xóm/margin \& thứ tự PCA--prototype & \textbf{Chẩn đoán phụ} & Đóng vai trò mô-đun kiểm cơ chế bên trong Hướng~D (\texttt{E11}--\texttt{E16}). \\
+\textbf{\texttt{XG04}, \texttt{XG05}} (T3) & Quota lớp yếu \& hòa vốn chi phí vòng đời & \textbf{Hoãn / Tiêu chí} & \texttt{XG04} chờ lớp yếu lặp lại (\texttt{NUCS}/\texttt{REDUCR}); \texttt{XG05} giữ làm lăng kính đánh giá triển khai (\texttt{E23}--\texttt{E25}). \\
+\bottomrule
+\caption{Kiểm kê tuần tự đầy đủ toàn bộ 16 mã ứng viên (\texttt{G1}--\texttt{G9}, \texttt{H1}--\texttt{H2}, \texttt{XG01}--\texttt{XG05}) tính đến \texttt{S30}.}\label{tab:all15_vi}
+\end{longtable}
+\endgroup
 
-Theo \repo{.tmb/PLAN.md} §5--§6, nhóm cần chốt \textbf{tối đa MỘT con đường chính} để đưa vào đề cương \texttt{proposal.md} (\texttt{D5}) trước khi chạy bất kỳ thí nghiệm nào. Mỗi thiết kế \texttt{Pilot-0} dưới đây áp dụng triết lý tối giản của \textit{ponytail} (phép kiểm gọn nhất đủ sức xác nhận hoặc bác bỏ dứt điểm giả thuyết) và đã vá toàn bộ lỗi phương pháp từ đợt phản biện EGM Goldfish.
-
-\section{Con đường A (\texttt{G1} · Tầng 1 Trong phạm vi \#1): Worst-Class Recall \& Validation Ties khi thiếu nhãn}
-
-\begin{itemize}
-  \item \textbf{Câu hỏi nghiên cứu:} Trên các bài toán đa lớp chưa bão hòa ở chế độ thiếu nhãn validation ($m_{\text{val}} \in \{2,4,8\}$), liệu chọn frozen pretrained backbone theo cực đại \texttt{worst-class recall} kèm phá hòa bằng mean recall (\texttt{Rule B}) có vượt trội hơn cực đại mean recall (\texttt{Rule A}), phá hòa đều (\texttt{Rule C}), loss validation liên tục theo lớp yếu nhất (\texttt{Rule E}), và đối chứng LOO-CV / huấn luyện lại trên toàn bộ nhãn hay không?
-  \item \textbf{Thiết kế Pilot-0 (Sau khi duyệt D5; $\sim$2 giờ 1-GPU trích xuất đặc trưng $\to$ vài phút CPU):}
-  \begin{enumerate}
-    \item \textit{Bộ dữ liệu:} Bài toán chính \textbf{\texttt{CIFAR-100}} ($K=100$, 100 ảnh test/lớp; tránh vùng bão hòa 95\%+ của \texttt{CIFAR-10}); bài toán phụ tách riêng \textbf{\texttt{FGVC-Aircraft}} hoặc \textbf{\texttt{DTD}}. Chạy \texttt{duplicate checks} chính xác + \texttt{phash} trước khi fit.
-    \item \textit{Tập backbone đóng băng \& chuẩn hóa công bằng:} Khóa 8 checkpoint công khai (\texttt{convnext\_base}, \texttt{vit\_base\_patch16\_224}, \texttt{dinov2\_vitb14}, \texttt{dinov2\_vitl14}, \texttt{CLIP ViT-B/16}, \texttt{CLIP ViT-L/14}, \texttt{SigLIP ViT-B/16}, \texttt{resnet50}). Chuẩn hóa đặc trưng ($L_2$-norm + \texttt{StandardScaler}) \textbf{chặt chẽ trong từng training fold} trước khi khớp logistic regression $L_2$ cố định.
-    \item \textit{Đối chứng \& kiểm soát huấn luyện lại:} 5 tập train 10-shot phân tầng $\times$ $N_{\text{resamp}}=200$ lượt lấy mẫu validation lồng nhau ($m_{\text{val}}\in\{1,2,4,8\}$), \textbf{cộng thêm} nhánh retrain đầu tuyến tính của backbone được chọn trên đủ $10+m_{\text{val}}$ nhãn và LOO-CV trên $10+m_{\text{val}}$ nhãn (\texttt{P14-C1}). So sánh \texttt{Rule A} (mean recall), \texttt{Rule B} (min recall + mean tie-break), \texttt{Rule C} (min recall + kỳ vọng đều chính xác trên tập hòa), \texttt{Rule D} (trung bình 20\% lớp thấp nhất) và \texttt{Rule E} (loss liên tục $\max_c \widehat{\text{CE}}_c$ / Brier --- 0 tie rời rạc). Kiểm khẳng định toán học \texttt{Rule B == Rule A} tại $m_{\text{val}}=1$ trước khi xem tập test. Lưu đầy đủ bảng \texttt{per-image predictions} (giải quyết dứt điểm \texttt{P15-C2}).
-    \item \textit{Quy tắc 3 vùng thống kê \& Kill-Gate thực sự:} Chốt trước $\delta$ (vd: 1,5~pp) trước khi mở test; ước lượng bất định lồng train+val+test ($\text{LB}>\delta$ có ích; $\text{UB}<\delta$ chưa đủ; cắt qua $\delta$ chưa phân định). \textbf{Kill-Gate:} Dừng tuyên bố về \texttt{Rule B} rời rạc nếu loss liên tục \texttt{Rule E} hoặc LOO-CV triệt tiêu nhiễu tie và thắng \texttt{Rule B} $\ge \delta$, hoặc tập backbone không có bất đồng thứ hạng giữa worst-class và mean recall.
-  \end{enumerate}
-\end{itemize}
-
-\section{Con đường B (\texttt{G6} · Tầng 2 Mở rộng §7 \#1): Selective Abstention \& Conformal Safety đuôi lớp cho VLM}
-
-\begin{itemize}
-  \item \textbf{Câu hỏi nghiên cứu:} Với VLM đóng băng hoặc thích nghi few-shot (\texttt{CLIP}, \texttt{OpenCLIP}, \texttt{SigLIP}) dưới distribution shift và khan hiếm nhãn target calibration ($m_{\text{cal}} \in \{0,1,2,5\}$), liệu kết hợp \texttt{selective abstention} nhận thức hình học/mật độ với hiệu chỉnh conformal đuôi lớp điều chuẩn theo không gian text embedding có đồng thời nâng worst-class accepted coverage và giới hạn chênh lệch tỷ lệ abstention giữa các lớp/nhóm hay không?
-  \item \textbf{Thiết kế Pilot-0 (Sau khi duyệt mở rộng §7 \& duyệt D5; 1 consumer GPU):}
-  \begin{enumerate}
-    \item \textit{Tách bạch bộ dữ liệu không suy biến:} Dùng \textbf{\texttt{Waterbirds}} ($K=2$, kích thước nhóm test 642--2.255) \textbf{chỉ riêng cho chênh lệch selective abstention} (không dùng cho tập dự đoán conformal đa lớp). Dùng \textbf{\texttt{CIFAR-100-C}} ($K=100$, 100 ảnh test/lớp) và \textbf{\texttt{ImageNet-R}} ($K=200$, đa miền; báo minh bạch $\min n_c$, không tự ý lọc bỏ lớp đuôi $<35$) cho an toàn conformal + abstention đa lớp.
-    \item \textit{Phân hoạch rời nhau chặt chẽ (0 rò rỉ calibration):} Tách rời tập adaptation, tập khớp ngưỡng abstention, tập conformal calibration ($m_{\text{cal}}$) và tập đánh giá --- hoặc dùng hiệu chỉnh transductive bảo toàn tính hoán vị kiểu \texttt{SCRC-T} khi $m_{\text{cal}}$ quá nhỏ để tách tiếp.
-    \item \textit{Đầy đủ baseline gần nhất:} \texttt{Split-CP} (APS/RAPS), \texttt{Source-Mondrian CP}, \texttt{Conf-OT} (\texttt{P29}), \texttt{SCRC-I/T} (\texttt{P44}), phân vùng kiểu \texttt{CALCoDe} (\texttt{P30}), bản tương đương hình học text-embedding của \texttt{PCC} (\texttt{P31}), \texttt{Max-Logit} \& \texttt{Softmax-Margin} abstention (\texttt{P28}), và \texttt{Oracle Target-Mondrian}.
-    \item \textit{Cổng dừng \texttt{AND} chống lách luật:} Tại $\alpha=0{,}10$ và 80\% mức chấp nhận chung, đòi hỏi \textbf{đồng thời cả ba}: (i) thu hẹp $\ge 25\%$ khoảng cách từ baseline không-oracle tốt nhất tới Oracle về worst-class accepted coverage, (ii) giữ \textbf{sàn chấp nhận tối thiểu từng lớp} ($\ge 50\%$ mỗi lớp, chặn trò chơi abstention 100\% lớp khó), và (iii) không vượt ngân sách kích thước tập dự đoán trung bình của baseline.
-  \end{enumerate}
-\end{itemize}
-
-\section{Con đường C (\texttt{G7} · Tầng 2 Mở rộng §7 Đồng \#1): Cổng Adapt-vs-Keep không nhãn cho VLM-TTA}
-
-\begin{itemize}
-  \item \textbf{Điều kiện tiên quyết bắt buộc trước D5:} Người thật tải và kiểm toán toàn văn ICLR 2026 \textbf{\texttt{L-TTA}} (\texttt{O1}) trước.
-  \item \textbf{Câu hỏi nghiên cứu:} Trên các luồng không nhãn hỗn hợp (fine-grained sạch, nhiễu xử lý ảnh và luồng tương quan thời gian Dirichlet) cho \texttt{CLIP} và \texttt{SigLIP}, liệu một cổng gating gọn nhẹ không nhãn (kiểm thử nghiêm ngặt theo leave-corruption-family-out và cross-backbone) chọn \textbf{Adapt vs Keep Zero-Shot vs Reset} có ngăn được bùng nổ ECE và sụp đổ worst-class / bottom-5\% recall hay không?
-  \item \textbf{Thiết kế Pilot-0 (Sau kiểm toán \texttt{O1}, duyệt §7 \& duyệt D5; 1 consumer GPU):}
-  \begin{enumerate}
-    \item \textit{Môi trường hai chế độ:} Gồm \textbf{cả} \texttt{CIFAR-100-C} (sạch + 15 nhiễu, luồng IID + Dirichlet) \textbf{lẫn} bài toán fine-grained sạch \texttt{Flowers102}/\texttt{FGVC-Aircraft} (bắt đúng trường hợp 7/8 phương pháp hại \texttt{SigLIP} trong \texttt{P32-C1}).
-    \item \textit{Đối chứng không rò rỉ nhãn:} Tách bạch \textbf{source-fitted Temperature Scaling (TS)} (baseline không nhãn hợp lệ) khỏi \textbf{target-fitted TS} (chỉ làm cận trên oracle). Mọi meta-gate kiểu \texttt{ORDER11} (\texttt{P35-C1}) phải giữ kín hoàn toàn họ nhiễu và backbone khi kiểm thử; bộ phát hiện sụp đổ phải tính đến độ tập trung tiên nghiệm của lớp (đo tỷ lệ báo động giả trên luồng Dirichlet không sụp đổ).
-    \item \textit{Kill-Gate định lượng:} Loại ngay \texttt{G7} nếu \texttt{CLIPTTA} (\texttt{P46}) hoặc \texttt{LMR} (\texttt{P34}) kết hợp source-fitted TS hợp lệ đã giữ mức tăng ECE $< +3$~pp và mức tụt worst-class / bottom-5\% recall $< 2$~pp trên \texttt{SigLIP} ở cả fine-grained sạch lẫn luồng nhiễu Dirichlet.
-  \end{enumerate}
-\end{itemize}
-
-\section{Con đường D (\texttt{XG01}+\texttt{XG03}/\texttt{XG02} · Tầng 3 Cục bộ): Nén k-NN có ràng buộc \& Xác minh chủ động}
-
-\begin{itemize}
-  \item \textbf{Điều kiện tiên quyết bắt buộc trước D5:} (1) Kiểm toán toàn văn ICLR 2027 \texttt{Certified Stopping} (\texttt{O2}); (2) khôi phục \texttt{runs.csv}/\texttt{X1\_X2.html} (hoặc công bố phạm vi dựng mới sạch); (3) đưa các dòng \texttt{E01}--\texttt{E25} đã kiểm vào \repo{notes/evidence.csv}; (4) khóa ranh giới tính byte của trần $B$ (chỉ tính byte chỉ mục vector-DB khi encoder dùng chung có sẵn, HOẶC tính tổng end-to-end encoder + cơ sở PCA + bank k-NN).
-  \item \textbf{Thiết kế Pilot-0 (Sau hoàn tất điều kiện tiên quyết \& duyệt D5; chỉ dùng CPU):}
-  \begin{enumerate}
-    \item \textit{Bước 1 (Ma trận cơ chế 4 nhánh \texttt{XG03}):} Khóa bộ chọn prototype (thử riêng \texttt{farthest-first} và \texttt{class-balanced k-medoids}), $k$, độ đo khoảng cách và chuẩn hóa theo tập train trên \texttt{MNIST} và \texttt{CIFAR-10} có giới hạn byte rõ ràng. Chạy \textbf{Nhánh~1} (ID chọn trên hình học gốc + PCA toàn train), \textbf{Nhánh~2} (ID chọn trên hình học sau PCA + cùng PCA toàn train; cô lập đổi ID), \textbf{Nhánh~3} (giữ đúng ID Nhánh~1 + fit lại PCA trên subset; cô lập refit), \textbf{Nhánh~4} (giữ ID Nhánh~2 + fit lại PCA trên subset), và \textbf{Control} cùng ID cố định.
-    \item \textit{Bước 2 (Chẩn đoán \texttt{XG02}):} Kiểm tra liệu \texttt{overlap + vote margin} có dự báo lỗi \texttt{đúng $\to$ sai} theo lớp tốt hơn \texttt{margin} đơn thuần tại cùng số nhãn hay không.
-    \item \textit{Bước 3 (Chọn có ràng buộc \texttt{XG01}):} So sánh lưới lồng nhau và lưới cùng số lượng (\texttt{dim-$M$} vs \texttt{joint-$M$}) dùng ước lượng trọng số theo disagreement (giữ uniform random làm baseline), rủi ro Type~I $\alpha$ tường minh, và tách riêng chế độ \texttt{biết $N_c$} vs \texttt{ẩn $N_c$}.
-    \item \textit{Tiêu chí dừng cứng:} Dừng phát triển thuật toán tìm kiếm phức tạp nếu (a) riêng \texttt{dim} đã thỏa đồng thời $D(f)\le \tau$ trong trần byte $B$, (b) \texttt{O2} đã giải quyết chính xác bài toán dừng, hoặc (c) quy tắc đơn giản \textit{``chỉ mở sang \texttt{joint} khi \texttt{dim} không thỏa $D(f)\le \tau$ trong trần $B$''} tương đương adaptive search.
-  \end{enumerate}
-\end{itemize}
+\textbf{Sổ tài liệu chưa truy cập được (\texttt{PLAN.md} §2 D1.2(4)):}
+(i)~\textbf{\texttt{O1}} (\texttt{L-TTA}, ICLR 2026): \textbf{ĐÃ GIẢI QUYẾT ở \texttt{S28-1}} (\texttt{P53-C1});
+(ii)~\textbf{\texttt{O2}} (\textit{Certified Stopping for Active Model Selection}, ICLR 2027, \nolinkurl{openreview.net/forum?id=n7HVyAoPNh}): bị cổng xác minh trình duyệt (chặn \texttt{XG01});
+(iii)~\textbf{\texttt{O3}} (Bitterwolf et al., \nolinkurl{openreview.net/pdf?id=QxIXCVYJ2WP}, ghi nhận ở \texttt{S30}): bị chặn PDF trực tiếp (chỉ có trích đoạn lập chỉ mục, không dùng để loại trừ tiền lệ).
 
 \section{Bảng so sánh gọn \& Cây quyết định loại trừ lẫn nhau}
 
 \begin{table}[h]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabularx}{\textwidth}{L{2.3cm} Y Y Y Y}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\textwidth}{L{1.75cm} Y Y Y Y Y}
 \toprule
-\textbf{Tiêu chí} & \textbf{Con đường A (\texttt{G1})} & \textbf{Con đường B (\texttt{G6})} & \textbf{Con đường C (\texttt{G7})} & \textbf{Con đường D (\texttt{XG01})} \\
+\textbf{Tiêu chí} & \textbf{Hướng A (\texttt{G1})} & \textbf{Hướng B (\texttt{G6})} & \textbf{Hướng C (\texttt{G7})} & \textbf{Hướng E (\texttt{G9})} & \textbf{Hướng D (\texttt{XG01})} \\
 \midrule
-\textbf{Phân tầng} & Tầng 1 (Trong phạm vi) & Tầng 2 (Cần duyệt §7) & Tầng 2 (\textbf{Hoãn}: \texttt{O1}) & Tầng 3 (\textbf{Ngoài sổ}) \\
-\textbf{Tài nguyên} & 1 GPU (2g) $\to$ CPU & 1 consumer GPU & 1 consumer GPU & Chỉ cần CPU \\
-\textbf{Thế mạnh} & 0 trùng lặp (\texttt{S1}--\texttt{S27}) & Trần hội nghị cao nhất & 5 nguồn peer-reviewed & Sâu về cơ chế k-NN \\
-\textbf{Rủi ro dừng} & \texttt{Rule E}/LOO thắng \texttt{B} & Cỡ tập / sàn $<50\%$ & Source-TS + \texttt{CLIPTTA} & Trùng \texttt{O2} / nhãn miễn phí \\
+\textbf{Phân tầng} & Tầng 1 (Giữ ở \texttt{D4}) & Tầng 2 (Cần duyệt §7) & Tầng 2 (§7; \texttt{O1} đã gỡ) & Tầng 2 Sơ bộ (§7 + EGM) & Tầng 3 (Ngoài sổ: chờ \texttt{O2}) \\
+\textbf{Tài nguyên} & 1 GPU (2g) $\to$ CPU & 1 consumer GPU & 1 consumer GPU & 1 GPU (train 1-Lip CNN) & Chỉ cần CPU \\
+\textbf{Thế mạnh} & Ít GPU; khớp 2 câu \texttt{TAO} (thu hẹp \texttt{S30}) & Trần hội nghị cao nhất & 6 nguồn peer-reviewed & Khớp \texttt{TAO} Q1 + lỗi \texttt{LipCache} & Sâu về cơ chế k-NN \\
+\textbf{Rủi ro dừng} & $A=B$ / \texttt{Rule D,E,CV} thắng \texttt{B} & Cỡ tập / sàn $<50\%$ & Source-TS + \texttt{CLIPTTA} & Sụp hit $K=100$ / \texttt{Gatekeeper} & Trùng \texttt{O2} / nhãn miễn phí \\
 \bottomrule
 \end{tabularx}
-\caption{So sánh trực diện bốn con đường khởi động nghiên cứu.}
+\caption{So sánh trực diện năm hướng nghiên cứu ứng viên sau lượt kiểm toán \texttt{S30} \& \repo{FINAL.md}.}
 \end{table}
 
+\clearpage
 \begin{figure}[h]
 \centering
-\resizebox{\linewidth}{!}{%
+\resizebox{0.75\linewidth}{!}{%
 \begin{tikzpicture}[
   q/.style={rectangle, rounded corners=2mm, draw=primary, fill=lightbg,
-            text width=4.9cm, align=center, font=\footnotesize, minimum height=1.08cm},
+            text width=4.8cm, align=center, font=\footnotesize, minimum height=0.92cm},
   ans/.style={rectangle, rounded corners=2mm, draw=okgreen, fill=okbg,
-              text width=4.6cm, align=center, font=\footnotesize, minimum height=1.02cm},
+              text width=4.8cm, align=center, font=\footnotesize, minimum height=0.88cm},
   def/.style={rectangle, rounded corners=2mm, draw=accent, fill=warnbg,
-              text width=4.6cm, align=center, font=\footnotesize, minimum height=1.02cm},
+              text width=4.8cm, align=center, font=\footnotesize, minimum height=0.88cm},
   arr/.style={-{Stealth[length=2.2mm]}, thick, color=primary},
-  lbl/.style={font=\scriptsize\bfseries, fill=white, inner sep=1.5pt}
+  lbl/.style={font=\scriptsize\bfseries, fill=white, inner sep=1.2pt}
 ]
   \node[q] (q1) {\textbf{Q1:} Giữ chặt phạm vi hiện tại (không mở rộng §7) HOẶC cần bài đầu tiên ít GPU, nhanh nhất?};
-  \node[ans, right=2.2cm of q1] (pa) {\textbf{Chọn Con đường A (\texttt{G1})}\\Ưu tiên \#1 trong phạm vi · 2g GPU $\to$ CPU\\(Dự phòng nếu dừng $\to$ Q2)};
+  \node[ans, right=2.95cm of q1] (pa) {\textbf{Giữ Hướng A (\texttt{G1} · \texttt{RQ-A}) ở \texttt{D4}}\\Kiểm $K\le 100$ \& \texttt{L4} trước D5 (\texttt{FINAL.md})\\(Dự phòng nếu dừng $\to$ Q2)};
 
-  \node[ans, below=0.45cm of pa] (pb) {\textbf{Chọn Con đường B (\texttt{G6})}\\Ưu tiên phá hòa B/C khuyến nghị\\(\texttt{SCRC} \& \texttt{Kandinsky} đã kiểm)};
-  \node[q] (q2) at (q1 |- pb) {\textbf{Q2:} Đã duyệt mở rộng §7 + có 1 GPU? Ưu tiên an toàn/abstention hay nhiễu TTA?};
+  \node[ans, below=0.26cm of pa] (pb) {\textbf{Chọn Hướng B (\texttt{G6} · \texttt{RQ-B})}\\An toàn chọn lọc \& conformal đuôi lớp\\(\texttt{SCRC} \& \texttt{Kandinsky} đã kiểm)};
+  \node[q] (q2) at (q1 |- pb) {\textbf{Q2:} Đã duyệt mở rộng §7 + có 1 GPU? Ưu tiên mục tiêu nào trong 3 nhánh Tầng 2?};
 
-  \node[def, below=0.45cm of pb] (pc) {\textbf{Kiểm \texttt{O1} (\texttt{L-TTA}) $\to$ Con đường C (\texttt{G7})}\\Cổng gating nhiễu online\\(Dự phòng nếu dừng $\to$ \texttt{G6})};
+  \node[ans, below=0.26cm of pb] (pc) {\textbf{Chọn Hướng C (\texttt{G7} · \texttt{RQ-C})}\\Cổng gating VLM-TTA online\\(\texttt{L-TTA} đã kiểm ở \texttt{S28}; dự phòng $\to$ \texttt{G6})};
 
-  \node[def, below=0.45cm of pc] (pd) {\textbf{Kiểm \texttt{O2} + \texttt{runs.csv} $\to$ Con đường D}\\Chạy \texttt{XG03} $\to$ \texttt{XG02} $\to$ \texttt{XG01}\\(Đưa vào CSV + khóa trần byte $B$)};
+  \node[ans, below=0.26cm of pc] (pe) {\textbf{Chọn Hướng E (\texttt{G9} · \texttt{RQ-E})}\\Cache đặc trưng CNN nhỏ (\texttt{LipCache})\\(\texttt{S30} tách MM'21/ICML'22; chờ EGM)};
+
+  \node[def, below=0.26cm of pe] (pd) {\textbf{Kiểm \texttt{O2} + \texttt{runs.csv} $\to$ Hướng D (\texttt{RQ-D})}\\Chạy \texttt{XG03} $\to$ \texttt{XG02} $\to$ \texttt{XG01}\\(Đưa vào CSV + khóa trần byte $B$)};
   \node[q] (q3) at (q1 |- pd) {\textbf{Q3:} Giảng viên định hướng theo tiếp nhánh nén k-NN \texttt{X1$\times$X2} ngày 26/12?};
 
+  \coordinate (bus) at ($(q2.east)+(0.32,0)$);
   \draw[arr] (q1) -- node[lbl, above]{CÓ} (pa);
   \draw[arr] (q1) -- node[lbl, left]{KHÔNG} (q2);
-  \draw[arr] (q2) -- node[lbl, above]{An toàn / CP} (pb);
-  \draw[arr] (q2.south east) -- ++(0.35,0) |- node[lbl, pos=0.76, above]{Nhiễu / TTA} (pc.west);
+  \draw[thick, color=primary] (q2.east) -- (bus);
+  \draw[arr] (bus) -- node[lbl, above]{An toàn / CP} (pb.west);
+  \draw[arr] (bus) |- node[lbl, pos=0.73, above]{Nhiễu / TTA} (pc.west);
+  \draw[arr] (bus) |- node[lbl, pos=0.76, above]{Cache CNN nhỏ} (pe.west);
   \draw[arr] (q2) -- node[lbl, left]{KHÔNG} (q3);
   \draw[arr] (q3) -- node[lbl, above]{CÓ} (pd);
 \end{tikzpicture}%
 }
-\caption{Cây quyết định loại trừ lẫn nhau cho buổi họp nhóm (\texttt{tducn}, Tony, Ân) và giảng viên.}
+\caption{Cây quyết định loại trừ lẫn nhau cho buổi họp nhóm (\texttt{tducn}, Tony, Ân) và giảng viên (cập nhật sau \texttt{S30} \& \repo{FINAL.md}).}
 \end{figure}
 
-\textbf{Checklist 0-GPU trước buổi họp Ngày 1:} (1)~Phân công 1 \texttt{second reader} người thật trong \repo{.tmb/DELEGATES.md} kiểm các dòng bằng chứng lõi của hướng dẫn đầu; (2)~tải tay và kiểm toàn văn \texttt{O1} (\texttt{L-TTA}) nếu cân nhắc \texttt{G7}, hoặc \texttt{O2} (\texttt{Certified Stopping}) nếu cân nhắc \texttt{XG01}; (3)~kiểm số ảnh test tối thiểu mỗi lớp trên \texttt{ImageNet-R}/\texttt{ImageNet-Sketch} (cho \texttt{G6}) hoặc khôi phục \texttt{runs.csv} + trần byte $B$ (cho \texttt{XG01}); (4)~chốt ngưỡng $\delta$ trước khi chạm vào tập test.
+\textbf{Checklist 0-GPU trước khi chọn hướng:} (1)~Hoàn tất gói \texttt{L4} 5 mục cho \texttt{second reader} người thật tại \repo{.tmb/DELEGATES.md} §3.1 và kiểm tần suất $A \ne B$ tại $K \le 100$ trước khi đưa \texttt{G1} sang D5 (\repo{FINAL.md}); (2)~nếu cân nhắc Hướng~E (\texttt{G9}), hoàn tất rà đối chứng đầy đủ (ngoài \texttt{P70-C1}) cùng phản biện EGM; (3)~nếu cân nhắc Hướng~D (\texttt{XG01}), tải tay \texttt{O2} (\texttt{Certified Stopping}) và khôi phục \texttt{runs.csv} + trần byte $B$; (4)~chốt ngưỡng $\delta$ và guardrail $-\varepsilon$ trước khi chạm vào tập test.
+
+\section{Khung mẫu chuyển tiếp sang Phase D5 sau khi chốt 1 hướng duy nhất}\label{sec:d5template_vi}
+
+\begin{summarybox}[Cấu trúc bắt buộc cho đề cương D5 (\texttt{proposal.md}) hoặc bài báo sau khi chốt 1 hướng]
+Báo cáo \repo{main_vi.pdf} hiện tại phục vụ giai đoạn \texttt{D1}--\texttt{D4} nên giữ song song năm hướng mở (\texttt{RQ-A}--\texttt{RQ-E}); phán quyết tiền-\texttt{D4.5} chủ quản (giữ \texttt{G1} ở \texttt{D4} sau \texttt{S30}) nằm tại \repo{FINAL.md}, còn bản luận giải gốc \texttt{S29} ánh xạ 2 câu \texttt{TAO.md} và \texttt{Rule E} nằm tại \repo{D5_reason.md}. Ngay khi nhóm và giảng viên \textbf{chốt duy nhất một hướng} và vượt cổng \texttt{D4.5}, đề cương \repo{topics/03_model_selection_and_research_gaps/proposal.md} (\texttt{D5}) sẽ chuyển sang cấu trúc đơn tuyến chuẩn học thuật gồm đúng 4 khối nối tiếp:
+\begin{enumerate}
+  \item \textbf{Một Falsifiable Research Question duy nhất ở đầu:} Khóa rõ dữ liệu, ràng buộc, phương pháp thay đổi, baseline và đại lượng đo có đơn vị.
+  \item \textbf{Related Work trực tiếp cho đúng câu hỏi đó:} Chỉ giữ các công trình liên quan trực tiếp đến câu hỏi đã chốt (loại bỏ các nhánh nền tảng hoặc nhánh ứng viên không liên quan).
+  \item \textbf{Phát biểu Research Gap cụ thể:} Nêu chính xác phần chưa có lời giải và nguyên nhân thiếu hụt bằng chứng theo khung AHRQ/Robinson.
+  \item \textbf{Thiết kế thực nghiệm, giả thuyết \& tiêu chí dừng:} Khóa dữ liệu, chia tập không \texttt{data leakage}, baseline, ngân sách tính toán và \texttt{Kill-Gate} trước khi chạy bất kỳ mô hình nào.
+\end{enumerate}
+\end{summarybox}
 
 % ==============================================================================
 % CHƯƠNG 7: KIỂM TOÁN EGM, SỔ BẰNG CHỨNG & TÀI LIỆU THAM KHẢO
@@ -613,7 +797,7 @@ Theo \repo{.tmb/PLAN.md} §5--§6, nhóm cần chốt \textbf{tối đa MỘT co
 
 \section{Ghi nhận phản biện đối kháng độc lập (EGM Goldfish Review --- 27/12/2026)}
 
-Ba subagent Goldfish chạy trong ngữ cảnh sạch độc lập (không có lịch sử hội thoại trước) đã phản biện \repo{research-pathways.md} đối chiếu với \repo{notes/evidence.csv}, \repo{logs/source-search-history.md}, \repo{.tmb/PLAN.md} và \repo{tasks/task2612/}. Toàn bộ lỗi P0, lỗi trọng yếu và lỗi đọc hiểu đều đã được xử lý triệt để trước khi biên dịch báo cáo này:
+Ba subagent Goldfish chạy trong ngữ cảnh sạch độc lập (không có lịch sử hội thoại trước) đã phản biện \repo{research-pathways.md} đối chiếu với \repo{notes/evidence.csv}, \repo{logs/source-search-history.md}, \repo{.tmb/PLAN.md} và \repo{tasks/task2612/}. Toàn bộ lỗi P0, lỗi trọng yếu và lỗi đọc hiểu đều đã được xử lý triệt để:
 
 \begingroup\footnotesize\setlength{\tabcolsep}{4.5pt}
 \begin{longtable}{L{3.55cm} L{5.9cm} L{5.9cm}}
@@ -621,15 +805,15 @@ Ba subagent Goldfish chạy trong ngữ cảnh sạch độc lập (không có l
 \textbf{Vai trò Goldfish} & \textbf{Lỗi cốt lõi phát hiện} & \textbf{Cách khắc phục đã áp dụng} \\
 \midrule
 \endhead
-\textbf{Phản biện thiết kế}\newline{\scriptsize(\texttt{egm-design})} & Trộn phạm vi \& mâu thuẫn thời điểm chạy GPU trước D5; \texttt{G6} dùng nhị phân \texttt{Waterbirds} cho tập conformal, thiếu baseline \texttt{PCC}/\texttt{CALCoDe}/\texttt{SCRC}, rò rỉ calibration \& lỗ hổng abstention 100\% lớp khó; \texttt{G7} rò rỉ nhãn ở target-TS, rò rỉ meta ở \texttt{ORDER11} \& thiếu \texttt{SigLIP} fine-grained sạch; \texttt{G1} bão hòa \texttt{CIFAR-10} \& thiếu loss liên tục/LOO-CV; \texttt{XG01} quên tính byte encoder. & Tách cứng 3 tầng quản trị \& một cổng tiền-D5 duy nhất; hạ \texttt{G7}/\texttt{XG01} về Tạm hoãn chờ \texttt{O1}/\texttt{O2}; bổ sung bảng 4 cột \texttt{PLAN.md} §5; sửa toàn bộ 4 thiết kế Pilot-0, baseline, tách phân hoạch không rò rỉ và cổng dừng \texttt{AND}/3-vùng. \\
-\textbf{Kiểm toán truy vết}\newline{\scriptsize(\texttt{egm-codebase-details})} & Xác nhận \textbf{63/63} dòng \texttt{evidence.csv} và mọi số \texttt{D3.1}--\texttt{D3.4}/\texttt{S27} chính xác; bắt lỗi đếm \texttt{25+3} dòng cục bộ (\texttt{E01}--\texttt{E25} vs \texttt{N01}--\texttt{N03}), mục lục §7 \texttt{gap-synthesis.md} cũ, lệch \texttt{AND}/\texttt{OR} ở \texttt{G6}, làm tròn \texttt{P32-C1}, và thiếu link \texttt{TTABC}/\texttt{CLIPTTA}. & Chỉnh đúng số dòng cục bộ và đường dẫn; đồng bộ \texttt{gap-synthesis.md} §7 \& §6.3; khôi phục số chính xác \texttt{P32-C1} (\texttt{+5,46..+46,88}~pp) và phạm vi \texttt{TPT}; ghi \texttt{O1}/\texttt{O2} cùng link mã nguồn vào nhật ký tra cứu. \\
-\textbf{Kiểm đọc hiểu}\newline{\scriptsize(\texttt{egm-comprehension})} & Ký hiệu Con đường~D chưa định nghĩa ($f_0, D(f), \Delta S = \Delta A - \Delta M$, $>2r$, phản ví dụ mẫu số); chữ viết tắt chưa giải thích; ký hiệu trùng tên (\texttt{A--D}, $R$, $m$, $k$); cây quyết định chưa loại trừ nhau; bảng quá rộng cho LaTeX song ngữ. & Thêm Chương~1 Trục Pipeline \& Bảng thuật ngữ; tách $m_{\text{val}}$/$m_{\text{cal}}$, $N_{\text{resamp}}$, \texttt{Nhánh 1--4}, \texttt{dim-$M$}; định nghĩa trực tiếp toàn bộ công thức Con đường~D; dựng cây quyết định loại trừ lẫn nhau và bảng gọn. \\
+\textbf{Phản biện thiết kế}\newline{\scriptsize(\texttt{egm-design})} & Trộn phạm vi \& mâu thuẫn thời điểm chạy GPU trước D5; \texttt{G6} dùng nhị phân \texttt{Waterbirds} cho tập conformal, thiếu baseline \texttt{PCC}/\texttt{CALCoDe}/\texttt{SCRC}, rò rỉ calibration \& lỗ hổng abstention 100\% lớp khó; \texttt{G7} rò rỉ nhãn ở target-TS, rò rỉ meta ở \texttt{ORDER11} \& thiếu \texttt{SigLIP} fine-grained sạch; \texttt{G1} bão hòa \texttt{CIFAR-10} \& thiếu loss liên tục/LOO-CV; \texttt{XG01} quên tính byte encoder. & Tách cứng 3 tầng quản trị \& một cổng tiền-D5 duy nhất; khóa \texttt{XG01} chờ \texttt{O2} (cựu \texttt{O1} đã kiểm toán xong ở \texttt{S28}); bổ sung bảng 4 cột \texttt{PLAN.md} §5; sửa toàn bộ 4 thiết kế Pilot-0, baseline, tách phân hoạch không rò rỉ và cổng dừng \texttt{AND}/3-vùng. \\
+\textbf{Kiểm toán truy vết}\newline{\scriptsize(\texttt{egm-codebase-details})} & Xác nhận toàn bộ dòng \texttt{evidence.csv} và số \texttt{D3.1}--\texttt{D3.4}/\texttt{S27} chính xác; bắt lỗi đếm \texttt{25+3} dòng cục bộ (\texttt{E01}--\texttt{E25} vs \texttt{N01}--\texttt{N03}), mục lục §7 \texttt{gap-synthesis.md} cũ, lệch \texttt{AND}/\texttt{OR} ở \texttt{G6}, làm tròn \texttt{P32-C1}, và thiếu link \texttt{TTABC}/\texttt{CLIPTTA}. & Chỉnh đúng số dòng cục bộ và đường dẫn; đồng bộ \texttt{gap-synthesis.md} §7 \& §6.3; khôi phục số chính xác \texttt{P32-C1} (\texttt{+5,46..+46,88}~pp) và phạm vi \texttt{TPT}; ghi \texttt{O2} cùng link mã nguồn vào nhật ký tra cứu và bổ sung \texttt{S28} (\texttt{P53}--\texttt{P54}). \\
+\textbf{Kiểm đọc hiểu}\newline{\scriptsize(\texttt{egm-comprehension})} & Ký hiệu Hướng~D chưa định nghĩa ($f_0, D(f), \Delta S = \Delta A - \Delta M$, $>2r$, phản ví dụ mẫu số); chữ viết tắt chưa giải thích; ký hiệu trùng tên (\texttt{A--D}, $R$, $m$, $k$); cây quyết định chưa loại trừ nhau; bảng quá rộng cho LaTeX song ngữ. & Thêm Chương~1 Trục Pipeline \& Bảng thuật ngữ; tách $m_{\text{val}}$/$m_{\text{cal}}$/$n_{\text{test}}$, $N_{\text{resamp}}$, \texttt{Nhánh 1--4}, \texttt{dim-$M$}; định nghĩa trực tiếp toàn bộ công thức Hướng~D; tái cấu trúc Chương~5 theo khối RQ-first khép kín. \\
 \bottomrule
 \caption{Tóm tắt phản biện độc lập 3-agent EGM Goldfish (không thay thế ký duyệt \texttt{second reader} của người thật).}
 \end{longtable}
 \endgroup
 
-\section{Chỉ mục sổ bằng chứng đầy đủ (\texorpdfstring{\repo{notes/evidence.csv}}{notes/evidence.csv}: 63 dòng xác thực)}
+\section{Chỉ mục sổ bằng chứng đầy đủ (\texorpdfstring{\repo{notes/evidence.csv}}{notes/evidence.csv}: 81 dòng xác thực)}
 
 \begingroup\footnotesize\setlength{\tabcolsep}{4.5pt}
 \begin{longtable}{L{3.0cm} L{2.1cm} L{10.4cm}}
@@ -642,9 +826,13 @@ Ba subagent Goldfish chạy trong ngữ cảnh sạch độc lập (không có l
 \texttt{P16-C1..P26-C1} & \texttt{S25} & 11 dòng: 5 bài \texttt{S24} (\texttt{LOVM}, \texttt{OOD-Chameleon}, \texttt{ACE}, \texttt{MARLA}, \texttt{ITM}) + Sarridis, LAION-C, SpuriVerse, MMVP, CDIM, $A^2$. \\
 \texttt{P27-C1..P39-C1} & \texttt{S26} & 13 dòng: Mở rộng \texttt{G6}--\texttt{G8} (\texttt{2608.19376}, \texttt{2611.00026}, \texttt{Conf-OT}, \texttt{CALCoDe}, \texttt{PCC}, \texttt{TTA-VLM}, \texttt{UnInfo}, \texttt{LMR}, \texttt{ORDER11}, \texttt{Anzaku}, \texttt{ReGT}, \texttt{REVEAL}, Herzog CVPR'26). \\
 \texttt{P40-C1..P52-C1} & \texttt{S27} & 14 dòng (13 PDF arXiv): \texttt{D3.1}--\texttt{D3.4} (Bruna--Mallat, ResNet, ConvNeXt, DINOv2) + \texttt{SCRC}, \texttt{Kandinsky CP}, \texttt{CLIPTTA}, \texttt{TTABC}, \texttt{2503.18258}, \texttt{RCAP}, \texttt{2610.06846}, TMLR'25 \texttt{2307.08187} \& \texttt{2507.07780}. \\
+\texttt{P53-C1..P54-C1} & \texttt{S28} & 2 dòng: \texttt{L-TTA} (ICLR 2026 chính thức, 39 tr., gỡ chặn cựu \texttt{O1} cho \texttt{G7}) \& \texttt{arXiv:2612.32927} (Feng 12/2026, \texttt{RA-LAST}/\texttt{PI-LAST}), kèm rà arXiv \texttt{S28-3}/\texttt{S28-4}. \\
+\texttt{P55-C1..P58-C1} & \texttt{S29} & 4 dòng (4 PDF arXiv): \texttt{LipCache} (\texttt{2608.13144v1}), \texttt{CascadePerturb} (\texttt{2608.17711v2}), \texttt{GATEKEEPER} (NeurIPS'25 \texttt{2502.19335v3}), \texttt{Model Stitching} (CVPR'26 \texttt{2603.12433v3}) cho hướng sơ bộ \texttt{G9}. \\
+\texttt{P59-C1..P70-C1} & \texttt{S30} & 12 dòng (\repo{FINAL.md}, 28/12): 3 vòng OpenAlex (970$\to$97 ID), \texttt{Zhang Boundary Mass}, \texttt{Marchenko--Somov}, \texttt{Liu}, \texttt{Nikolaou}, \texttt{ProME}, \texttt{CCDB}, \texttt{LaBonte}, \texttt{Narasimhan--Menon}, \texttt{CAPRA}/\texttt{Fisher-Glass}, DP \texttt{ImageNet-X}/\texttt{DS3Lab}, và tách cơ chế \texttt{G9} (\texttt{DeepCache}/\texttt{Semantic Memory}/\texttt{RetrievalGuard}). \\
+\texttt{Kiểm toán L1--L3} & \texttt{PLAN1.md} & 62 PDF + 3 kiểm mã/CSV GitHub + 4 arXiv bổ sung (\repo{notes/verification-audit.md}): 353 numeric tokens (0 bịa đặt), đã vá \texttt{P06}/\texttt{P13}/\texttt{P22}/\texttt{P32}/\texttt{P50 v2}/\texttt{P54}/\texttt{P55}. Chờ \texttt{L4} (\repo{.tmb/DELEGATES.md} §3.1). \\
 \texttt{E01..E25, N01..N03} & \texttt{task2612*} & 25 dòng CSV + 3 ghi chú (nhánh cục bộ Tầng~3, chưa đưa vào \repo{notes/evidence.csv}): LDPP, ProtoNN, M\"uksch, Active Testing, CODA, Pareto Testing, GuideBO, Kuboyama, NCA, SqueezeFit, RAE, Kordos, NUCS, REDUCR, Li, Liu--Han, Edge CNN, ALT-MAS, Xu, PPAT. \\
 \bottomrule
-\caption{Chỉ mục truy vết hợp nhất giữa kho chính và hồ sơ nghiên cứu cục bộ.}
+\caption{Chỉ mục truy vết hợp nhất giữa kho chính (81 dòng \texttt{P01}--\texttt{P70}) và hồ sơ nghiên cứu cục bộ (25+3 dòng).}
 \end{longtable}
 \endgroup
 
@@ -685,9 +873,9 @@ Ba subagent Goldfish chạy trong ngữ cảnh sạch độc lập (không có l
     H. Naganuma et al. (TMLR 04/2025), \textit{An Empirical Study of Pre-trained Model Selection for OOD Generalization and Calibration} (\url{https://arxiv.org/abs/2307.08187});
     M. Roschewitz et al. (TMLR 10/2025), \textit{Where Are We with Calibration Under Dataset Shift in Image Classification?} (\url{https://arxiv.org/abs/2507.07780}).
 
-  \item \textbf{VLM/OOD \& Biên mở rộng 2025--2026 (\texttt{P21}--\texttt{P39}, \texttt{P44}--\texttt{P47}):}
+  \item \textbf{VLM/OOD \& Biên mở rộng 2025--2026 (\texttt{P21}--\texttt{P39}, \texttt{P44}--\texttt{P47}, \texttt{P53}--\texttt{P54}):}
     I. Sarridis et al. (ACM MM 2026), \textit{Scaling Vision-Language Models Is Not Enough to Mitigate Bias} (\url{https://arxiv.org/abs/2607.28211});
-    Z. Li et al. (ICML 2025), \textit{LAION-C} (\url{https://proceedings.mlr.press/v267/li25x.html});
+    F. Li et al. (ICML 2025), \textit{LAION-C} (\url{https://proceedings.mlr.press/v267/li25aw.html});
     Yang et al. (NeurIPS 2025 D\&B), \textit{Escaping the SpuriVerse} (\url{https://arxiv.org/abs/2506.18322});
     S. Tong et al. (CVPR 2024), \textit{Eyes Wide Shut? (MMVP)} (\url{https://arxiv.org/abs/2401.06209});
     Kim et al. (NeurIPS 2026), \textit{Bridging CLIP with DINO (CDIM)} (\url{https://arxiv.org/abs/2611.04489});
@@ -704,11 +892,31 @@ Ba subagent Goldfish chạy trong ngữ cảnh sạch độc lập (không có l
     Huang et al. (ACM MM 2026), \textit{Local Margin Restoration (LMR)} (\url{https://arxiv.org/abs/2608.02216});
     M. Lafon et al. (NeurIPS 2025), \textit{CLIPTTA: Robust Contrastive Vision-Language Test-Time Adaptation} (\url{https://arxiv.org/abs/2507.14312});
     J. Huang et al. (NeurIPS 2026), \textit{What Drives Test-Time Adaptation for CLIP? (TTABC)} (\url{https://arxiv.org/abs/2606.14299});
+    J. Wang et al. (ICLR 2026), \textit{Long-tailed Test-Time Adaptation for Vision-Language Models (L-TTA)} (\url{https://proceedings.iclr.cc/paper_files/paper/2026/file/4d4e0ab9d8ff180bf5b95c258842d16e-Paper-Conference.pdf});
+    Q. Feng (Dec 2026), \textit{Exposure-Gated Logit Standardization for Non-IID Test-Time Adaptation of VLMs} (\url{https://arxiv.org/abs/2612.32927});
     Jhawar \& Wang (2026), \textit{ORDER11 Stream-Order TTA Selection} (\url{https://arxiv.org/abs/2609.11235});
     Anzaku et al. (2025), \textit{PatchML / ImageNetV2-ML} (\url{https://arxiv.org/abs/2412.18409});
     Kisel et al. (2026), \textit{ReGT} (\url{https://arxiv.org/abs/2603.06578});
     Pang et al. (2025), \textit{REVEAL} (\url{https://arxiv.org/abs/2505.16149});
     Herzog \& M\"uller (CVPR 2026), \textit{Reevaluating the Intra-Modal Misalignment Hypothesis in CLIP} (\url{https://arxiv.org/abs/2603.16100}).
+
+  \item \textbf{Tái sử dụng đặc trưng CNN nhỏ, Certified Caching \& Cascades (\texttt{S29}, \texttt{P55}--\texttt{P58}):}
+    Z. Xiang, Y. Chen, F. Ying, B. Zhou, H. Zhao \& S. Dustdar (Aug 2026), \textit{LipCache: A Local Inference Proxy with Certified Caching for Edge Image Classification Service} (\url{https://arxiv.org/abs/2608.13144});
+    P. Mitra, J. Kushwaha \& F. Bie\ss mann (Aug 2026), \textit{Accuracy and Robustness of Model Cascades Under Data Perturbations} (\url{https://arxiv.org/abs/2608.17711});
+    S. Rabanser et al. (NeurIPS 2025), \textit{GATEKEEPER: Improving Model Cascades Through Confidence Tuning} (\url{https://arxiv.org/abs/2502.19335});
+    Z. Mai et al. (CVPR 2026), \textit{Revisiting Model Stitching in the Foundation Model Era} (\url{https://arxiv.org/abs/2603.12433}).
+
+  \item \textbf{Đối chứng phản biện \texttt{G1} \& Dữ liệu công khai (\texttt{S30}, \texttt{P59}--\texttt{P70}):}
+    S. Zhang et al. (NeurIPS 2026), \textit{Boundary Mass in Feature Space as a Label-Budget Diagnostic for Representations} (\url{https://arxiv.org/abs/2611.11525});
+    A. Marchenko \& O. Somov (2026), \textit{Inflated, Deflated, Model-Specific: What a Worst-Group Gain from Prompt Optimization Measures} (\url{https://arxiv.org/abs/2611.40858});
+    J. Liu et al. (2026), \textit{Reliability-Aware Checkpoint Selection for Domain Generalization} (\url{https://arxiv.org/abs/2609.39934});
+    N. Nikolaou (2026), \textit{Can We Skip Validation?} (\url{https://arxiv.org/abs/2612.00586});
+    Q. Wang et al. (2026), \textit{ProME} (\url{https://arxiv.org/abs/2608.13190});
+    Zhao et al. (2025), \textit{CCDB} (\url{https://arxiv.org/abs/2504.17314});
+    LaBonte et al. (NeurIPS 2024); Narasimhan \& Menon (NeurIPS 2021);
+    \textit{CAPRA} (\url{https://arxiv.org/abs/2607.09102}); E. M. Mansouri (2026), \textit{Fisher-Glass Learning} (\url{https://arxiv.org/abs/2611.12702});
+    B. Y. Idrissi et al. (ICLR 2023), \textit{ImageNet-X} (\url{https://arxiv.org/abs/2211.01866});
+    M. Xu et al. (MobiCom 2018, \textit{DeepCache}); Li et al. (2021, \textit{Semantic Memory}, \url{https://arxiv.org/abs/2112.02644}); Wu et al. (ICML 2022, \textit{RetrievalGuard}, \url{https://proceedings.mlr.press/v162/wu22o.html}).
 
   \item \textbf{Nhánh k-NN có ràng buộc Tầng 3 \& Phương pháp luận (\texttt{E01}--\texttt{E25}, \texttt{N01}--\texttt{N03}):}
     Villegas \& Paredes (CVPR 2008, LDPP); Gupta et al. (ICML 2017, ProtoNN, \url{https://proceedings.mlr.press/v70/gupta17a.html});

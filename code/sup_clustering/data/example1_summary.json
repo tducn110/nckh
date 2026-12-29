@@ -1,0 +1,23 @@
+{
+  "chosen_seed": 2008,
+  "r06_n_clusters": 9,
+  "r06_n_iter": 5,
+  "r06_exact_9_subgroups": true,
+  "r20_n_clusters": 3,
+  "r20_n_iter": 7,
+  "r20_exact_3_macrogroups": true,
+  "multiseed_trials": 100,
+  "multiseed_r06_exact9_rate": 0.91,
+  "multiseed_r06_k_min_median_max": [
+    9,
+    9.0,
+    10
+  ],
+  "multiseed_r08_exact9_rate": 0.83,
+  "multiseed_r20_exact3_rate": 1.0,
+  "multiseed_r20_k_min_median_max": [
+    3,
+    3.0,
+    3
+  ]
+}

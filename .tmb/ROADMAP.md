@@ -3,34 +3,34 @@
 
 [PLAN.md](PLAN.md) defines intended work. D1 and D2 were approved on 24 December 2026. Preliminary gap research was requested after reading primary papers. D3–D5 are not fully approved. Progress percentage is workflow state, not academic confidence.
 
-Updated 28 December 2026 after reconciling the S27 and S28 records. `[x]` means evidence exists, `[~]` written but not verified, `[ ]` open.
+Last updated: 29 December 2026 (Completed full-repository post-`S30` documentation & LaTeX synchronization anchored by `FINAL.md`: synced all active Markdown files, expanded `latex/references.bib` to 72 verified entries, recompiled & visually QA'd all 4 LaTeX PDFs at exact 25 pp. / 14 pp. with 0 warnings, and kept `G1` held in `D4` pending `K <= 100` `A != B` check & human `L4` sign-off). `[x]` means evidence exists, `[~]` written but not verified, `[ ]` open.
 
 <!-- state:start -->
-- **Research progress.** D1 and D2 are complete. The four primary D3 comparisons have evidence. Remaining architecture, scaling and latency comparisons are open. D4 is exploratory. D4.5 is pending and D5 has not started.
-- **Review status.** [S28](../logs/source-search-history.md) brings the [evidence table](../notes/evidence.csv) to 65 rows. Independent human review of the key claims is still open. The internal logbooks record S27 (63 rows).
-- **Checklist scope.** The table includes documentation and maintenance. Use the research status above to track D1–D5.
-- **Next action.** Use the [team brief](../giaoviec.md) to assign a second reader and evaluate G1, G6 and G7. S28 resolved O1 through the L-TTA conference PDF (`P53-C1`). O2 remains open for the adjacent XG01 track.
+- **Current research phase:** D1–D2 complete (2/5); D3 primary tables (`D3.1`–`D3.4`) verified in `S27` (remaining D3 architecture/latency checks open); D4 counterevidence & 5 entry pathways audited through `S30` (**81 verified rows** `P01-C1`–`P70-C1`; [FINAL.md](../FINAL.md) holds `G1` as #1 priority inside `D4` pending target-regime `A != B` recurrence check & human `L4` second-reader review; **D4.5 NOT passed**); D5 not started (`0` experiments executed).
+- **Review status:** Single-reviewer screening (`OR1`–`S30`, 81 verified rows, incl. 3-wave OpenAlex `970 -> 97` ID pass & `ImageNet-X`/`DS3Lab` public-prediction bitmask DP) + 3-agent EGM Goldfish adversarial review completed for `G1`/`G6`/`G7`/`XG01`; independent human second-reader (`L4`) verification package prepared and open in [DELEGATES.md](DELEGATES.md#31-focused-l4-second-reader-package-for-g1-pre-d45-gate).
+- **Progress caveat:** The generated progress bar below averages all sections (including completed documentation features), so its percentage does not represent D3–D5 research completion.
+- **Next action:** **User action:** One human second reader (`tducn`, `Tony`, or `Ân`) claims `Reviewer` on `R4`/`R6` in [DELEGATES.md](DELEGATES.md#31-focused-l4-second-reader-package-for-g1-pre-d45-gate) to verify the 5-item `L4` package (`P13`, `P50 v2`, `P59`, `P60`–`P65`, `P68`–`P69` in [FINAL.md](../FINAL.md)), optionally runs the zero-GPU `K <= 100` `A != B` check, and votes on `D4.5` (`G1` vs §7 expansion to `G6`/`G7`/`G9`).
 <!-- state:end -->
 
-**Research status** · Two of five phases are complete. No new model experiments have been run. The [bilingual research reports](../latex/) describe three candidates. A decision on novelty and feasibility is still pending.
+**Research status** · D1 and D2 are complete (2 of 5 research phases). D3 primary tables (`D3.1`–`D3.4`) are verified (remaining D3 checks await approval). D4 screening (`OR1`–`S30`, 81 verified rows) is synthesized in [FINAL.md](../FINAL.md) (authoritative pre-`D4.5` hold decision), [research-pathways.md](../topics/03_model_selection_and_research_gaps/research-pathways.md), [gap-synthesis.md](../topics/03_model_selection_and_research_gaps/gap-synthesis.md), [D5_reason.md](../D5_reason.md), and the bilingual LaTeX reports (D4.5 still open for human `L4` second-reader verification, target-regime `A != B` check / per-image predictions for `G1`, practical thresholds `delta`/`epsilon`, full `G9` counterevidence if pursuing `G9`, and `O2` if considering Tier-3 `XG01`). D5 has yet to start.
 
 <!-- progress:start -->
-**Checklist progress** · Seven of ten sections have completed checklists, including documentation and maintenance.
+**Progress: 70% of the 10-phase plan** `[██████████████░░░░░░]` · Phase D1 to Feature 4 in progress: 100% `[████████████████████]`
 
 | Phase | Items | Done | Progress | |
 | :--- | ---: | ---: | :--- | ---: |
 | Phase D1 | 3 | 3 | `[████████████████████]` | 100% |
 | Phase D2 | 4 | 4 | `[████████████████████]` | 100% |
-| Phase D3 | - | - | — | primary tables checked, comparisons open |
-| Phase D4 | - | - | — | candidates under review |
+| Phase D3 | - | - | `[░░░░░░░░░░░░░░░░░░░░]` | not started |
+| Phase D4 | - | - | `[░░░░░░░░░░░░░░░░░░░░]` | not started |
 | Phase D5 | - | - | `[░░░░░░░░░░░░░░░░░░░░]` | not started |
-| Feature 1 | 6 | 6 | `[████████████████████]` | 100% |
-| Feature 2 | 7 | 7 | `[████████████████████]` | 100% |
-| Maintenance | 12 | 12 | `[████████████████████]` | 100% |
-| Feature 3 | 7 | 7 | `[████████████████████]` | 100% |
-| Feature 4 | 6 | 6 | `[████████████████████]` | 100% |
+| Feature 1 | 5 | 5 | `[████████████████████]` | 100% |
+| Feature 2 | 6 | 6 | `[████████████████████]` | 100% |
+| Maintenance | 15 | 15 | `[████████████████████]` | 100% |
+| Feature 3 | 6 | 6 | `[████████████████████]` | 100% |
+| Feature 4 | 7 | 7 | `[████████████████████]` | 100% |
 
-_The checklist totals come from `roadmap_progress.py`. The D3 and D4 notes reflect the evidence recorded through S28._
+_Generated by `roadmap_progress.py` from the checkboxes below; rerun it after ticking items._
 <!-- progress:end -->
 
 ## Phase D1: Scope and source checks
@@ -48,11 +48,11 @@ _The checklist totals come from `roadmap_progress.py`. The D3 and D4 notes refle
 
 ## Phase D3: Model comparisons
 
-S27 recorded D3.1–D3.4 in [the evidence table](../notes/evidence.csv) (`P40-C1` through `P43-C1`). The remaining comparisons in [the plan](PLAN.md#4-d3--why-cnns-and-what-changed-later) are open.
+Waiting for approval. See [D3 in the plan](PLAN.md#4-d3--why-cnns-and-what-changed-later).
 
 ## Phase D4: Gap validation
 
-[Gap synthesis](../topics/03_model_selection_and_research_gaps/gap-synthesis.md) and [research pathways](../topics/03_model_selection_and_research_gaps/research-pathways.md) document the candidates. S27–S28 covered SCRC, Kandinsky CP, CLIPTTA, TTABC and L-TTA. The [24 VIBES groups](../topics/03_model_selection_and_research_gaps/vibes-ties.csv) report aggregate scores. G1 still needs per-image predictions. G6 and G7 require a scope decision. D4.5 is pending independent review, evidence of feasibility and a justified practical threshold.
+Preliminary search and `S25–S26` multi-candidate synthesis only; no topic approved for D5 (D4.5 not passed). [Gap synthesis](../topics/03_model_selection_and_research_gaps/gap-synthesis.md), [preliminary gap analysis](../topics/03_model_selection_and_research_gaps/gaps.md), and [24 search groups](../topics/03_model_selection_and_research_gaps/vibes-ties.csv) are inputs for the next review. Per-image prediction checks (G1), targeted counterevidence PDF audits (G6/G7), practical threshold `delta`, and second-reader verification remain open.
 
 ## Phase D5: Experiment proposal
 
@@ -65,8 +65,6 @@ Not started. See [plan](PLAN.md).
 - [x] Create an English LaTeX report with bibliography and linkable source evidence. [LaTeX source](../latex/main.tex).
 - [x] Compile the report with XeLaTeX and inspect the generated PDF. [Compiled report](../latex/main.pdf).
 
-- [x] Run `S28` Scientific Literature plugin sweep (`OpenAlex` + `arXiv` CLIs): unlock and audit official ICLR 2026 `L-TTA` PDF (`W7236515345`, `P53-C1`, unblocking `G7`) + Dec 2026 `arXiv:2612.32927` (`P54-C1`), raising `notes/evidence.csv` to 65 verified rows, and compile publication-grade academic Research Gap Reports with 57 BibTeX citations (`latex/references.bib`) in English (`latex/research_gap_report_en.pdf`, 12 pp.) and Vietnamese (`latex/research_gap_report_vi.pdf`, 12 pp.), both visually QA'd across all 12 pages. [EN Academic PDF](../latex/research_gap_report_en.pdf), [VI Academic PDF](../latex/research_gap_report_vi.pdf), and [Evidence table (65 rows)](../notes/evidence.csv).
-
 ### Exit criteria
 - [x] English text is consistent across active files and internal links resolve. [Repository link audit and English scan](../notes/review-protocol.md).
 - [x] XeLaTeX produces a readable PDF without unresolved references or fatal warnings. [Compile and PDF inspection](../latex/main.pdf).
@@ -78,8 +76,6 @@ Not started. See [plan](PLAN.md).
 - [x] Consolidate search and review logs in `logs/`; put research records in `notes/`. [Search log](../logs/source-search-history.md) and [research notes](../notes/).
 - [x] Move LaTeX source and compiled PDF into `latex/` and update internal links. [LaTeX source and PDF](../latex/).
 - [x] Add a root README and LAYOUT map describing the folder tree and flow. [README](../README.md) and [layout map](LAYOUT.md).
-
-- [x] Run `S28` Scientific Literature plugin sweep (`OpenAlex` + `arXiv` CLIs): unlock and audit official ICLR 2026 `L-TTA` PDF (`W7236515345`, `P53-C1`, unblocking `G7`) + Dec 2026 `arXiv:2612.32927` (`P54-C1`), raising `notes/evidence.csv` to 65 verified rows, and compile publication-grade academic Research Gap Reports with 57 BibTeX citations (`latex/references.bib`) in English (`latex/research_gap_report_en.pdf`, 12 pp.) and Vietnamese (`latex/research_gap_report_vi.pdf`, 12 pp.), both visually QA'd across all 12 pages. [EN Academic PDF](../latex/research_gap_report_en.pdf), [VI Academic PDF](../latex/research_gap_report_vi.pdf), and [Evidence table (65 rows)](../notes/evidence.csv).
 
 ### Exit criteria
 - [x] Every active file has one clear home, links resolve, and no stale paths remain. [README and layout map](LAYOUT.md).
@@ -99,6 +95,9 @@ Not started. See [plan](PLAN.md).
 - [x] Screen all five `S24` forward-citation leads, key 2024–2026 VLM/OOD/fusion papers (`S25`, `P16-C1`–`P26-C1`), and expanded-scope 2025–2026 image-classification frontier candidates (`S26`, `P27-C1`–`P39-C1`, `G6`–`G8`), and author the unified D4 Research Gap Synthesis with full `PLAN.md` §5 Decision Tables and `DELEGATES.md` Decision Cards (D4.5 remains open pending per-image data, targeted G6/G7 counterevidence PDFs, threshold `delta`, and second-reader sign-off). [Gap synthesis](../topics/03_model_selection_and_research_gaps/gap-synthesis.md), [evidence table](../notes/evidence.csv), and [search log](../logs/source-search-history.md).
 - [x] Update `latex/main.tex` / `latex/main.pdf` with `S25`–`S26` synthesis findings (rebuilt as collective reading & progress logbook) and move root management docs (`PLAN.md`, `ROADMAP.md`, `LAYOUT.md`, `DELEGATES.md`) into `.tmb/`, keeping `README.md` and `AGENTS.md` at root with all links updated. [Compiled logbook](../latex/main.pdf) and [layout map](LAYOUT.md).
 - [x] Reconcile post-review consistency fixes: upgrade `P39-C1` (`arXiv:2603.16100v2`, CVPR 2026) to full-PDF verification (Table 2 p. 7), fix drift in `README.md`, `.tmb/PLAN.md` (`Deviations`), and `.tmb/LAYOUT.md`, expand `latex/main.tex` bibliography to exact full paper titles and recompile `latex/main.pdf`, and repair all 20 broken relative links plus post-`S25–S26` state in local `tasks/task2512/roadmap_tducn.md`. [Evidence table](../notes/evidence.csv), [compiled logbook](../latex/main.pdf), and [README](../README.md).
+- [x] Record full 3-point `G9` (`LipCache`-style) gap anatomy (`[Recalculated]` hit-conditional `MainNet` disagreement `9.65%` / `7.89 pp` loss on clean CIFAR-10) + complete `DELEGATES.md` Decision Card in `gap-synthesis.md` §6.5, create root `READING.md` linking every active and local document in reading order, and sync `LAYOUT.md` & `README.md`. [Gap synthesis §6.5](../topics/03_model_selection_and_research_gaps/gap-synthesis.md), [Reading map](../READING.md), and [Layout map](LAYOUT.md).
+- [x] Reconcile `FINAL.md` (`S30`, 28 Dec 2026) audit fixes and ownership: patch verified citation/metric errors (`P06-C1`, `P13-C1`, `P22-C1` `li25aw`, `P32-C1`, `P50-C1` `v2`, `li2025laionc` in `references.bib`), log `S30` OpenAlex 3-wave pass (`970 -> 97` IDs) and `P59-C1`–`P70-C1` in `evidence.csv` (81 rows), sync `FINAL.md` pre-`D4.5` ownership across `LAYOUT.md`/`README.md`/`READING.md`/`D5_reason.md`, prepare the focused `L4` second-reader handoff in `DELEGATES.md`, and recompile all four LaTeX PDFs. [FINAL.md](../FINAL.md), [Evidence table (81 rows)](../notes/evidence.csv), [Search log (`S30`)](../logs/source-search-history.md), [DELEGATES §3.1](DELEGATES.md#31-focused-l4-second-reader-package-for-g1-pre-d45-gate), and [VI Gap Report](../latex/research_gap_report_vi.pdf).
+- [x] Synchronize every active living document (`FINAL.md` reconciliation note, `research-pathways.md`, `gap-synthesis.md` §6.6, `gaps.md`, `D5_reason.md`, `README.md`, `READING.md`, `notes/verification-audit.md` §5, `PLAN1.md`, `latex/REVIEW_TAO.md`, `daily.md`, `tasks/README.md`, `.tmb/PLAN.md`, `.tmb/LAYOUT.md`), expand `latex/references.bib` to 72 verified entries, and recompile + visually QA all four LaTeX PDFs (`main_vi.pdf`/`main.pdf` 25 pp., `research_gap_report_vi.pdf`/`_en.pdf` 14 pp.; 0 lint/log/BibTeX warnings; historical snapshots untouched). [Research pathways](../topics/03_model_selection_and_research_gaps/research-pathways.md), [Gap synthesis §6.6](../topics/03_model_selection_and_research_gaps/gap-synthesis.md), [References (72 entries)](../latex/references.bib), [VI Gap Report (14 pp.)](../latex/research_gap_report_vi.pdf), [EN Gap Report (14 pp.)](../latex/research_gap_report_en.pdf), [VI Logbook (25 pp.)](../latex/main_vi.pdf), and [EN Logbook (25 pp.)](../latex/main.pdf).
 
 ## Feature 3: Literature review and self-assignment
 
@@ -107,8 +106,6 @@ Not started. See [plan](PLAN.md).
 - [x] Connect the board to the [plan](PLAN.md#8-work-allocation), [repository map](LAYOUT.md), [entry point](../README.md) and research records.
 - [x] Add a README guide for task claims, 24 December progress, deep review topics and Git commits or pull requests. [README guide](../README.md).
 - [x] Create contributor branches `tducn`, `tony` and `an` from the same current `main` commit. [GitHub branches](https://github.com/tducn110/nckh/branches).
-
-- [x] Run `S28` Scientific Literature plugin sweep (`OpenAlex` + `arXiv` CLIs): unlock and audit official ICLR 2026 `L-TTA` PDF (`W7236515345`, `P53-C1`, unblocking `G7`) + Dec 2026 `arXiv:2612.32927` (`P54-C1`), raising `notes/evidence.csv` to 65 verified rows, and compile publication-grade academic Research Gap Reports with 57 BibTeX citations (`latex/references.bib`) in English (`latex/research_gap_report_en.pdf`, 12 pp.) and Vietnamese (`latex/research_gap_report_vi.pdf`, 12 pp.), both visually QA'd across all 12 pages. [EN Academic PDF](../latex/research_gap_report_en.pdf), [VI Academic PDF](../latex/research_gap_report_vi.pdf), and [Evidence table (65 rows)](../notes/evidence.csv).
 
 ### Exit criteria
 - [x] Check [work items](DELEGATES.md#2-works) against the claim table. All 11 IDs match, C1 and R1 can start independently, and the local Markdown link audit found no missing targets.
@@ -123,15 +120,16 @@ Not started. See [plan](PLAN.md).
 - [x] Translate, lint, compile (`xelatex`, 0 missing Vietnamese glyphs), and visually QA the complete parallel Vietnamese master LaTeX report (`latex/main_vi.tex` -> `latex/main_vi.pdf`). [Vietnamese master report (21 pp., 0 lint errors, 0 overfull warnings, 0 missing glyphs, visually QA'd)](../latex/main_vi.pdf).
 
 - [x] Run `S28` Scientific Literature plugin sweep (`OpenAlex` + `arXiv` CLIs): unlock and audit official ICLR 2026 `L-TTA` PDF (`W7236515345`, `P53-C1`, unblocking `G7`) + Dec 2026 `arXiv:2612.32927` (`P54-C1`), raising `notes/evidence.csv` to 65 verified rows, and compile publication-grade academic Research Gap Reports with 57 BibTeX citations (`latex/references.bib`) in English (`latex/research_gap_report_en.pdf`, 12 pp.) and Vietnamese (`latex/research_gap_report_vi.pdf`, 12 pp.), both visually QA'd across all 12 pages. [EN Academic PDF](../latex/research_gap_report_en.pdf), [VI Academic PDF](../latex/research_gap_report_vi.pdf), and [Evidence table (65 rows)](../notes/evidence.csv).
+- [x] Restructure and visually QA parallel RQ-first `latex/main.pdf` and `latex/main_vi.pdf` (1 Scoping Question + Topic 1 `P01->P02->P04b/P04->P03` + 5 self-contained `RQ->Prior Work->Gap->Pilot-0` candidate blocks + sequential `G1`–`G9` audit table + D5 template), audit `S29` small-CNN feature-reuse / `LipCache` prior art (`P55-C1`–`P58-C1`, framing preliminary Tier-2 candidate `G9`), sync all related repo docs, write root `D5_reason.md`, and archive the 27/12 summary in `tasks/task2712/`. [EN Logbook](../latex/main.pdf), [VI Logbook](../latex/main_vi.pdf), [Evidence table (69 rows)](../notes/evidence.csv), and [D5 Rationale](../D5_reason.md).
 
 ### Exit criteria
-- [x] Both English and Vietnamese PDFs compile with 0 `lint_tex.py` errors, 0 `Missing character:` log entries, clean visual QA across cover/TOC/tables/TikZ/bibliography, and full traceability to `notes/evidence.csv` (`P01-C1`–`P52-C1`). [Verified EN PDF](../latex/main.pdf) and [Verified VI PDF](../latex/main_vi.pdf).
+- [x] Both English and Vietnamese PDFs compile with 0 `lint_tex.py` errors, 0 `Missing character:` log entries, 0 overfull hboxes, clean visual QA across cover/TOC/tables/TikZ/bibliography, and full traceability to `notes/evidence.csv` (`P01-C1`–`P58-C1`, 69 rows). [Verified EN PDF](../latex/main.pdf) and [Verified VI PDF](../latex/main_vi.pdf).
 
 ## Next actions
 
-1. **User action:** `tducn`, `Tony`, or `Ân` claims `C1` or `R1` in the [delegation table](DELEGATES.md#3-claim-task) and assigns a second reader to verify single-reviewer notes.
-2. Compare G1 with the proposed extensions G6 and G7 using the [decision criteria](PLAN.md#candidate-decision-table). Prespecify a useful effect and record the evidence and missing inputs. Advance at most one candidate.
-3. Complete the remaining D3 comparisons when approved. Model experiments require a separate decision.
+1. **User action:** One human second reader (`tducn`, `Tony`, or `Ân`) claims `Reviewer` on `R4` / `R6` in [DELEGATES.md §3.1](DELEGATES.md#31-focused-l4-second-reader-package-for-g1-pre-d45-gate) and verifies the 5-item `L4` package (`P13`, `P50 v2`, `P59` *Boundary Mass*, `P60`–`P65`, and `P68`–`P69` in [FINAL.md](../FINAL.md)).
+2. **User action:** Review [FINAL.md](../FINAL.md) (pre-`D4.5` hold verdict) alongside [D5_reason.md](../D5_reason.md) and decide at `D4.5`: run the zero-GPU `K <= 100` `A != B` recurrence check on public predictions first, lock `delta`/`epsilon` to advance **G1** (including `Rule D`/`Rule E`) to `D5`, or sign off on `PLAN.md` §7 scope expansion to **G6**, **G7**, or **G9**.
+3. D3 remaining checks still await approval. Experiments remain outside current authorization until `proposal.md` (`D5`) is approved.
 
 ## Change log
 
@@ -158,4 +156,7 @@ Not started. See [plan](PLAN.md).
 - 2026-12-25 · Rebuilt `latex/main.tex` / `latex/main.pdf` from IEEE-paper style into a collective reading & progress logbook (`report` class, cover + TOC + Chapters 1–7, 14 pages).
 - 2026-12-25 · Fixed post-review consistency items: upgraded `P39-C1` (`arXiv:2603.16100v2`) from abstract-only to full-PDF verified (`evidence.csv`, `gap-synthesis.md`, `source-search-history.md`), updated `README.md`, `.tmb/PLAN.md` (`Deviations`), and `.tmb/LAYOUT.md`, added exact full paper titles to `latex/main.tex` and recompiled `latex/main.pdf` (14 pp., 0 warnings), and repaired all 20 relative links in gitignored `tasks/task2512/roadmap_tducn.md`.
 - 2026-12-27 · Completed `S28` Scientific Literature plugin sweep (`literature-search-openalex` + `literature-search-arxiv`): unlocked official ICLR 2026 `L-TTA` 39-p PDF (`P53-C1`, 0 ECE/worst-class/gating — resolving former `O1` blocker for `G7`) and audited Dec 2026 `arXiv:2612.32927` (`P54-C1`), raising `notes/evidence.csv` to 65 verified rows (`P01-C1`–`P54-C1`); authored `latex/references.bib` (57 verified BibTeX entries) and compiled + visually QA'd standard academic Research Gap Reports in English ([latex/research_gap_report_en.pdf](../latex/research_gap_report_en.pdf), 12 pp.) and Vietnamese ([latex/research_gap_report_vi.pdf](../latex/research_gap_report_vi.pdf), 12 pp.) with 0 lint errors, 0 undefined citations, 0 overfull warnings, and 0 missing glyphs.
-- 2026-12-28 · Aligned the brief and bilingual reports with the S28 ledger. The three questions remain candidates pending D4.5. No new study was added.
+- 2026-12-27 · Completed `S29` arXiv audit for newly proposed small-CNN feature-reuse / certified-caching direction (`P55-C1` `LipCache` `arXiv:2608.13144v1`, `P56-C1` `CascadePerturb` `arXiv:2608.17711v2`, `P57-C1` `GATEKEEPER` NeurIPS'25 `arXiv:2502.19335v3`, `P58-C1` `Model Stitching` CVPR'26 `arXiv:2603.12433v3`), raising `notes/evidence.csv` to 69 verified rows (`P01-C1`–`P58-C1`); added preliminary Tier-2 candidate **`G9` (`Pathway E`)** across `research-pathways.md`, `gap-synthesis.md`, `D5_reason.md`, `latex/main.tex` / `main_vi.tex` (25 pp. each, recompiled & visually QA'd), `README.md`, `.tmb/PLAN.md`, `.tmb/LAYOUT.md`, and `tasks/task2712/README.md` (keeping `G1` as #1 D5 recommendation).
+- 2026-12-27 · Recorded full 3-point `G9` gap anatomy (including `[Recalculated]` hit-conditional `MainNet` disagreement `9.65%` and `7.89 pp` net accuracy drop on clean CIFAR-10) and `DELEGATES.md` Decision Card in `gap-synthesis.md` §6.5, created root [READING.md](../READING.md) linking every active and local document in guided reading order, and synced `.tmb/LAYOUT.md` & `README.md`.
+- 2026-12-28 · Reconciled [FINAL.md](../FINAL.md) (`S30`) audit fixes and governance ownership: patched `P06-C1` (column-min `+11 pp` vs `phone -15 pp`), `P13-C1` (`balanced accuracy` `+0.9/+1.0 pp`), `P22-C1` (`Fanfei Li` / PMLR `li25aw`), `P32-C1` (Table 18 vs Table 7), `P50-C1` (`arXiv:2610.06846v2` 2-step `L2` tie-break), and `li2025laionc`/`deng2026does` in `latex/references.bib`; logged `S30` 3-wave OpenAlex traversal (`970 -> 97` IDs) and `P59-C1`–`P70-C1` in `notes/evidence.csv` (81 verified rows) and `logs/source-search-history.md`; established `FINAL.md` as authoritative pre-`D4.5` hold assessment across `.tmb/LAYOUT.md`, `README.md`, `READING.md`, and `D5_reason.md`; and added the 5-item `L4` second-reader package in `.tmb/DELEGATES.md` §3.1.
+- 2026-12-29 · Completed full-repository post-`S30` documentation and LaTeX synchronization across all active living docs (`research-pathways.md`, `gap-synthesis.md` §6.6, `gaps.md`, `D5_reason.md`, `README.md`, `READING.md`, `notes/verification-audit.md` §5, `PLAN1.md`, `latex/REVIEW_TAO.md`, `daily.md`, `tasks/README.md`, `.tmb/PLAN.md`, `.tmb/LAYOUT.md`), expanded `latex/references.bib` to 72 verified entries, and recompiled + visually QA'd all four LaTeX PDFs (`main_vi.pdf`/`main.pdf` 25 pp., `research_gap_report_vi.pdf`/`_en.pdf` 14 pp.; 0 lint/log/BibTeX warnings; `tasks/task2512/plan_tducn.pdf` and historical snapshots untouched).

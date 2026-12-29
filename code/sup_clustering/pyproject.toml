@@ -1,0 +1,11 @@
+[project]
+name = "sup-clustering-study"
+version = "0.1.0"
+description = "Complete study, reproduction, mathematical proof verification, and image segmentation pipeline for Chen & Shiu (2007): A New Clustering Algorithm Based on Self-Updating Process."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "matplotlib>=3.9",
+    "pillow>=10.0",
+]

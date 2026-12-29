@@ -1,10 +1,12 @@
 % !TEX program = xelatex
 % ==============================================================================
 % NCKH MASTER RESEARCH GAP & ENTRY PATHWAYS REPORT (ENGLISH EDITION)
-% Comprehensive, self-contained XeLaTeX book compiling D1-D4 audits (P01-P52),
-% local Dec 26 k-NN compression track (XG01-XG05), EGM Goldfish review, and
-% four actionable Pilot-0 research entry pathways.
-% Engine: XeLaTeX | Encoding: UTF-8
+% RQ-first structure: 1 Scoping Question (Ch. 1) -> Guiding questions per
+% foundation chapter (Ch. 2-4, Topic 1 ordered P01->P02->P04b/P04->P03) ->
+% 4 independent candidate pathways as closed RQ->Prior Work->Gap->Pilot-0 blocks
+% (Ch. 5) -> Comparison, decision tree & D5 transition template (Ch. 6) ->
+% EGM audit & 69-row ledger synced through S29 + L1-L3 audit (Ch. 7).
+% 1-to-1 parallel with latex/main_vi.tex | Engine: XeLaTeX | Encoding: UTF-8
 % ==============================================================================
 \documentclass[11pt,a4paper,oneside]{report}
 
@@ -40,7 +42,7 @@
 \setlist{nosep, leftmargin=1.5em}
 
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc}
 
 \usepackage{xcolor}
 \definecolor{ink}{HTML}{1B1A1A}
@@ -61,7 +63,7 @@
             urlcolor=secondary,
             bookmarks=true,
             bookmarksnumbered=true,
-            pdftitle={Labelled Image Classification: Complete Research Gap Audit and Entry Pathways},
+            pdftitle={Labelled Image Classification: Foundations, Research Gap Audit, and Candidate Research Pathways},
             pdfauthor={tducn, Tony, and Ân}]{hyperref}
 
 \usepackage{truncate}
@@ -95,24 +97,26 @@
   left=3.5mm, right=3.5mm, top=2.5mm, bottom=2.5mm,
   before skip=6pt, after skip=7pt, breakable
 }
+\newtcolorbox{rqbox}[1][]{
+  colback=okbg, colframe=okgreen, coltitle=white, fonttitle=\bfseries,
+  title={#1}, boxrule=0.8pt, arc=2mm,
+  left=3.5mm, right=3.5mm, top=2.5mm, bottom=2.5mm,
+  before skip=6pt, after skip=7pt, breakable
+}
+\newtcolorbox{guidebox}[1][]{
+  colback=warmbg, colframe=secondary, coltitle=white, fonttitle=\bfseries\small,
+  title={#1}, boxrule=0.7pt, arc=1.8mm,
+  left=3.5mm, right=3.5mm, top=2.2mm, bottom=2.2mm,
+  before skip=5pt, after skip=6pt, breakable
+}
 \newtcolorbox{statusbox}[1][]{
   colback=warnbg, colframe=accent, coltitle=white, fonttitle=\bfseries,
   title={#1}, boxrule=0.8pt, arc=2mm,
   left=3.5mm, right=3.5mm, top=2.5mm, bottom=2.5mm,
   before skip=6pt, after skip=7pt, breakable
 }
-\newtcolorbox{sourcebox}[1][]{
-  colback=warmbg, colframe=bordercolor, coltitle=ink, fonttitle=\bfseries\small,
-  title={#1}, boxrule=0.7pt, arc=1.5mm,
-  left=3mm, right=3mm, top=2mm, bottom=2mm,
-  before skip=5pt, after skip=6pt, breakable
-}
 
 \newcommand{\repo}[1]{{\small\nolinkurl{#1}}}
-\newcommand{\tagok}{\textcolor{okgreen}{\textbf{[Done]}}}
-\newcommand{\tagopen}{\textcolor{accent}{\textbf{[Open]}}}
-\newcommand{\tagwait}{\textcolor{secondary}{\textbf{[Pending approval]}}}
-\newcommand{\tagdef}{\textcolor{muted}{\textbf{[Deferred]}}}
 
 \begin{document}
 
@@ -120,44 +124,45 @@
 % COVER PAGE
 % ==============================================================================
 \begin{titlepage}
-  \vspace*{1.0cm}
-  {\small\bfseries\color{accent}\texttt{MASTER RESEARCH SYNTHESIS \quad|\quad REPOSITORY: nckh \quad|\quad ENGLISH EDITION}}\\[10pt]
-  {\Huge\bfseries\color{primary} Labelled Image Classification:\\[4pt] Research Gap Audit \& Entry Pathways}\\[12pt]
-  {\large\color{secondary} From Early Digitization and Model Comparisons to Verified 2025--2026 Research Gaps and Actionable Pilot-0 Protocols}\\[20pt]
+  \vspace*{0.1cm}
+  {\small\bfseries\color{accent}\texttt{MASTER RESEARCH SYNTHESIS \quad|\quad REPOSITORY: nckh \quad|\quad ENGLISH EDITION}}\\[8pt]
+  {\Huge\bfseries\color{primary} Labelled Image Classification:\\[4pt] Foundations, Research Gap Audit\\[2pt] \& Candidate Research Pathways}\\[10pt]
+  {\large\color{secondary} Organized along the Research Question Spine: from One Scoping Question and D1--D3 Foundations to Five Independent Falsifiable RQs (D4) Before the D5 Selection Gate}\\[10pt]
   \color{bordercolor}\hrule height 1.2pt
   \color{ink}
-  \vspace{16pt}
+  \vspace{7pt}
 
-  \begin{summarybox}[Purpose and Scope of This Master Report]
-  This self-contained volume consolidates the entire research record of the \texttt{nckh} repository for team members (\textbf{tducn}, \textbf{Tony}, \textbf{Ân}) and academic advisors. It integrates:
+  \begin{summarybox}[Purpose, Role, and Reading Structure of This Report]
+  This self-contained volume consolidates the \texttt{D1}--\texttt{D4} research record of the \texttt{nckh} repository for team members (\textbf{tducn}, \textbf{Tony}, \textbf{Ân}) and academic advisors (1-to-1 parallel with the Vietnamese edition \repo{latex/main_vi.pdf}). \textbf{Its purpose is to synthesize foundational mechanisms and screen Candidate Gaps across multiple open directions rather than locking a single topic prematurely:}
   \begin{enumerate}
-    \item Historical foundations from physical image digitization to convolutional pipelines (\texttt{D1}--\texttt{D2}, 9 full texts, 119 pages).
-    \item Verified primary-table model comparisons (\texttt{D3.1}--\texttt{D3.4}, audited directly from arXiv PDFs in \texttt{S27}).
-    \item A unified, strictly tier-separated Research Gap Audit covering all \textbf{15 candidates} across three governance tiers (\texttt{G1}--\texttt{G8}, historical seeds \texttt{H1}--\texttt{H2}, and the Dec 26 k-NN compression track \texttt{XG01}--\texttt{XG05}).
-    \item \textbf{Four concrete, falsifiable Pilot-0 entry pathways}, a mutually exclusive team/advisor decision tree, and the findings of an independent 3-agent EGM Goldfish adversarial review.
+    \item \textbf{Chapters~1--2:} One broad \texttt{Scoping Question}, governance tiers, standardized notation, and evidence methodology (\texttt{D1}).
+    \item \textbf{Chapters~3--4:} Historical foundations and mechanism comparisons (\texttt{D2}--\texttt{D3}), where each chapter states its own guiding question and Topic~1 follows the exact mechanism chain \texttt{P01 $\to$ P02 $\to$ P04b/P04 $\to$ P03}, cleanly separated from the candidate gaps.
+    \item \textbf{Chapter~5:} Five independent candidate research pathways (\texttt{G1}, \texttt{G6}, \texttt{G7}, \texttt{G9}, \texttt{XG01}), each structured as a self-contained four-part block: \textbf{Falsifiable Research Question $\to$ What Prior Work Already Answers $\to$ Remaining Research Gap $\to$ Pilot-0 \& Kill-Gate}.
+    \item \textbf{Chapters~6--7:} Four-column comparison across all 16 candidates (\texttt{G1}--\texttt{G9}, \texttt{H1}--\texttt{H2}, \texttt{XG01}--\texttt{XG05}), a mutually exclusive decision tree, the \repo{FINAL.md} pre-\texttt{D4.5} hold decision on \texttt{G1}, the \texttt{D5} single-RQ transition template (\repo{proposal.md}), the 3-agent EGM Goldfish audit, and the 81-row evidence ledger (\texttt{S1}--\texttt{S30}).
   \end{enumerate}
   \end{summarybox}
 
-  \vspace{12pt}
-  \small
+  \vspace{6pt}
+  {\footnotesize
+  \renewcommand{\arraystretch}{1.08}
   \setlength{\tabcolsep}{4.5pt}
-  \begin{tabular}{L{4.2cm} L{11.9cm}}
+  \begin{tabular}{L{4.0cm} L{12.1cm}}
     \toprule
-    \textbf{Project Metric} & \textbf{Verified Value (as of 27 December 2026)} \\
+    \textbf{Project Metric} & \textbf{Verified Value (as of 29 December 2026)} \\
     \midrule
     Research team & \texttt{tducn}, Tony, and Ân \\
-    Research phase status & \texttt{D1}--\texttt{D2} complete (1st pass); \texttt{D3.1}--\texttt{D3.4} primary tables verified (remaining D3 checks open); \texttt{D4} arXiv audit complete (\textbf{Gate D4.5 human sign-off open}); \texttt{D5} not started \\
-    Verified evidence ledger & \textbf{63 rows} (\texttt{P01-C1}--\texttt{P52-C1}) in \repo{notes/evidence.csv} + \textbf{25+3 local rows} (\texttt{E01}--\texttt{E25}, \texttt{N01}--\texttt{N03}) in \repo{tasks/task2612*} \\
-    Search log coverage & \texttt{OR1}--\texttt{OR3}, \texttt{SD1}--\texttt{SD7}, \texttt{SC1}--\texttt{SC4}, \texttt{S1}--\texttt{S27} (2 inaccessible OpenReview PDFs logged as \texttt{O1}--\texttt{O2}) \\
-    Independent audit & Automated 3-agent EGM Goldfish adversarial review completed \& resolved; human 2nd-reader sign-off open in \repo{.tmb/DELEGATES.md} \\
+    Research phase status & \texttt{D1}--\texttt{D2} complete (1st pass); \texttt{D3.1}--\texttt{D3.4} primary tables verified (remaining D3 checks open); \texttt{D4} audit complete through \texttt{S30} (\repo{FINAL.md} holds \texttt{G1} in \texttt{D4}; \textbf{Gate D4.5 open}); \texttt{D5} not started \\
+    Verified evidence ledger & \textbf{81 rows} (\texttt{P01-C1}--\texttt{P70-C1}) in \repo{notes/evidence.csv} + \textbf{25+3 local rows} (\texttt{E01}--\texttt{E25}, \texttt{N01}--\texttt{N03}) in \repo{tasks/task2612*} \\
+    Search log coverage & \texttt{OR1}--\texttt{OR3}, \texttt{SD1}--\texttt{SD7}, \texttt{SC1}--\texttt{SC4}, \texttt{S1}--\texttt{S30} (3-wave OpenAlex 970$\to$97 IDs; \texttt{O1} cleared; \texttt{O2}/\texttt{O3} OpenReview-gated) \\
+    Independent audit & Automated 3-agent EGM Goldfish review + \repo{FINAL.md} adversarial audit; 5-item human \texttt{L4} package open in \repo{.tmb/DELEGATES.md} §3.1 \\
     Experiments executed & \textbf{0} (zero GPU/CPU model runs prior to formal \texttt{D5} approval) \\
     Parallel editions & English (\repo{latex/main.pdf}) and Vietnamese (\repo{latex/main_vi.pdf}) \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
 
   \vfill
   \begin{flushleft}
-    {\small\color{muted} Source of truth: \repo{topics/}, \repo{notes/evidence.csv}, \repo{logs/source-search-history.md}, and \repo{.tmb/}. Compiled with XeLaTeX. Regenerate whenever repository records advance.}
+    {\footnotesize\color{muted} Source of truth: \repo{topics/}, \repo{notes/evidence.csv}, \repo{logs/source-search-history.md}, and \repo{.tmb/}. Compiled with XeLaTeX. Regenerate whenever repository records advance.}
   \end{flushleft}
 \end{titlepage}
 
@@ -165,16 +170,21 @@
 % TABLE OF CONTENTS
 % ==============================================================================
 \pagenumbering{roman}
-{\setlength{\parskip}{1.2pt}\small\tableofcontents}
+{\setlength{\parskip}{0.4pt}\footnotesize\tableofcontents}
 \clearpage
 \pagenumbering{arabic}
 
 % ==============================================================================
-% CHAPTER 1: PROJECT SNAPSHOT, GOVERNANCE & NOTATION
+% CHAPTER 1: PROJECT SNAPSHOT, SCOPING QUESTION & GOVERNANCE
 % ==============================================================================
-\chapter[Project Snapshot, Governance \& Notation]{Project Snapshot, Governance Tiers \& Notation}
+\chapter[Overview, Scoping Question \& Governance]{Project Overview, Scoping Question \& Governance Tiers}
 
-This report examines a single unifying scientific spine across the supervised single-image classification pipeline: \textbf{where do aggregate accuracy metrics hide class-specific, shift-specific, or resource-specific decision failures, and which lightweight, auditable rule reliably prevents them?}
+\begin{rqbox}[Overarching Scoping Question (Phases D1--D4 · No Single Topic Locked Yet)]
+\textbf{Broad Scoping Question:} \emph{Across the supervised single-image classification pipeline, at which decision points do aggregate metrics (\texttt{aggregate top-1 accuracy}) conceal worst-class, distribution-shift, or resource-constrained decision failures---and which lightweight, auditable rule reliably prevents them?}
+
+\smallskip
+\textbf{Document role:} This report synthesizes foundational mechanisms (\texttt{D1}--\texttt{D3}) and screens \texttt{Candidate Gaps} (\texttt{D4}) across \textbf{multiple independent open pathways}, where each candidate in Chapter~5 addresses its own distinct \texttt{Falsifiable Research Question}. Locking a single pathway and writing a linear single-RQ study occurs only upon entering Phase \texttt{D5} (\repo{proposal.md}, Section~\ref{sec:d5template_en}).
+\end{rqbox}
 
 \begin{figure}[h]
 \centering
@@ -191,8 +201,8 @@ This report examines a single unifying scientific spine across the supervised si
   \node[done] (d1) {\textbf{D1 · Scope}\\Protocol \& ledger\\\textit{Complete (1st pass)}};
   \node[done, right=of d1] (d2) {\textbf{D2 · Foundations}\\P01--P08 (119 pp.)\\\textit{Complete (1st pass)}};
   \node[part, right=of d2] (d3) {\textbf{D3 · Comparisons}\\D3.1--D3.4 verified\\\textit{Rest of D3 open}};
-  \node[part, right=of d3] (d4) {\textbf{D4 · Gap Audit}\\S1--S27 + EGM\\\textit{D4.5 human gate open}};
-  \node[open, right=of d4] (d5) {\textbf{D5 · Proposal}\\Locked protocol\\\textit{Not started (0 runs)}};
+  \node[part, right=of d3] (d4) {\textbf{D4 · Gap Audit}\\S1--S30 + EGM\\\textit{D4.5 human gate open}};
+  \node[open, right=of d4] (d5) {\textbf{D5 · Proposal}\\Single locked RQ\\\textit{Not started (0 runs)}};
 
   \draw[arr] (d1) -- (d2);
   \draw[arr] (d2) -- (d3);
@@ -200,46 +210,48 @@ This report examines a single unifying scientific spine across the supervised si
   \draw[arr] (d4) -- (d5);
 \end{tikzpicture}%
 }
-\caption{Five-phase research sequence defined in \repo{.tmb/PLAN.md} and verified state as of 27 December 2026.}
+\caption{Five-phase research sequence defined in \repo{.tmb/PLAN.md} and verified state as of 29 December 2026.}
 \end{figure}
 
 \section{Common Pipeline Spine and Three Governance Tiers}
 
-The four actionable research entry pathways derived in Chapters~5--6 map onto four distinct decision points of an image-classification system:
+The five candidate research pathways in Chapter~5 are not interchangeable variants of one topic; they answer five distinct research questions (\texttt{RQ-A} through \texttt{RQ-E}) at five different decision points along the same image-classification pipeline:
 
 \begin{figure}[h]
 \centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[
-  node distance=6mm and 7mm,
+  node distance=5mm and 4.5mm,
   stage/.style={rectangle, rounded corners=2mm, draw=secondary, fill=lightbg,
-                text width=3.4cm, align=center, font=\footnotesize, minimum height=1.45cm},
+                text width=2.95cm, align=center, font=\scriptsize, minimum height=1.55cm},
   arr/.style={-{Stealth[length=2.2mm]}, thick, color=primary}
 ]
-  \node[stage] (s1) {\textbf{Stage 1: Selection}\\Frozen backbone choice under scarce labels\\\textit{Pathway A (\texttt{G1} · Tier 1)}};
-  \node[stage, right=of s1] (s2) {\textbf{Stage 2: Safety}\\Selective abstention \& class-tail conformal sets\\\textit{Pathway B (\texttt{G6} · Tier 2)}};
-  \node[stage, right=of s2] (s3) {\textbf{Stage 3: Online Shift}\\Unlabeled Adapt-vs-Keep gating in VLM-TTA\\\textit{Pathway C (\texttt{G7} · Tier 2)}};
-  \node[stage, right=of s3] (s4) {\textbf{Stage 4: Compression}\\Constrained k-NN bank \& active verification\\\textit{Pathway D (\texttt{XG01} · Tier 3)}};
+  \node[stage] (s1) {\textbf{1. Selection}\\Frozen backbone choice under scarce labels\\\textit{Pathway A (\texttt{G1} · Tier 1)}};
+  \node[stage, right=of s1] (s2) {\textbf{2. Safety}\\Selective abstention \& tail conformal sets\\\textit{Pathway B (\texttt{G6} · Tier 2)}};
+  \node[stage, right=of s2] (s3) {\textbf{3. Online Shift}\\Unlabeled Adapt-vs-Keep in VLM-TTA\\\textit{Pathway C (\texttt{G7} · Tier 2)}};
+  \node[stage, right=of s3] (s4) {\textbf{4. Small-CNN Cache}\\Certified feature reuse \texttt{GuardNet} $\to$ \texttt{MainNet}\\\textit{Pathway E (\texttt{G9} · Tier 2)}};
+  \node[stage, right=of s4] (s5) {\textbf{5. k-NN Compress}\\Constrained k-NN bank \& active verify\\\textit{Pathway D (\texttt{XG01} · Tier 3)}};
 
   \draw[arr] (s1) -- (s2);
   \draw[arr] (s2) -- (s3);
   \draw[arr] (s3) -- (s4);
+  \draw[arr] (s4) -- (s5);
 \end{tikzpicture}%
 }
-\caption{How the four active research entry pathways connect along one shared image-classification pipeline.}
+\caption{Position of the five independent candidate pathways (\texttt{RQ-A}--\texttt{RQ-E}) along one shared image-classification pipeline.}
 \end{figure}
 
-Per \repo{.tmb/PLAN.md} (§1, §5, §7), candidates are partitioned into \textbf{three strictly separated governance tiers} so exploratory expansion never silently overrides approved project scope:
+Per \repo{.tmb/PLAN.md} (§1, §5, §7), all 16 screened candidates are partitioned into \textbf{three strictly separated governance tiers} so exploratory expansion never silently overrides approved project scope:
 \begin{itemize}
   \item \textbf{Tier 1 --- In-Scope Repository Core (\texttt{G1}--\texttt{G5}, historical seeds \texttt{H1}--\texttt{H2}):} Inside the currently approved \texttt{D1}--\texttt{D4} repository boundary; requires no \texttt{PLAN.md} §7 scope-expansion vote.
-  \item \textbf{Tier 2 --- Proposed 2025--2026 Frontier Expansion (\texttt{G6}--\texttt{G8}):} Strictly anchored in image processing and image classification (excluding object detection, segmentation, video, and non-vision tasks), but \textbf{blocked on explicit \texttt{PLAN.md} §7 sign-off} before entering \texttt{D5}.
+  \item \textbf{Tier 2 --- Proposed 2025--2026 Frontier Expansion (\texttt{G6}--\texttt{G9}):} Strictly anchored in image processing and image classification (excluding object detection, segmentation, video, and non-vision tasks), requiring explicit \textbf{\texttt{PLAN.md} §7 scope-expansion sign-off} before entering \texttt{D5}.
   \item \textbf{Tier 3 --- Local Dec 26 k-NN Compression Track (\texttt{XG01}--\texttt{XG05}):} Exploratory local work (\repo{tasks/task2612*}); \textbf{out-of-ledger and deferred} until missing experiment files (\texttt{runs.csv}, \texttt{X1\_X2.html}) are recovered, verified rows are promoted into \repo{notes/evidence.csv}, and unread OpenReview prior art (\texttt{O2}) is audited.
 \end{itemize}
 
 \begin{statusbox}[Uniform Pre-D5 Execution Gate \& Verification Honesty]
-Every pathway follows the exact same five-step governance sequence:
-\textbf{(1) Zero-GPU Checks \& Human 2nd Reader $\to$ (2) Select $\le 1$ Pathway (+ \texttt{PLAN.md} §7 Sign-Off if Tier 2/3) $\to$ (3) Lock \texttt{D5} Proposal (\texttt{proposal.md}) $\to$ (4) Pilot-0 Falsification Run $\to$ (5) Full Study or Stop.}
-Zero GPU or CPU model experiments have been executed. All \texttt{S21}--\texttt{S27} audits (\texttt{P16}--\texttt{P52}) are \textbf{single-reviewer screened} plus an automated 3-agent EGM Goldfish adversarial review (Chapter~7); independent human second-reader verification (\texttt{tducn}, Tony, or Ân) remains open in \repo{.tmb/DELEGATES.md}.
+All five pathways follow the exact same five-step governance sequence:
+\textbf{(1) Zero-GPU Checks \& Human 2nd Reader $\to$ (2) Select $\le 1$ Pathway (+ \texttt{PLAN.md} §7 Sign-Off if Tier 2/3) $\to$ (3) Lock \texttt{D5} Proposal (\texttt{proposal.md}) as a Single-RQ Study $\to$ (4) Pilot-0 Falsification Run $\to$ (5) Full Study or Stop.}
+Zero GPU or CPU model experiments have been executed. All \texttt{S21}--\texttt{S30} audits (\texttt{P16}--\texttt{P70}) are \textbf{single-reviewer screened}, supplemented by the \texttt{L1}--\texttt{L3} published-number check (\repo{PLAN1.md}, \repo{notes/verification-audit.md}), the \repo{FINAL.md} adversarial counterevidence audit (holding \texttt{G1} in \texttt{D4} post-\texttt{S30}), and an automated 3-agent EGM Goldfish review for \texttt{G1}/\texttt{G6}/\texttt{G7}/\texttt{XG01} (Chapter~7); the focused 5-item human \texttt{L4} second-reader package (\texttt{tducn}, Tony, or Ân) remains open in \repo{.tmb/DELEGATES.md} §3.1.
 \end{statusbox}
 
 \section{Notation, Epistemic Provenance Tags, and Acronym Glossary}
@@ -255,14 +267,14 @@ To ensure zero ambiguity across English and Vietnamese editions, Table~\ref{tab:
 \textbf{[Reported]} & Value or claim printed by paper authors in an inspected primary source, traced to page/table/figure. \\
 \textbf{[Recalculated]} & Value independently recomputed from printed counts or public CSVs (e.g., \texttt{102/2,007 = 5.082\%}; \texttt{vibes-ties.csv}). \\
 \textbf{[Audited]} & Direct verification of full-text PDFs, publisher records, repository git trees, or source code (\texttt{SubpopBench}, \texttt{vibes-fsl}). \\
-\textbf{[Open/Unverified]} & Inaccessible full text (\texttt{O1}, \texttt{O2}), unmeasured variable, pending proceedings pagination, or pending human second-reader sign-off. \\
+\textbf{[Open/Unverified]} & Inaccessible full text (\texttt{O2}), unmeasured variable, pending proceedings pagination, or pending human second-reader sign-off. \\
 \midrule
 \textbf{VLM / SSL / OOD} & Vision-Language Model (\texttt{CLIP}: softmax contrastive; \texttt{SigLIP}: pairwise sigmoid contrastive) / Self-Supervised Learning (\texttt{DINOv2}) / Out-of-Distribution. \\
 \textbf{WGA / ECE / pp} & Worst-Group Accuracy ($\uparrow$) / Expected Calibration Error ($\downarrow$, lower is better) / percentage points. \\
 \textbf{TTA / CP / APS} & Test-Time Adaptation / Conformal Prediction / Adaptive Prediction Sets (\textbf{RAPS}: Regularized APS; \textbf{Mondrian CP}: disjoint group/class-conditional CP). \\
 \textbf{LOO-CV} & Leave-One-Out Cross-Validation. \\
 \midrule
-$m_{\text{val}}$ vs $m_{\text{cal}}$ & Labelled validation images per class in Pathway~A (\texttt{G1}) vs labelled target calibration images per class in Pathway~B (\texttt{G6}). \\
+$m_{\text{val}}$ vs $m_{\text{cal}}$ vs $n_{\text{test}}$ & Validation images per class in Pathway~A (\texttt{G1}) vs target calibration images per class in Pathway~B (\texttt{G6}) vs test images per class (governs evaluation precision, e.g., $\sim$35 test imgs/class floor in \texttt{PCC} \texttt{P31-C1}). \\
 $N_{\text{resamp}},\, K,\, \alpha,\, \delta$ & Number of stratified validation resamples (distinct from recall $R_c$ and \texttt{ImageNet-R}); class count $K$; miscoverage or Type~I risk $\alpha$; prespecified practical threshold $\delta$ (pp). \\
 $R_c(f),\, \widehat{R}_c(f)$ & Test and validation per-class recall of classifier $f$ on true class $c$. \\
 $D(f),\, \tau,\, q,\, B$ & Pathway~D: max net recall drop $D(f) = \max_c [R_c(f_0) - R_c(f)]$ vs baseline $f_0$; allowed drop $\tau$ (pp); unique label budget $q$; serialized byte cap $B$. \\
@@ -272,6 +284,7 @@ $A_G,\, S_G,\, M_G,\, \Delta S$ & Pathway~D: opportunity indicator $A_G \in \{0,
 \end{longtable}
 \endgroup
 
+\clearpage
 \section{Repository Ownership Map}
 
 \begingroup\footnotesize\setlength{\tabcolsep}{4.5pt}
@@ -280,15 +293,18 @@ $A_G,\, S_G,\, M_G,\, \Delta S$ & Pathway~D: opportunity indicator $A_G \in \{0,
 \textbf{Path (from repository root)} & \textbf{Role and Source-of-Truth Scope} \\
 \midrule
 \endhead
-\repo{README.md}, \repo{AGENTS.md} & Entry guide, Git/PR instructions, and workspace terminology/reading rules. \\
+\repo{README.md}, \repo{FINAL.md}, \repo{AGENTS.md} & Entry guide, authoritative pre-\texttt{D4.5} adversarial handoff (\texttt{S30}), and workspace terminology/reading rules. \\
+\repo{D5_reason.md}, \repo{READING.md} & Original \texttt{S29} rationale (\texttt{Rule E} \& \texttt{TAO.md} mapping) and full 53-file guided reading handbook. \\
 \repo{.tmb/PLAN.md}, \repo{.tmb/ROADMAP.md} & Approved research scope/gates (\texttt{Deviations} logged) and evidence-linked state checklist. \\
-\repo{.tmb/DELEGATES.md}, \repo{.tmb/LAYOUT.md} & Team handoff claim table (\texttt{C1}--\texttt{C5}, \texttt{R1}--\texttt{R6}), Decision Card templates, and artifact ownership map. \\
-\repo{topics/01_image_processing_and_recognition/} & Historical synthesis (\texttt{review.md}), \texttt{P01}--\texttt{P02} (\texttt{origins.md}), and \texttt{P03}/\texttt{P04b}/\texttt{P04} (\texttt{digits.md}). \\
+\repo{.tmb/DELEGATES.md}, \repo{.tmb/LAYOUT.md} & Team handoff claim table (\texttt{C1}--\texttt{C5}, \texttt{R1}--\texttt{R6}, \texttt{L4} package §3.1), Decision Card templates, and artifact ownership map. \\
+\repo{topics/01_image_processing_and_recognition/} & Historical synthesis (\texttt{review.md}), \texttt{P01}--\texttt{P02} (\texttt{origins.md}), and \texttt{P04b}/\texttt{P04}/\texttt{P03} (\texttt{digits.md}). \\
 \repo{topics/02_datasets_and_evaluation/datasets.md} & Evaluation protocol comparisons across USPS, MNIST, Bag of Keypoints, and ImageNet (\texttt{P05}--\texttt{P08}). \\
-\repo{topics/03_model_selection_and_research_gaps/} & Post-\texttt{S27} \texttt{research-pathways.md}, \texttt{gap-synthesis.md}, \texttt{gaps.md}, and \texttt{vibes-ties.csv}. \\
-\repo{notes/review-protocol.md}, \repo{notes/evidence.csv} & Scope rules, 9-paper D1--D2 reading ledger, and \textbf{63 verified evidence rows} (\texttt{P01-C1}--\texttt{P52-C1}). \\
-\repo{logs/source-search-history.md} & Consolidated retrieval log (\texttt{OR1}--\texttt{OR3}, \texttt{SD1}--\texttt{SD7}, \texttt{SC1}--\texttt{SC4}, \texttt{S1}--\texttt{S27}, plus \texttt{O1}--\texttt{O2}). \\
+\repo{topics/03_model_selection_and_research_gaps/} & Synthesis files \texttt{research-pathways.md}, \texttt{gap-synthesis.md}, \texttt{gaps.md}, and \texttt{vibes-ties.csv}. \\
+\repo{notes/review-protocol.md}, \repo{notes/evidence.csv} & Scope rules, 9-paper D1--D2 reading ledger, and \textbf{81 verified evidence rows} (\texttt{P01-C1}--\texttt{P70-C1}). \\
+\repo{PLAN1.md}, \repo{notes/verification-audit.md} & 4-tier \texttt{L1}--\texttt{L4} novelty verification ladder and published-number audit (353 tokens, 0 fabricated; \texttt{S30} updated). \\
+\repo{logs/source-search-history.md} & Consolidated retrieval log (\texttt{OR1}--\texttt{OR3}, \texttt{SD1}--\texttt{SD7}, \texttt{SC1}--\texttt{SC4}, \texttt{S1}--\texttt{S30}, plus \texttt{O2}/\texttt{O3}). \\
 \repo{latex/main.tex}, \repo{latex/main_vi.tex} & Parallel English (\texttt{main.pdf}) and Vietnamese (\texttt{main\_vi.pdf}) master reports. \\
+\repo{latex/research_gap_report_en.tex}, \repo{_vi.tex} & Publication-grade academic Research Gap reports with 72 BibTeX entries (\repo{latex/references.bib}). \\
 \repo{tasks/} (gitignored) & Local dated personal snapshots (\texttt{task2512/}, \texttt{task2612*}) excluded from shared commits. \\
 \bottomrule
 \caption{Repository structure and single-source-of-truth boundaries.}
@@ -299,6 +315,10 @@ $A_G,\, S_G,\, M_G,\, \Delta S$ & Pathway~D: opportunity indicator $A_G \in \{0,
 % CHAPTER 2: D1 — REVIEW RULES & METHODOLOGY
 % ==============================================================================
 \chapter[Review Rules \& Methodology (Phase D1)]{Review Rules, Evidence Framework \& Methodology (Phase D1)}
+
+\begin{guidebox}[Guiding Question for Chapter 2 (Phase D1 · Scope \& Evidence Control)]
+\emph{How is a valid \texttt{prediction unit} defined to prevent \texttt{data leakage} and metric conflation, and what criteria distinguish a true \texttt{research gap} from an incidental omission in a single paper?}
+\end{guidebox}
 
 Source records: \repo{notes/review-protocol.md}, \repo{.tmb/PLAN.md} (§2), and \repo{tasks/task2612_3/nguon-phuong-phap.md}.
 
@@ -330,7 +350,7 @@ Multiple binary decisions scored by ROC/AUC & Report separately & AUC is not com
 
 \section{Evidence-Gap Methodology (AHRQ/Robinson, Mapping, and Snowballing)}
 
-Following Robinson, Saldanha \& McKoy (AHRQ 2011), a \textbf{research gap} is a specific question where existing evidence is insufficient or inadequate to reach a defensible conclusion, whereas a \textbf{research need} arises when that gap impedes a concrete decision-maker. Every candidate gap in Chapter~5 is diagnosed across four AHRQ deficiency types:
+Following Robinson, Saldanha \& McKoy (AHRQ 2011), a \textbf{research gap} exists only \emph{for a given question}: it is the specific question where existing evidence is insufficient or inadequate to reach a defensible conclusion, whereas a \textbf{research need} arises when that gap impedes a concrete decision-maker. Every candidate pathway in Chapter~5 is diagnosed across four AHRQ deficiency types:
 \begin{enumerate}
   \item \textbf{Insufficient or imprecise information:} tiny per-class sample counts or wide uncertainty intervals (e.g., $m_{\text{val}} \in \{2,4\}$ in \texttt{G1}; only 2 lighter pairs at 5~pp in \texttt{XG01}).
   \item \textbf{Biased information:} test-calibrated rejection thresholds (\texttt{P03-C3}), uncalibrated active-sampling means (\texttt{E05}), or fitting calibration/abstention on the same target labels.
@@ -345,20 +365,49 @@ Literature screening combines mechanism-led systematic mapping (Petersen et al. 
 % ==============================================================================
 \chapter[Historical Foundations \& Datasets (Phase D2)]{Historical Foundations, Datasets \& Evaluation Limits (Phase D2)}
 
+\begin{guidebox}[Guiding Question for Chapter 3 (Phase D2 · Pipeline Context, Separate from Gaps)]
+\emph{Across the historical progression from physical scanning to digit and natural-image benchmarks, how is image information transformed, where do class \texttt{labels} enter, how are features formed, and which evaluation pitfalls arise?}
+
+\smallskip
+\textbf{Boundary note:} Chapter~3 provides historical pipeline context. It does \textbf{not} by itself prove any candidate gap in Chapter~5, and \texttt{P01}--\texttt{P08} are not forced into \texttt{G1}/\texttt{G6}/\texttt{G7}/\texttt{XG01}.
+\end{guidebox}
+
 Source records: \repo{topics/01_image_processing_and_recognition/} and \repo{topics/02_datasets_and_evaluation/datasets.md}.
 
-\section{Topic 1: From Physical Digitization to Backpropagation (\texttt{P01}--\texttt{P04})}
+\section{Topic 1: Mechanism Chain \texttt{P01} $\to$ \texttt{P02} $\to$ \texttt{P04b/P04} $\to$ \texttt{P03}}
 
-The core question across Topic~1 is \textbf{where class labels enter the image pipeline} and what information is discarded at each transition:
+Read Topic~1 in strict chronological and mechanistic order (\textbf{1957 $\to$ 1959 $\to$ 1979/1980 $\to$ 1989}), where each milestone directly answers one concise question about image representation, label entry, and feature learning:
 
+\begin{table}[h]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{L{2.4cm} L{3.5cm} Y L{4.0cm}}
+\toprule
+\textbf{Milestone (Year)} & \textbf{Question answered by paper} & \textbf{Mechanism \& verified evidence} & \textbf{Limit to retain} \\
+\midrule
+\textbf{\texttt{P01}} Kirsch et al. (1957, 9 pp.) & How does a physical image become digital bits and local operations? & Rotating-drum scanner yields $176\times 176 = 30{,}976$ binary bits ($704$ words = \textbf{46.9\%} of SEAC RAM); area/region counting, centering, $3\times 3$ boundary extraction. Radiating shape (obj.~3) and closed loop (obj.~8) both compress to scalar area \textbf{142} (\texttt{P01-C2}). & No class labels and no labelled train/test classification experiment. \\
+\textbf{\texttt{P02}} Bledsoe \& Browning (1959, 8 pp.) & Where do class \texttt{labels} enter machine learning prior to CNNs? & $150$ binary sensors form $75$ random disjoint pairs indexing 36-bit class words during \textit{teaching}; test scoring sums bits per class (hand-designed representation). At $10{,}800$ bits, $n=1\to 2$ reverses from \textbf{$-2.11$~pp} (separate) to \textbf{$+21.21$~pp} (joint) (\texttt{P02-C1/C2}). & \texttt{writer-disjoint split} \texttt{[Open/Unverified]}; 94.32\% headline uses a 677-word dictionary (excluded from isolated comparisons). \\
+\textbf{\texttt{P04b}/\texttt{P04}} Fukushima (1979 / 1980, 3+10 pp.) & How can a network self-learn position-tolerant local feature detectors? & \textit{Neocognitron} alternates S layers (shared local detectors) and C layers (shift-tolerant pooling with inhibition/saturation, not pure \texttt{max}). Trained via \texttt{unsupervised self-organization} without \texttt{backpropagation} or class-label targets. & $5$ base $16\times 16$ patterns $\times 20 = 100$ presentations; overlapping figures across 1979/1980; no independent test denominator. \\
+\textbf{\texttt{P03}} LeCun et al. (1989, 11 pp.) & What happens when labels + \texttt{backpropagation} train shared local weights? & Shared weights cut $64{,}660$ connections to \textbf{9,760 free parameters} ($-84.91\%$) on 9,298 USPS digits ($7{,}291$ train / $2{,}007$ test). Recalculated test error \texttt{102/2,007} = \textbf{5.082\%} (5.0\% printed, \texttt{P03-C1}); near 1\% \texttt{conditional error} rejects \textbf{12.1\%} (CNN) vs \textbf{19.4\%} (FC) (\texttt{P03-C3}). & Pre-segmented crops; FC 8.1\% alters multiple variables; writer split unverified; \texttt{abstention} threshold calibrated on test data (\texttt{data leakage}). \\
+\bottomrule
+\end{tabularx}
+\caption{Concise four-question mechanism chain for Topic~1 (\texttt{P01 $\to$ P02 $\to$ P04b/P04 $\to$ P03}), verified from \repo{origins.md} and \repo{digits.md}.}
+\end{table}
+
+\clearpage
+\textbf{Additional verified details (\texttt{[Reported]/[Recalculated]/[Audited]}):}
 \begin{itemize}
-  \item \textbf{\texttt{P01} --- Kirsch et al. (EJCC 1957, pp.~221--229, 9-p NIST PDF):} Connected a rotating-drum scanner to SEAC (Nov 1956). Sampling a 44~mm image at 0.25~mm yielded $176\times 176 = 30{,}976$ binary bits ($704$ words of 44 bits = \textbf{46.9\%} of SEAC's 1,500-word RAM) [\texttt{P01-C1}, Reported]. \textbf{Information-loss counterexample (\texttt{P01-C2}, Fig.~5):} a radiating shape (object~3) and a closed loop (object~8) compress to the identical area scalar \textbf{142}; downstream classifiers given only that scalar cannot separate them.
-  \item \textbf{\texttt{P02} --- Bledsoe \& Browning (EJCC 1959, pp.~225--232, 8-p scan):} Labels enter at teaching via $10\times 15 = 150$ binary sensors grouped into 75 random disjoint pairs indexing 36-bit class lookup tables. \textbf{Pooling reversal (\texttt{P02-C1/C2}, p.~228):} at identical theoretical capacity ($2^n(150/n)\times 36 = 10{,}800$ bits), changing from $n=1$ to $n=2$ drops recognition \textbf{$-2.11$~pp} ($56.12\% \to 54.01\%$) across five separately trained alphabets, yet raises it \textbf{$+21.21$~pp} ($46.42\% \to 67.63\%$) when pooled jointly (writer separation \textbf{[Open/Unverified]}). Headline 94.32\% (\texttt{P02-C3}) uses a 677-word dictionary and is excluded from isolated-character comparisons.
-  \item \textbf{\texttt{P04b}/\texttt{P04} --- Fukushima (IJCAI 1979, 3 pp.; \textit{Biol. Cybern.} 1980, 10 pp.):} Introduced the \textit{Neocognitron} with alternating S (shared local pattern) and C (position-tolerant pooling with inhibition/saturation) layers trained via unsupervised self-organization (5 base $16\times 16$ patterns $\times$ 20 presentations = 100 presentations). Figures overlap between 1979 and 1980 with no independent test denominator.
-  \item \textbf{\texttt{P03} --- LeCun et al. (\textit{Neural Comput.} 1(4), 1989, pp.~541--551, 11-p scan):} Applied supervised backpropagation with shared local weights to 9,298 pre-segmented $16\times 16$ USPS postal digits (7,291 train / 2,007 test; writer split unverified). Weight sharing cuts 64,660 connections to \textbf{9,760 free parameters} ($-84.91\%$). \textbf{[Recalculated]} Test errors \texttt{102/2,007} = \textbf{5.082\%} vs 5.0\% printed (\texttt{P03-C1}); FC baseline 8.1\% also changes depth/connectivity (\texttt{P03-C2}). \textbf{Abstention anchor (\texttt{P03-C3}):} near 1\% accepted error, CNN rejects \textbf{12.1\%} (87.9\% coverage) vs FC \textbf{19.4\%} (80.6\% coverage), \textbf{[Audited] but the rejection threshold was calibrated directly on the test set}.
+  \item \textbf{\texttt{P01} (Kirsch et al., EJCC 1957, pp.~221--229):} Connected scanner to SEAC (Nov 1956), sampling a 44~mm image at 0.25~mm spacing; region counting required 4$\times$ horizontal compression due to 1,500-word RAM, illustrating how scalar aggregation (area 142) permanently erases shape distinctions.
+  \item \textbf{\texttt{P02} (Bledsoe \& Browning, EJCC 1959, pp.~225--232):} Supervised learning predates CNN backpropagation by 30 years via lookup tables over sensor-pair states (\texttt{00/01/10/11}); at matched theoretical capacity $2^n(150/n)\times 36 = 10{,}800$ bits, changing $n=1 \to 2$ drops separate-alphabet accuracy ($56.12\% \to 54.01\%$) yet lifts jointly pooled accuracy ($46.42\% \to 67.63\%$), highlighting saturation and pooling interactions.
+  \item \textbf{\texttt{P04b}/\texttt{P04} (Fukushima, IJCAI 1979 \& \textit{Biol. Cybern.} 1980):} Addressed shifted strokes via S/C hierarchies and representative-cell updates across each S plane, yet supervised classification still required a separate output-to-label mapping evaluated on held-out data (\texttt{P03} p.~544 explicitly cites Fukushima for relative-position preservation).
+  \item \textbf{\texttt{P03} (LeCun et al., \textit{Neural Comput.} 1(4), 1989, pp.~541--551):} Closed the loop with supervised backpropagation over shared local weights while anchoring the historical \texttt{automatic coverage} (87.9\% CNN vs 80.6\% FC) vs.\ \texttt{conditional error} ($\sim$1\%) trade-off and exposing test-calibrated threshold leakage.
 \end{itemize}
 
 \section{Topic 2: Datasets, Splits, and Evaluation Limits (\texttt{P05}--\texttt{P08})}
+
+\textit{Guiding question for Section~3.2:} Moving from asymptotic theory and isolated digits to large natural-image benchmarks, how do preprocessing, split hygiene, and aggregate metrics distort model comparisons?
 
 \begingroup\footnotesize\setlength{\tabcolsep}{4.5pt}
 \begin{longtable}{L{2.5cm} L{3.9cm} L{3.8cm} L{5.0cm}}
@@ -379,6 +428,10 @@ The core question across Topic~1 is \textbf{where class labels enter the image p
 % CHAPTER 4: D3 MODEL COMPARISONS & MODERN FAILURE MODES
 % ==============================================================================
 \chapter[Model Comparisons \& Failure Modes (Phase D3)]{Verified Model Comparisons \& 2024--2026 Failure Modes (Phase D3)}
+
+\begin{guidebox}[Guiding Question for Chapter 4 (Phase D3 · Comparison Confounds \& VLM Limits)]
+\emph{Why do rankings across representations, decision rules, and architectures reverse with sample size, \texttt{training recipe}, or proxy evaluators---and why does parameter scaling in 2024--2026 \texttt{VLMs} still leave \texttt{worst-group}, \texttt{OOD}, and spurious-shortcut failures unresolved?}
+\end{guidebox}
 
 \section{Verified Primary Tables \texttt{D3.1}--\texttt{D3.4} (\texttt{S27} Audit)}
 
@@ -406,20 +459,35 @@ Full-PDF screening in \texttt{S25} verified that scale alone has \textbf{not} el
 \begin{itemize}
   \item \textbf{Scaling fails on worst-group bias (\texttt{P21-C1}, Sarridis et al., ACM MM 2026, \texttt{arXiv:2607.28211}):} Across 194 zero-shot VLMs (16 families, 24 pretraining datasets), parameter count correlates with ImageNet ($\rho=+0.68^{***}$) and CelebA WGA ($\rho=+0.48^{***}$), but shows \textbf{no significant correlation with UrbanCars WGA} ($\rho=+0.05$ n.s.; isolated ViT scaling lowers UrbanCars WGA $-4.22\%$). By contrast, pretraining data curation at matched $\sim$2B scale lifts UrbanCars WGA by \textbf{$+24.6$~pp} (\texttt{DFNDR-2B} $78.7\pm 5.0\%$ vs \texttt{CommonCrawl-2.5B} $54.1\pm 18.7\%$).
   \item \textbf{Novel corruptions (\texttt{P22-C1}, LAION-C, ICML 2025, PMLR v267):} Across 48,000 samples and 6 novel distortions, \texttt{GPT-4o} (54.1\%) and \texttt{Gemini 1.5 Pro} (50.2\%) trail \texttt{EVA-G-P14-560} (67.5\%), \texttt{ViT-L-CLIP} (57.8\%), and best human accuracy (55.2\%), while \texttt{RN50} drops to 19.9\%.
-  \item \textbf{Spurious shortcuts (\texttt{P23-C1}, SpuriVerse, NeurIPS 2025 D\&B, \texttt{arXiv:2506.18322}):} All 15 tested LVLMs score \textbf{below the 40.70\% random-guess baseline} on realistic spurious anchors (62.10\%--84.68\% failure; \texttt{GPT-4o} 15.32\% anchor vs 82.74\% non-spurious). Synthetic spurious fine-tuning lifts anchors to 78.4--80.0\% at a severe non-spurious accuracy cost (\texttt{Llama-3.2-11B} $73.44\% \to 56.80\%$).
+  \item \textbf{Spurious shortcuts (\texttt{P23-C1}, SpuriVerse, NeurIPS 2025 D\&B, \texttt{arXiv:2506.18322}):} All 15 tested LVLMs score \textbf{below the 40.70\% random-guess baseline} on realistic spurious anchors (62.10\%--84.68\% \texttt{[Recalculated]} failure complements from Table~2 acc.; \texttt{GPT-4o} 15.32\% anchor vs 82.74\% non-spurious). Synthetic spurious fine-tuning lifts anchors to 78.40--80.00\% at a severe non-spurious accuracy cost (\texttt{Llama-3.2-11B} $73.44\% \to 56.80\%$).
   \item \textbf{Fine-grained visual blindness \& 2026 fusion (\texttt{P24-C1}--\texttt{P26-C1}):} \texttt{MMVP} (CVPR 2024) exposes CLIP-blind pairs (19.3\%--39.3\% MMVP-VLM despite 75.5\%--84.4\% IN-1k ZS), while two NeurIPS 2026 papers already exploit DINOv2+CLIP fusion for OOD corruptions (\texttt{CDIM}, \texttt{P25-C1}: IN-C 34.6\% vs TENT 23.5\% + ECE drop) and WGA ($A^2$, \texttt{P26-C1}: Waterbirds 94.4\% vs 92.8\%).
 \end{itemize}
 
 % ==============================================================================
-% CHAPTER 5: COMPLETE RESEARCH GAP AUDIT (TIERS 1, 2, AND 3)
+% CHAPTER 5: FOUR CANDIDATE PATHWAYS (EACH = 1 FALSIFIABLE RQ)
 % ==============================================================================
-\chapter[Complete Research Gap Audit (Phase D4)]{Complete Research Gap Audit Across All 15 Candidates (Phase D4)}
+\chapter[Five Candidate Pathways (1 RQ Each)]{Five Candidate Pathways: RQ $\to$ Prior Work $\to$ Gap $\to$ Pilot-0 (Phase D4)}
 
-Source records: \repo{topics/03_model_selection_and_research_gaps/research-pathways.md}, \repo{gap-synthesis.md}, \repo{gaps.md}, \repo{vibes-ties.csv}, and \repo{tasks/task2612*}.
+Rather than dumping counterevidence across unrelated branches before stating the question, Chapter~5 organizes all \textbf{five independent candidate pathways} (\texttt{G1}, \texttt{G6}, \texttt{G7}, \texttt{XG01}, and \texttt{G9}) into self-contained blocks. \textbf{All five remain open candidates (none is locked yet)}, and each follows the same four-step sequence: \textbf{(1)~Falsifiable Research Question $\to$ (2)~What Prior Work Already Answers $\to$ (3)~Remaining Research Gap $\to$ (4)~Pilot-0 \& Kill-Gate} (executable only after \texttt{D5} approval).
 
-\section{Tier 1 Audit: VIBES Tie Reanalysis (\texttt{P15-C1/C2}) and \texttt{S21}--\texttt{S27} Checks}
+Source records: \repo{topics/03_model_selection_and_research_gaps/research-pathways.md}, \repo{gap-synthesis.md}, \repo{gaps.md}, \repo{vibes-ties.csv}, \repo{logs/source-search-history.md} (\texttt{S1}--\texttt{S29}), and \repo{tasks/task2612*}.
 
-Recomputing all 8 public VIBES CSVs at pinned commit \texttt{6e350f0} (\textbf{24 groups, 1,322 models/group}, unrounded \texttt{score\_val\_1}) reveals \textbf{12/24 groups with exact top validation ties} (and 12/24 untied). Direct code inspection of \repo{extract_all_backbone_performance.py} (\texttt{P15-C2}) confirms \textbf{0 per-image predictions are stored} (full 1,322-model re-extraction requires $>1$~TB), so per-class recall cannot be computed from public VIBES files alone.
+% ------------------------------------------------------------------------------
+% PATHWAY A: G1
+% ------------------------------------------------------------------------------
+\section{Pathway A (\texttt{G1} · Tier 1 In-Scope \#1): Worst-Class Recall \& Validation Ties in Backbone Selection}
+
+\begin{rqbox}[Falsifiable RQ-A (Model Selection Stage · Scarce \texttt{m\_val} · Held in \texttt{D4} Post-\texttt{S30})]
+\emph{On non-saturated multiclass benchmarks ($K \le 100$) under scarce per-class validation data ($m_{\text{val}} \in \{2,4,8\}$), how much paired out-of-sample \texttt{worst-class recall} gain (pp) does selecting a \texttt{frozen pretrained vision backbone} by discrete max worst-class recall with mean-recall tie-breaking (\texttt{Rule B}) yield after head refit over max mean recall (\texttt{Rule A}), uniform tie-breaking (\texttt{Rule C}), tail-quantile recall (\texttt{Rule D}), continuous worst-class validation loss over the full pool (\texttt{Rule E}) or inside ties (\texttt{Rule E$_S$}), and compute-bounded CV (\texttt{5/10-Fold Stratified CV} or Ridge Hat-matrix LOO)?}
+\end{rqbox}
+
+\subsection{What Prior Work Already Answers for \texttt{RQ-A}}
+\begin{itemize}
+  \item \textbf{Aggregate-vs-per-class trade-off:} \texttt{Csurka et al. 2004} (\texttt{P06-C1}) showed overall error falling $28\% \to 15\%$ (and column-min recall rising $44\% \to 55\%$) while a specific class (\texttt{phone}) still fell $70\% \to 55\%$. \texttt{Yang et al. 2023} (\texttt{P13-C1}, PMLR v202 Table~5 p.~7 \& Table~12 p.~21) showed validation worst-class accuracy narrows the worst-group gap without group labels on large validation sets ($-1.8$ vs.\ $-2.7$~pp balanced accuracy, i.e., $+0.9$~pp, and vs.\ $-15.0$~pp overall accuracy), and \texttt{MARLA} (\texttt{P19-C1}, NeurIPS 2026) adopts this criterion for single-backbone HPO.
+  \item \textbf{Few-shot validation variance \& skewed-val noise:} \texttt{Shimabucoro et al.} (\texttt{P14-C1}, TMLR 11/2024 Table~5 p.~10) showed high Hold-Out variance vs LOO-CV and Oracle (CIFAR-FS: $71.65\%$ vs $73.29\%$ vs $80.11\%$), while \texttt{Deng et al.} (\texttt{P50-C1}, \texttt{arXiv:2610.06846v2} Dec 2026) select per-head $L_2$ by worst-class accuracy tie-broken by overall accuracy and document skewed-validation noise when auditing frozen-backbone head reuse (GroupDRO drops $85.7\% \to 45.5\%$ WGA under a raw retrained head).
+  \item \textbf{Independent VIBES tie recomputation (\texttt{P15-C1/C2}):} Recomputing all 8 public VIBES CSVs at pinned commit \texttt{6e350f0} (\textbf{24 groups, 1,322 models/group}, unrounded \texttt{score\_val\_1}) confirms \textbf{12/24 groups have exact top validation ties} (Table~\ref{tab:vibes_main_en}), with tied-leader test-accuracy ranges up to \textbf{5.22~pp} (\texttt{cifar10\_10shots/nearest\_centroid}) and up to \textbf{80 tied models} (\texttt{flowers102\_10shots/logistic}).
+  \item \textbf{Counterevidence audit \texttt{S21}--\texttt{S30} (\texttt{[Audited]}):} \texttt{SubpopBench} (\texttt{P13-C2}: 0 tie mentions in 40 pp., implicit \texttt{.argmax}/sort) and \texttt{Shimabucoro} (\texttt{P14-C1}) omit ties; however, the \texttt{S30} pass (\repo{FINAL.md}, 3-wave OpenAlex 970$\to$97 IDs) uncovered \textbf{close partial precedents}: \texttt{P50 v2} selects per-head $L_2$ with a 2-step near-\texttt{Rule-B} criterion, \texttt{Zhang Boundary Mass} (\texttt{P59-C1}, 40 CIFAR-100 pairs, 4 frozen backbones), \texttt{Marchenko \& Somov} (\texttt{P60-C1}, isolates 3 prompt tie-breakers), \texttt{Liu}/\texttt{Nikolaou}/\texttt{ProME}/\texttt{CCDB}/\texttt{LaBonte} (\texttt{P61}--\texttt{P65}), plus exact bitmask DP on \texttt{ImageNet-X} (\texttt{P68-C1}: 99.9999\% all-4 $W=0$ at $m=4$ over 1,000 classes). Accordingly, \texttt{G1} is \textbf{held in \texttt{D4}} pending $K \le 100$ $A \ne B$ verification and \texttt{L4}.
+\end{itemize}
 
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{L{3.5cm} L{2.7cm} R{1.5cm} R{1.2cm} R{1.6cm} R{1.6cm} R{1.8cm}}
@@ -441,169 +509,285 @@ Recomputing all 8 public VIBES CSVs at pinned commit \texttt{6e350f0} (\textbf{2
 \texttt{gtsrb\_40shots} & \texttt{logistic} & 95.76 & \textbf{2} & 91.44 & 91.48 & 0.04 \\
 \textit{12 untied groups} & \textit{various} & 74.65--100.00 & 1 & --- & --- & 0.00 \\
 \bottomrule
-\caption{All 12 tied groups (plus 12 untied groups) recomputed from \repo{topics/03_model_selection_and_research_gaps/vibes-ties.csv} (\texttt{P15-C1}). Ranges are descriptive only, not expected regret.}
+\caption{All 12 tied groups (plus 12 untied groups) recomputed from \repo{vibes-ties.csv} (\texttt{P15-C1}). Ranges are descriptive only, not expected regret.}\label{tab:vibes_main_en}
 \end{longtable}
 \endgroup
 
-\textbf{Key \texttt{S21}--\texttt{S27} counterevidence outcomes (\texttt{[Audited]}):}
+\subsection{Remaining Research Gap for \texttt{RQ-A} (Narrowed Post-\texttt{S30})}
+Prior work (including the \texttt{S30} partial precedents \texttt{P50 v2} and \texttt{P59}--\texttt{P67}) does not establish at $K \le 100$ post-refit how often $A \ne B$ occurs, separate discrete \texttt{tie-breaking} inside $S$ (\texttt{B$-$C}), or benchmark discrete worst-class recall against tail-quantile (\texttt{Rule D}), continuous worst-class loss (\texttt{Rule E$_S$}/\texttt{Rule E}), and feasible CV (\texttt{5/10-Fold CV}/Ridge Hat) across frozen backbone pools at $m_{\text{val}} \in \{2,4,8\}$ (at $m_{\text{val}}=1$, an analytic identity proves \texttt{Rule B == Rule A}, while on 1,000-class \texttt{ImageNet-X} \texttt{P68-C1} shows 99.9999\% $W=0$ collapse at $m_{\text{val}}=4$). Direct inspection of \repo{extract_all_backbone_performance.py} (\texttt{P15-C2}) confirms VIBES stores \textbf{0 per-image predictions} (re-extracting 1,322 models requires $>1$~TB). \emph{Key distinction:} \texttt{RQ-A} studies scarce $m_{\text{val}}$ for \emph{model selection}, distinct from small $n_{\text{test}}$ for \emph{measurement precision} (where \texttt{PCC} \texttt{P31-C1} already established a $\sim$35 test-image/class floor).
+
+\subsection{Pilot-0 Protocol \& Kill-Gate (Only After $K \le 100$ Check, \texttt{L4} Sign-Off \& D5 Lock)}
+\textit{Compute:} $\sim$2h 1-GPU feature cache $\to$ minutes on CPU.
+\begin{enumerate}
+  \item \textbf{Non-saturated benchmarks:} Primary \textbf{\texttt{CIFAR-100}} ($K=100$, 100 test imgs/class; avoids \texttt{CIFAR-10} 95\%+ ceiling); secondary unpooled \textbf{\texttt{FGVC-Aircraft}} or \textbf{\texttt{DTD}}. Exact + \texttt{phash} duplicate checks before fitting.
+  \item \textbf{Frozen pool \& fair standardization:} 8 public checkpoints (\texttt{convnext\_base}, \texttt{vit\_base\_patch16\_224}, \texttt{dinov2\_vitb14}, \texttt{dinov2\_vitl14}, \texttt{CLIP ViT-B/16}, \texttt{CLIP ViT-L/14}, \texttt{SigLIP ViT-B/16}, \texttt{resnet50}); apply $L_2$-norm + train-fold \texttt{StandardScaler} strictly inside each training fold before fixed $L_2$ logistic regression.
+  \item \textbf{Comparators \& retraining control:} 5 stratified 10-shot train splits $\times$ $N_{\text{resamp}}=200$ nested val resamples ($m_{\text{val}}\in\{1,2,4,8\}$), plus head refit on all $10+m_{\text{val}}$ labels and compute-bounded CV (\texttt{5/10-Fold Stratified CV} or closed-form Ridge Hat-matrix LOO instead of 35.2M naive logistic LOO fits). Compare \texttt{Rule A}, \texttt{Rule B}, \texttt{Rule C} (exact uniform expectation over $S$), \texttt{Rule D} (bottom-20\% classes), \texttt{Rule E$_S$} (continuous loss inside $S$), and \texttt{Rule E} (continuous $\max_c \widehat{\text{CE}}_c$/Brier over full pool). Assert \texttt{Rule B == Rule A} at $m_{\text{val}}=1$ before inspecting test scores; save full \texttt{per-image predictions} (including sum-of-squared probabilities for Brier).
+  \item \textbf{3-way statistical rule \& Kill-Gate:} Prespecify $\delta$ (e.g., 1.5~pp) before test access ($\text{LB}>\delta$ gain; $\text{UB}<\delta$ insufficient; crossing $\delta$ unresolved). \textbf{Kill-Gate:} Drop discrete \texttt{Rule B} if $A \ne B$ occurs too rarely to clear $\delta$, or if \texttt{Rule D}/\texttt{E}/\texttt{CV} eliminates tie noise and outperforms \texttt{Rule B} by $\ge \delta$.
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% PATHWAY B: G6
+% ------------------------------------------------------------------------------
+\section{Pathway B (\texttt{G6} · Tier 2 §7 Expansion \#1): Selective Abstention \& Class-Tail Conformal Safety}
+
+\begin{rqbox}[Falsifiable RQ-B (Selective Safety Stage · Shifted VLMs, \texttt{m\_cal} $\le$ 5)]
+\emph{For frozen or few-shot adapted \texttt{VLMs} (\texttt{CLIP}, \texttt{OpenCLIP}, \texttt{SigLIP}) under \texttt{distribution shift} and scarce target calibration ($m_{\text{cal}} \in \{0,1,2,5\}$ images/class), can geometry/density-aware \texttt{selective abstention} paired with text-embedding-regularized class-tail conformal calibration jointly raise \texttt{worst-class accepted coverage} (pp), enforce a minimum per-class acceptance floor ($\ge 50\%$), and bound abstention disparity without inflating mean set size?}
+\end{rqbox}
+
+\subsection{What Prior Work Already Answers for \texttt{RQ-B}}
 \begin{itemize}
-  \item \textbf{Tier 1 (\texttt{G1}--\texttt{G5}):} \texttt{Yang et al. 2023} + \texttt{SubpopBench} (\texttt{P13-C1/C2}: Table~5 $-1.8$ vs $-15.0$~pp vs oracle, 0 tie mentions, implicit \texttt{.argmax}/sort on large val sets), \texttt{Shimabucoro TMLR 11/2024} (\texttt{P14-C1}: Table~5 p.~10, 0 tie mentions), all 5 \texttt{S24} forward-citation leads (\texttt{P16}--\texttt{P20}: \texttt{LOVM}, \texttt{OOD-Chameleon}, \texttt{ACE}, \texttt{MARLA}, \texttt{ITM}), and \texttt{S27-14} arXiv API queries yielded \textbf{0 direct overlaps} on \texttt{G1}. Meanwhile, \texttt{Deng et al.} (Oct 2026, \texttt{P50-C1}) independently reports worst-class L2 selection noise on skewed validation sets while auditing frozen-backbone head reuse (GroupDRO $85.7\% \to 45.5\%$ WGA under raw retrained head). Two landmark 2025 TMLR benchmarks (\texttt{Naganuma} \texttt{P51-C1}, \texttt{Roschewitz} \texttt{P52-C1}) confirm \texttt{G3} (shift calibration) stays \textbf{Deferred}, while \texttt{P48-C1} (ICLR'25 pruning) and \texttt{P49-C1} (\texttt{RCAP}) keep \texttt{G4} as a narrowed backup.
-  \item \textbf{Tier 2 (\texttt{G6}--\texttt{G8}):} In \texttt{S27}, both \texttt{G6} arXiv counterevidence leads were audited in full PDF: \texttt{SCRC} (\texttt{P44-C1}, \texttt{arXiv:2512.12844v2}, 25 pp.; IID ResNet-34 marginal selective CRC only) and \texttt{Kandinsky CP} (\texttt{P45-C1}, \texttt{arXiv:2502.17264}, 28 pp.; theoretical $(X,Y)$ quantile regression assuming i.i.d.\ or known density ratio with $O(|\mathcal{Y}| T_{\text{qr}})$ test-time QR) contain \textbf{0} mentions of CLIP, SigLIP, VLM, worst-class, or disparity (retained as narrowing/baseline boundaries alongside \texttt{CALCoDe} \texttt{P30-C1} and \texttt{PCC} \texttt{P31-C1}). For \texttt{G7}, NeurIPS 2025 \texttt{CLIPTTA} (\texttt{P46-C1}, \texttt{arXiv:2507.14312}, IN-C 41.1\%) and NeurIPS 2026 \texttt{TTABC} (\texttt{P47-C1}, \texttt{arXiv:2606.14299}, proving \textit{``no silver bullet for TTA''}, \texttt{R-TPT} 4.54\% / \texttt{BCA} 3.93\% on IN-C, unreset online \texttt{TPT} collapsing $<10\% \to 3\%$) have \textbf{0} whole-word mentions of ECE, worst-class, SigLIP, gating, or stopping. However, OpenReview-gated ICLR 2026 \texttt{L-TTA} (\texttt{O1}) remains unread, keeping \texttt{G7} formally \textbf{Deferred} until audited.
+  \item \textbf{Recurring failure evidence:} Continuing the rejection trade-off from \texttt{LeCun 1989} (\texttt{P03-C3}), \texttt{Sharma \& Dutta} (\texttt{P27-C1}, ECCV 2026 UNCV W) show that on ImageNet-Sketch ($\alpha=0.10$), CLIP APS suffers \textbf{0.00 worst-class coverage} across split-CP (marginal cov 0.862, size 26.7), source-Mondrian (0.873, size 45.3), clustered CP (0.830), and \texttt{Conf-OT} (\texttt{P29-C1}, CVPR 2025: 0.898, size 27.9), while \texttt{SigLIP-so400m} leaves \textbf{11\% of classes below 0.70}. Meanwhile, \texttt{Sahoo et al.} (\texttt{P28-C1}, Oct 2026) prove softmax-margin abstention creates \textbf{2.5--5.5$\times$ larger group coverage gaps} than max-logit on Waterbirds (80\% coverage), yet max-logit worsens NICO++ worst-context error by $+5.4$ to $+6.6$~pp.
+  \item \textbf{Full-PDF audit of the four closest works (\texttt{S26}--\texttt{S28}):}
+    (i)~\texttt{SCRC} (\texttt{P44-C1}, \texttt{arXiv:2512.12844v2}, 25 pp.) combines abstention and conformal risk control only for marginal risk on IID ResNet-34 (CIFAR-10/DRD; \textbf{0} CLIP/SigLIP/VLM/worst-class/disparity mentions);
+    (ii)~\texttt{Kandinsky CP} (\texttt{P45-C1}, \texttt{arXiv:2502.17264}, 28 pp.) handles overlapping $(X,Y)$ groups under i.i.d.\ or known density ratios with $O(|\mathcal{Y}| T_{\text{qr}})$ test-time QR (\textbf{0} VLM/abstention/worst-class);
+    (iii)~\texttt{CALCoDe} (\texttt{P30-C1}, \texttt{arXiv:2607.28696}, 26 pp.) lifts worst-class accepted cov on small-$K$ medical VLMs (ISIC 2019: 0.970) but requires \textbf{4 disjoint labeled partitions} (\texttt{ref}, \texttt{val}, \texttt{gate}, \texttt{cal}), starving rare classes under scarce target labels;
+    (iv)~\texttt{PCC} (\texttt{P31-C1}, \texttt{arXiv:2610.25349}, 23 pp.) applies classifier-head geometry on IID supervised models (establishing the $\sim$35 test imgs/class measurability floor; \textbf{0} VLM/shift/abstention). The arXiv query \texttt{S28-3} (\texttt{"worst-class" AND "conformal" AND "CLIP"}) returns only two papers total---both audited (\texttt{P27}, \texttt{P30}).
 \end{itemize}
 
-\section{Tier 3 Audit: Dec 26 k-NN Compression \& Active Verification Track (\texttt{XG01}--\texttt{XG05})}
+\subsection{Remaining Research Gap for \texttt{RQ-B}}
+Across all audited 2025--2026 work, no method simultaneously addresses \textbf{shifted multi-class VLMs under $m_{\text{cal}} \le 5$} by (a) regularizing tail-class conformal quantiles without requiring 4-way target label splitting (\texttt{CALCoDe}) or known density ratios (\texttt{Kandinsky CP}), while (b) preventing trivial 100\%-hard-class abstention gaming through a hard per-class acceptance floor and bounded abstention disparity.
 
-The local Dec 26 extension (\repo{tasks/task2612/}, \repo{tasks/task2612_3/}) audited 25 rows (\texttt{E01}--\texttt{E25}) plus 3 supplemental notes (\texttt{N01}--\texttt{N03}) across five questions:
+\subsection{Pilot-0 Protocol \& Anti-Gaming \texttt{AND} Gate (Post-§7 Sign-Off \& Post-D5 Lock)}
+\textit{Compute:} 1 consumer GPU (cached VLM logits).
+\begin{enumerate}
+  \item \textbf{Decoupled non-degenerate benchmarks:} Use binary \textbf{\texttt{Waterbirds}} ($K=2$, test groups 642--2,255) \textbf{strictly for selective abstention disparity} (never multi-class conformal set size). Use \textbf{\texttt{CIFAR-100-C}} ($K=100$, 100 test imgs/class) and \textbf{\texttt{ImageNet-R}} ($K=200$, multi-domain; report exact $\min n_c$ without silently dropping tail classes $<35$) for multi-class conformal + abstention safety across \texttt{CLIP}, \texttt{OpenCLIP}, and \texttt{SigLIP}.
+  \item \textbf{Strict disjoint partitions (zero calibration leakage):} Separate adaptation, abstention-threshold fitting, conformal calibration ($m_{\text{cal}}$), and evaluation---or apply transductive \texttt{SCRC-T} correction when $m_{\text{cal}}$ cannot be split further.
+  \item \textbf{Complete baselines:} \texttt{Split-CP} (APS/RAPS), \texttt{Source-Mondrian CP}, \texttt{Conf-OT} (\texttt{P29}), \texttt{SCRC-I/T} (\texttt{P44}), \texttt{CALCoDe}-style partitioned gating (\texttt{P30}), \texttt{PCC} text-embedding analogue (\texttt{P31}), \texttt{Max-Logit} \& \texttt{Softmax-Margin} (\texttt{P28}), and \texttt{Oracle Target-Mondrian}.
+  \item \textbf{Anti-gaming \texttt{AND} stop gate:} At $\alpha=0.10$ and 80\% overall acceptance, require \textbf{all three}: (i) close $\ge 25\%$ of the best non-oracle $\to$ Oracle worst-class accepted coverage gap, (ii) maintain a hard \textbf{minimum per-class acceptance floor} ($\ge 50\%$ per class), and (iii) match baseline mean set size.
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% PATHWAY C: G7
+% ------------------------------------------------------------------------------
+\section{Pathway C (\texttt{G7} · Tier 2 §7 Expansion Co-\#1): Unlabeled Adapt-vs-Keep Gating in VLM-TTA}
+
+\begin{rqbox}[Falsifiable RQ-C (Online Adaptation Stage · \texttt{CLIP} \& \texttt{SigLIP} · \texttt{L-TTA} Cleared in \texttt{S28})]
+\emph{Across mixed unlabeled streams combining clean fine-grained tasks, image-processing corruptions (\texttt{CIFAR-100-C}), and Dirichlet temporally correlated streams for both \texttt{CLIP} and \texttt{SigLIP}, can a lightweight class-prior-aware unlabeled gate (evaluated strictly via \texttt{leave-corruption-family-out} and \texttt{cross-backbone} holdout) selecting \textbf{Adapt vs.\ Keep Zero-Shot vs.\ Reset} prevent \texttt{ECE} blow-up (pp) and \texttt{worst-class / bottom-5\% recall} collapse (pp) relative to continuous TTA and existing baselines?}
+\end{rqbox}
+
+\subsection{What Prior Work Already Answers for \texttt{RQ-C}}
 \begin{itemize}
-  \item \textbf{\texttt{XG01} (Search-space expansion \texttt{dim} $\to$ \texttt{joint}):} Broad claims of joint compression (\texttt{LDPP} \texttt{E01}, \texttt{ProtoNN} \texttt{E02}), active evaluation (\texttt{Active Testing} \texttt{E05}, \texttt{CODA} \texttt{E06}, \texttt{ALT-MAS} \texttt{N01}, \texttt{PPAT} \texttt{N03}), and multi-risk control (\texttt{Pareto Testing} \texttt{E07}, \texttt{GuideBO} \texttt{E08}, \texttt{Kuboyama 2026} \texttt{E09}) already exist. The narrower open question decomposes feasible-selection success under fixed label budget $q$ and byte cap $B$ into opportunity minus miss:
-  \[
-    \Delta S = \Delta A - \Delta M, \qquad M_G = A_G - S_G \in \{0,1\}, \qquad D(f) = \max_c \bigl[R_c(f_0) - R_c(f)\bigr] \le \tau.
-  \]
-  Even when nested grids ensure $\Delta A \ge 0$, increased selection misses ($\Delta M > \Delta A$) can yield $\Delta S < 0$. \textbf{Unknown-denominator counterexample (\texttt{check.py}):} with 19 confirmed class-$c$ images and 1 net loss, a 20th unlabelled image where $f_0$ and $f$ \textit{agree} gives $1/20 = 5.0\%$ (pass at $\tau=5$~pp) if $y=c$, vs $1/19 \approx 5.26\%$ (fail) if $y \neq c$. Blockers: \texttt{runs.csv} / \texttt{X1\_X2.html} are absent from the repo, \texttt{dim-4} vs \texttt{joint-20} confounds grid size with prototype selection, and ICLR 2027 \texttt{Certified Stopping} (\texttt{O2}) is unread.
-  \item \textbf{\texttt{XG02} (Neighbor overlap vs decision preservation):} In unweighted $k$-NN, replacing $r$ neighbor IDs shrinks the top-1 vs top-2 vote margin by at most $2r$; hence initial margin $> 2r$ guarantees winner preservation, whereas identical $2/3$ neighbor overlap can either keep or flip the class depending on which neighbor changes (\texttt{check.py}). Best used as a diagnostic inside Pathway~D.
-  \item \textbf{\texttt{XG03} (Ordering of PCA vs prototype selection):} For fixed index set $I$ and fixed affine map $D$, $D(X_I) = D(X)_I$ identically. Ordering changes predictions only via (a) geometry-dependent ID shifts or (b) subset basis refitting --- isolatable cleanly via a 4-branch CPU matrix.
-  \item \textbf{\texttt{XG04} \& \texttt{XG05}:} \texttt{XG04} (class-adaptive prototype quota) is deferred until a recurring weak class appears (noting \texttt{NUCS} \texttt{E18}--\texttt{E19} and \texttt{REDUCR} \texttt{E20}); \texttt{XG05} (break-even lifecycle cost; e.g., recalculating \texttt{Li et al.} \texttt{E23} VGG16/APoZ GPU energy gives $\lceil 15.68 / 3.32\times 10^{-7}\rceil \approx 47.23\text{M}$ inferences) is retained as a deployment evaluation lens.
+  \item \textbf{Recurring failure evidence across 5 peer-reviewed venues:}
+    \texttt{TTA-VLM} (\texttt{P32-C1}, NeurIPS 2025 D\&B) proves \textbf{7/8} episodic TTA methods hurt \texttt{SigLIP} fine-grained accuracy ($73.89\% \to 68.94\%$--$73.78\%$), \textbf{12/12} worsen CLIP-RN50 \texttt{ECE} on ImageNet-X ($6.07\% \to 11.53\%$--$52.95\%$, $+5.46$ to $+46.88$~pp), and 7/7 degrade OOD AUROC.
+    \texttt{TTABC} (\texttt{P47-C1}, NeurIPS 2026) evaluates $>20$ CLIP-TTA methods and concludes \textbf{``no silver bullet''}: norm-layer methods (\texttt{DeYO} 34.98\%, \texttt{SAR} 31.62\%) lead corruptions while \texttt{R-TPT} (4.54\%) and \texttt{BCA} (3.93\%) collapse; \texttt{OnZeta} (69.39\%) leads fine-grained; unreset online \texttt{TPT} collapses $<10\% \to 3\%$.
+    \texttt{UnInfo} (\texttt{P33-C1}, TMLR) and \texttt{LMR} (\texttt{P34-C1}, ACM MM 2026) confirm baselines dropping below zero-shot on specific corruptions/shifts, and \texttt{ORDER11} (\texttt{P35-C1}, under review ICLR 2027) shows correlated streams flip optimal CNN TTA actions in 33/36 pairs.
+  \item \textbf{Full-PDF audit of the four strongest counterevidence papers (\texttt{S27}--\texttt{S28}):}
+    (i)~\texttt{CLIPTTA} (\texttt{P46-C1}, NeurIPS 2025, 25 pp., IN-C 41.1\%): \textbf{0} whole-word mentions of \texttt{ECE}, \texttt{calibration}, \texttt{worst-class}, \texttt{SigLIP}, \texttt{gating}, or \texttt{stopping};
+    (ii)~\texttt{TTABC} (\texttt{P47-C1}, NeurIPS 2026, 25 pp.): \textbf{0} mentions of \texttt{ECE}, \texttt{worst-class}, \texttt{SigLIP}, \texttt{gating}, or \texttt{stopping};
+    (iii)~\textbf{\texttt{S28-1} Update --- \texttt{L-TTA}} (\texttt{P53-C1}, Wang et al., official ICLR 2026 PDF, 39 pp., resolving former \texttt{O1}): targets long-tailed accuracy/Macro-F1 on CLIP and SigLIP (HM LT-CDB 67.20, LT-CB 46.08), yet full-PDF audit confirms \textbf{0} whole-word mentions of \texttt{ECE}, \texttt{calibration}, \texttt{worst-class}, \texttt{gating}, or \texttt{stopping};
+    (iv)~\textbf{\texttt{S28-2} Update --- Feng Dec 2026 (\texttt{L2}-audited)} (\texttt{P54-C1}, \texttt{arXiv:2612.32927}, 8 pp.): evaluates \texttt{C100-C} (Contrast sev.~5) and \texttt{C100-G} (Gaussian sev.~3), reports \texttt{MRec}/\texttt{MinR} (rarest 30\% of classes: Source CLIP 43.17\%, NEO 50.42\%, RA-LAST 50.69\%, Mean-Only 46.72\%), and uses \emph{exposure-rate gating} for per-class EMA logit standardization (\texttt{RA-LAST}/\texttt{PI-LAST}, $+7.79$~pp under bursts) on CLIP only. It still has \textbf{0} mentions of \texttt{ECE}, single \texttt{worst-class}, \texttt{SigLIP}, \texttt{stopping}, or model-level \texttt{Adapt-vs-Keep-vs-Reset} gating---narrowing \texttt{G7} accordingly. The arXiv query \texttt{S28-4} (\texttt{"test-time adaptation" AND "SigLIP" AND "calibration"}) returns only 1 paper total (\texttt{TTA-VLM}, \texttt{P32-C1}).
 \end{itemize}
 
-\section{Four-Column \texttt{PLAN.md} §5 Decision Table \& Deferred Ledger}
+\subsection{Remaining Research Gap for \texttt{RQ-C}}
+Recent 2025--2026 TTA methods optimize average accuracy or Macro-F1 without solving the deployment decision of \textbf{when to adapt, when to keep zero-shot, and when to reset} across mixed streams for both \texttt{CLIP} and \texttt{SigLIP} while enforcing \texttt{ECE} and \texttt{worst-class / bottom-5\% recall} guardrails (and distinguishing legitimate Dirichlet label concentration from model collapse).
+
+\subsection{Pilot-0 Protocol \& Kill-Gate (Post-§7 Sign-Off \& Post-D5 Lock)}
+\textit{Compute:} 1 consumer GPU (reusing public code from \texttt{TTA-VLM}, \texttt{UnInfo}, \texttt{TTABC}, \texttt{CLIPTTA}, \texttt{L-TTA}).
+\begin{enumerate}
+  \item \textbf{Dual-regime testbed:} Evaluate \textbf{both} \texttt{CIFAR-100-C} (clean + 15 corruptions, IID + Dirichlet streams) \textbf{and} clean fine-grained tasks (\texttt{Flowers102}/\texttt{FGVC-Aircraft}) on \texttt{CLIP ViT-B/16} and \texttt{SigLIP ViT-B/16}, comparing \texttt{Zero-Shot}, \texttt{TDA}, \texttt{UnInfo}, \texttt{LMR}, \texttt{CLIPTTA}, \texttt{L-TTA}, and \texttt{RA-LAST}.
+  \item \textbf{Zero-leakage controls:} Separate legal \textbf{source-fitted Temperature Scaling (TS)} from \textbf{target-fitted TS} (oracle upper bound only). Hold out entire corruption families and backbones for any \texttt{ORDER11}-style meta-gate; measure false-trigger rates on non-collapsing Dirichlet streams.
+  \item \textbf{Numeric Kill-Gate:} Drop \texttt{G7} immediately if \texttt{CLIPTTA}, \texttt{LMR}, or \texttt{L-TTA} paired with legal source-fitted TS already keeps \texttt{ECE} increase $< +3$~pp and \texttt{worst-class / bottom-5\% recall} drop $< 2$~pp on \texttt{SigLIP} across both clean fine-grained and Dirichlet-corrupted streams.
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% PATHWAY D: XG01
+% ------------------------------------------------------------------------------
+\section{Pathway D (\texttt{XG01} + \texttt{XG03}/\texttt{XG02} · Tier 3 Local Track): Constrained k-NN Compression}
+
+\begin{rqbox}[Falsifiable RQ-D (Edge Compression Stage · Out-of-Ledger / Deferred Pending \texttt{O2} \& \texttt{runs.csv})]
+\emph{For a fixed \texttt{k-NN} bank under a hard serialized byte ceiling $B$ and unique label budget $q$, does expanding the candidate grid from dimensionality reduction alone (\texttt{dim}: PCA) to joint dimensionality and prototype reduction (\texttt{joint}: PCA + prototype selection) increase the probability of selecting a model fitting $B$ with max per-class net recall drop $D(f) = \max_c [R_c(f_0) - R_c(f)] \le \tau$ on an independent batch ($\Delta S = \Delta A - \Delta M$), and which mechanism (ID shift vs.\ refit \texttt{XG03}, neighbor overlap vs.\ vote margin \texttt{XG02}, or unknown class totals) governs failure?}
+\end{rqbox}
+
+\subsection{What Prior Work Already Answers for \texttt{RQ-D}}
+\begin{itemize}
+  \item \textbf{Joint k-NN compression:} \texttt{LDPP} (\texttt{E01}, CVPR 2008) and \texttt{ProtoNN} (\texttt{E02}, ICML 2017) jointly learn projections and prototypes under model-size limits; \texttt{Müksch et al.} (\texttt{E03}, 2020) expose ProtoNN limits on RGB CIFAR-10 under 32~KB.
+  \item \textbf{Label-efficient active evaluation \& risk control:} \texttt{Bennett et al.} (\texttt{E04}, WSDM 2017), \texttt{Active Testing} (\texttt{E05}, ICML 2021), \texttt{CODA} (\texttt{E06}, ICCV 2025), \texttt{ALT-MAS} (\texttt{N01}, 2021), and \texttt{PPAT} (\texttt{N03}, 2026) study label-efficient multi-metric estimation and active selection; \texttt{Pareto Testing} (\texttt{E07}, 2022), \texttt{GuideBO} (\texttt{E08}, 2023), \texttt{Xu et al.} (\texttt{N02}, 2024), and \texttt{Kuboyama} (\texttt{E09}, 2026) cover multi-risk control and fixed-pool winner certification.
+  \item \textbf{Supporting mechanics (\texttt{XG02}--\texttt{XG05}):} \texttt{NCA} (\texttt{E11}), \texttt{SqueezeFit} (\texttt{E12}), and \texttt{RAE} (\texttt{E13}) study neighborhood vs.\ classification preservation; \texttt{Kordos} (\texttt{E14}) compares feature/instance ordering in neural networks; \texttt{NUCS} (\texttt{E18}--\texttt{E19}) and \texttt{REDUCR} (\texttt{E20}) allocate class budgets; \texttt{Li et al.} (\texttt{E23}, recalculating VGG16/APoZ GPU energy gives $\lceil 15.68 / 3.32\times 10^{-7}\rceil \approx 47.23\text{M}$ break-even inferences) and \texttt{Liu \& Han} (\texttt{E24}) quantify lifecycle overhead.
+\end{itemize}
+
+\subsection{Remaining Research Gap and Mandatory Blockers for \texttt{RQ-D}}
+Broad claims of joint compression, active multi-metric testing, and per-class risk control already have direct prior art. The narrower open question decomposes feasible-selection success under $(B, q, \tau)$ into \textbf{added opportunity} ($\Delta A$) minus \textbf{selection misses} ($\Delta M$):
+\[
+  \Delta S = \Delta A - \Delta M, \qquad M_G = A_G - S_G \in \{0,1\}, \qquad D(f) = \max_c \bigl[R_c(f_0) - R_c(f)\bigr] \le \tau.
+\]
+Even on nested grids ($\Delta A \ge 0$), higher selection misses ($\Delta M > \Delta A$) can yield $\Delta S < 0$. Two finite-sample algebraic checks verified in \repo{tasks/task2612/check.py}: (i)~\textbf{unknown-denominator counterexample} --- with 19 confirmed class-$c$ images (1 net loss), a 20th unlabelled image where $f_0$ and $f$ \textit{agree} yields $1/20 = 5.0\%$ (pass at $\tau=5$~pp) if $y=c$ vs.\ $1/19 \approx 5.26\%$ (fail) if $y \neq c$; (ii)~\textbf{margin invariance (\texttt{XG02})} --- in unweighted $k$-NN, replacing $r$ neighbor IDs lowers the top-1 vs.\ top-2 vote margin by at most $2r$, so initial margin $>2r$ guarantees winner preservation while identical $2/3$ overlap can either keep or flip the class. For \texttt{XG03}, fixed index set $I$ and fixed affine map $D$ satisfy $D(X_I)=D(X)_I$ identically, so ordering matters only via geometry-driven ID shifts or subset PCA refitting.
+
+\textbf{Four open blockers gating \texttt{RQ-D}:} (1)~ICLR 2027 submission \texttt{Certified Stopping for Active Model Selection} (\texttt{O2}, \nolinkurl{openreview.net/forum?id=n7HVyAoPNh}) remains unread behind OpenReview verification; (2)~\texttt{runs.csv} and \texttt{X1\_X2.html} are absent from the repo (\texttt{dim-4} vs \texttt{joint-20} also confounds grid size with prototype selection); (3)~local rows \texttt{E01}--\texttt{E25}/\texttt{N01}--\texttt{N03} are not promoted into \repo{notes/evidence.csv}; (4)~the byte-cap boundary $B$ (index-only vs.\ end-to-end encoder + PCA + bank) is not locked.
+
+\subsection{Pilot-0 Protocol \& Hard Stop Criteria (Post-Blockers \& Post-D5 Lock)}
+\textit{Compute:} CPU-only.
+\begin{enumerate}
+  \item \textbf{Step 1 (\texttt{XG03} 4-Branch Mechanism Matrix):} Fix prototype selector (\texttt{farthest-first} and \texttt{class-balanced k-medoids} tested separately), $k$, distance metric, and train-fold scaling on \texttt{MNIST} and bounded \texttt{CIFAR-10}. Run \textbf{Branch~1} (orig.\ geometry IDs + full-train PCA), \textbf{Branch~2} (PCA geometry IDs + full-train PCA; isolates ID shift), \textbf{Branch~3} (Branch~1 IDs + subset-refit PCA; isolates refit), \textbf{Branch~4} (Branch~2 IDs + subset-refit PCA), and identical-ID \textbf{Control}.
+  \item \textbf{Step 2 (\texttt{XG02} Diagnostic):} Test if \texttt{overlap + vote margin} predicts per-class \texttt{correct $\to$ wrong} flips better than \texttt{margin} alone at matched label count.
+  \item \textbf{Step 3 (\texttt{XG01} Constrained Selection):} Compare nested and equal-count (\texttt{dim-$M$} vs \texttt{joint-$M$}) grids using disagreement-aware importance-weighted estimators (plus uniform random baseline), explicit Type~I risk $\alpha$, and separate \texttt{known $N_c$} vs \texttt{unknown $N_c$} modes.
+  \item \textbf{Hard Stop Criteria:} Stop active-search development if (a) \texttt{dim} alone already satisfies $D(f)\le \tau$ within byte cap $B$, (b) \texttt{O2} already solves the exact stopping problem, or (c) the simple rule \textit{``expand to \texttt{joint} only when \texttt{dim} fails $D(f)\le \tau$ within $B$''} matches adaptive search.
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% PATHWAY E: G9
+% ------------------------------------------------------------------------------
+\section{Pathway E (\texttt{G9} · Tier 2 §7 Expansion --- Preliminary Post-\texttt{S29}/\texttt{S30}): Certified Small-CNN Feature Reuse}
+
+\begin{rqbox}[Falsifiable RQ-E (Small-CNN Feature Caching Stage · Preliminary Tier 2 Pending §7, Full Audit \& EGM)]
+\emph{On multiclass and corruption-shifted image classification benchmarks (\texttt{CIFAR-10/10-C}, \texttt{CIFAR-100/100-C}, $K \in \{10, 50, 100\}$) with a frozen \texttt{MainNet} (\texttt{ResNet-18/50}) fronted by a lightweight 1-Lipschitz CNN feature cache (\texttt{GuardNet}), can \texttt{MainNet}-agreement cache filtering coupled with class-conditional radius tightening cap \texttt{worst-class recall} loss at $\le \delta_{\text{wc}}$ (e.g., $\le 1.5$~pp) and bound silent hit-side errors while still achieving real wall-clock speedup ($S_{\text{time}} > 1.15\times$ at batch-1 or $\ge 20\%$ \texttt{MainNet} call savings) over default \texttt{LipCache} and cache-free \texttt{GATEKEEPER} cascades?}
+\end{rqbox}
+
+\subsection{What Prior Work Already Answers for \texttt{RQ-E} (\texttt{S29} Audit)}
+\begin{itemize}
+  \item \textbf{Clean 10-class certified feature caching is already demonstrated:} \texttt{LipCache} (Xiang et al., Aug 2026, \texttt{arXiv:2608.13144v1}, 21 pp., \texttt{P55-C1}) places a 1-Lipschitz \texttt{GuardNet} ($0.282\text{M}$ params / $1.08$~MiB FP32, $d=64$) ahead of \texttt{ResNet-50} and computes a per-sample certified reuse radius $r_i = m_i / (\sigma_{\max}(W)\sqrt{2})$ and tighter per-pair radius $r^*_i$ (Remark 5.1, p.~9). Across three 10-class tasks (\texttt{CIFAR-10}, \texttt{Tiny-10}, \texttt{SVHN}), it achieves tight hit rates of $34.2\% / 47.2\% / 50.2\%$, accuracies of $92.1\% / 86.7\% / 96.0\%$, and measured speedups of $1.32\times / 1.31\times / 1.65\times$ ($1.22\times$--$1.42\times$ on an Atlas 200I DK A2 NPU plus 2--40~ms RTT).
+  \item \textbf{Cache-free small-CNN cascades and shift failure:} \texttt{GATEKEEPER} (Rabanser et al., NeurIPS 2025, \texttt{arXiv:2502.19335v3}, \texttt{P57-C1}) tunes \texttt{SmallCNN}/\texttt{MobileNetV3-Small} confidence for deferral to \texttt{ResNet-18/50} ($0.72\times$/$2\times$ deferral gain on CIFAR-100/TinyImageNet200). Yet \texttt{CascadePerturb} (Mitra et al., Aug 2026, \texttt{arXiv:2608.17711v2}, \texttt{P56-C1}) shows that on \texttt{CIFAR-10-C} Noise-1, small-CNN routing collapses ($s_d$: $0.686 \to 0.35$, losing $\approx 19$~pp recoverable \texttt{ResNet-18} accuracy), and on \texttt{CIFAR-10/100-P} progressive perturbations suppress deferral ($0.505 \to 0.34$--$0.39$), producing deceptively stable wrong outputs.
+  \item \textbf{Early-layer feature reuse via Model Stitching:} \texttt{Mai et al.} (CVPR 2026, \texttt{arXiv:2603.12433v3}, \texttt{P58-C1}) connect early frozen layers to target deeper layers via two-stage \texttt{Final Feature Matching + Task Loss} (\texttt{VFM Stitch Tree} shares 22 early layers at $+4.3\%$ overhead for 45\% of full 2-VFM gain), targeting heterogeneous Transformer VFMs rather than certified small-CNN proxy caches.
+\end{itemize}
+
+\subsection{Remaining Research Gap \& Audited \texttt{LipCache} Boundaries for \texttt{RQ-E}}
+Because clean 10-class small-CNN certified caching is already solved (\texttt{P55-C1}), \texttt{G9} is narrowed strictly to \textbf{four audited failure modes} exposed across \texttt{P55-C1}--\texttt{P58-C1} (with arXiv guard \texttt{S29-6} returning \textbf{0 hits}):
+\begin{enumerate}
+  \item \textbf{GuardNet-only certificate scope (Remark 5.2, p.~9):} Lemma 5.1 guarantees $y^G(x_{\text{new}}) = y^G_i$ only, \textbf{not agreement with \texttt{MainNet} or ground truth}; misclassified hits concentrate near the boundary ($\|z_q-z_i\|_2/r_i \approx 0.89$--$0.91$, margin $1.49$--$1.97$, Fig.~8).
+  \item \textbf{Class-count collapse (Sec.~6.7, Fig.~10):} On \texttt{Tiny-ImageNet}, CE-only tight hits fall from $47.2\%$ ($K=10$) to $5.6\%$ ($20$), $0.47\%$ ($30$), and $0.04\%$ ($50$); even with the 4-term enhanced recipe, hits fall to $12.4\%$ at $K=50$ (\texttt{CIFAR-100} is mentioned twice, pp.~10 \& 18, explicitly as untested future work with 0 experiments).
+  \item \textbf{Blind spot on \texttt{worst-class} and \texttt{ECE}:} All four papers \texttt{P55}--\texttt{P58} contain \textbf{0} mentions of \texttt{worst-class}, \texttt{imbalance}, \texttt{long-tail}, or \texttt{ECE}; margins computed by a weak \texttt{GuardNet} risk concentrating silent errors on hard classes.
+  \item \textbf{Shift collapse \& hardware regime (Sec.~6.8, Figs.~11--13):} Strong crop/scale drops CIFAR-10 hits $34.3\% \to 9.3\%/15.2\%$; at batch-128, cloud GPU \texttt{ResNet-50} ($0.207$~ms/img) outperforms edge NPU \texttt{GuardNet} ($0.81$--$1.34$~ms) and edge saturates at $1{,}000$~qps (p99 $177.4$ vs $27.8$~ms).
+\end{enumerate}
+
+\textbf{Prerequisite Gates Before D5:} Pass \texttt{S30} (\texttt{P70-C1}) differentiated the mechanisms of the three prior cache/retrieval papers (\texttt{Semantic Memory} ACM MM 2021, \texttt{RetrievalGuard} ICML 2022, \texttt{DeepCache} MobiCom 2018); full counterevidence audit, \texttt{PLAN.md} §7 scope sign-off, an EGM Goldfish review, and human \texttt{L4} second-reader verification remain open.
+
+\subsection{Pilot-0 Protocol \& Hard 3-Condition Kill-Gate (Post-Prerequisites \& Post-D5 Lock)}
+\textit{Compute:} 1 consumer GPU (train 1-Lipschitz \texttt{GuardNet} + measure real latency).
+\begin{enumerate}
+  \item \textbf{Benchmarks \& Hardware Regimes:} \texttt{CIFAR-10/10-C} ($K=10$) and \texttt{CIFAR-100/100-C} ($K=100$) with frozen \texttt{ResNet-18/50} \texttt{MainNet} and 1-Lipschitz \texttt{GuardNet} ($d \in \{32, 64\}$, $\sim 0.3\text{M}$). Measure wall-clock latency at both \textbf{batch-1} (edge regime) and \textbf{batch-32/128} (GPU-batched regime).
+  \item \textbf{Mandatory Baselines:} All-\texttt{MainNet}; default \texttt{LipCache} (\texttt{proxy-label}, uniform $r^*_i$); \texttt{LipCache} + Alg.~1 L10 agreement filter ($y^G_i = y^M_i$) + global tightening; cache-free \texttt{GATEKEEPER} cascade (\texttt{P57-C1}); and proposed class-conditional radius tightening + shift/agreement guard.
+  \item \textbf{Disaggregated Metrics:} Report \texttt{worst-class recall}, \texttt{bottom-10\% class recall}, per-class hit spread, silent hit-error rate ($y_{\text{cache}} \neq y_{\text{Main}}$ and $\neq y_{\text{true}}$), \texttt{ECE}, and real speedup $S_{\text{time}} = T_{\text{Main}} / (T_{\text{guard}} + T_{\text{search}} + T_{\text{fallback}})$.
+  \item \textbf{Hard 3-Condition Kill-Gate:} Drop \texttt{G9} immediately if (i) on \texttt{CIFAR-100}, certified hit rate drops $< 10\%$ with batch-1 $S_{\text{time}} \le 1.05\times$; (ii) simple $y^G_i = y^M_i$ filtering + global tightening already keeps \texttt{worst-class recall} loss $< 1.0$~pp at $\ge 90\%$ baseline speedup; or (iii) cache-free \texttt{GATEKEEPER} dominates on \texttt{worst-class}, shift robustness, and latency at matched \texttt{MainNet} calls.
+\end{enumerate}
+
+% ==============================================================================
+% CHAPTER 6: COMPARISON, DEFERRED LEDGER, DECISION TREE & D5 TEMPLATE
+% ==============================================================================
+\chapter[Comparison, Decision Tree \& D5 Template]{Candidate Comparison (16 IDs), Decision Tree \& D5 Single-RQ Template}
+
+\section{Four-Column \texttt{PLAN.md} §5 Decision Table (Five Active Contenders)}
 
 \begingroup\scriptsize\setlength{\tabcolsep}{4pt}
 \begin{longtable}{L{2.1cm} L{3.1cm} L{3.9cm} L{2.9cm} L{3.2cm}}
 \toprule
-\textbf{Candidate (Tier)} & \textbf{1. Does it recur?} & \textbf{2. Unanswered vs closest work} & \textbf{3. Whose decision \& unit?} & \textbf{4. Testability \& Verdict} \\
+\textbf{Pathway (Tier)} & \textbf{1. Does it recur?} & \textbf{2. Unanswered vs closest work} & \textbf{3. Whose decision \& unit?} & \textbf{4. Feasibility \& Verdict (post-\texttt{S30})} \\
 \midrule
 \endhead
-\textbf{G1} \textit{(Tier 1 · In-Scope \#1)} & Partial \texttt{[Rep/Rec]}: \texttt{P06-C1}, \texttt{P13-C1}, \texttt{P15-C1} (12/24 VIBES ties, up to 5.22~pp), \texttt{P50-C1} skewed val noise. Worst-class tie rate \texttt{[Open]}. & 0 direct overlaps (\texttt{P13}--\texttt{P20}, \texttt{S27-14}); unanswered: \texttt{B$-$A} vs \texttt{B$-$C} vs continuous loss (\texttt{Rule E}) \& LOO-CV at $m_{\text{val}}\in\{2,4,8\}$. & ML engineer picking 1 frozen backbone under scarce labels. Unit: paired test worst-class recall (pp) vs $\delta$. & Public \texttt{CIFAR-100} / \texttt{FGVC-Aircraft} + frozen backbones resolve \texttt{P15-C2}. \textbf{Hold pending D5 \& 2nd reader (Top In-Scope).} \\
-\textbf{G6} \textit{(Tier 2 · §7 Exp \#1)} & Yes \texttt{[Rep]}: \texttt{P27-C1} (0.00 worst-class cov on Sketch), \texttt{P28-C1} (2.5--5.5$\times$ abstention gap), \texttt{P30-C1}, anchor \texttt{P03-C3}. & Narrowed vs \texttt{SCRC} (\texttt{P44}), \texttt{Kandinsky} (\texttt{P45}), \texttt{CALCoDe} (\texttt{P30}), \texttt{PCC} (\texttt{P31}). Unanswered: shifted VLMs at $m_{\text{cal}}\le 5$ jointly bounding tail cov \& min-class accept. & Safety/triage team using VLM reject option. Units: worst-class cov (pp), min-class accept (pp), set size. & 1 GPU; \texttt{CIFAR-100-C}, \texttt{ImageNet-R}, \texttt{Waterbirds} (abstention only). \textbf{Blocked on §7 sign-off \& D5 (Top Expanded).} \\
-\textbf{G7} \textit{(Tier 2 · §7 Exp Co-\#1)} & Yes \texttt{[Rep]} across 5 venues: \texttt{P32} (12/12 ECE $+5.46..+46.88$~pp; 7/8 hurt SigLIP), \texttt{P33}, \texttt{P34}, \texttt{P47} (``no silver bullet''). & \texttt{CLIPTTA} (\texttt{P46}) \& \texttt{TTABC} (\texttt{P47}) have 0 ECE/worst-class/SigLIP/gating. \textbf{Open:} ICLR'26 \texttt{L-TTA} (\texttt{O1}) unread. & Edge vision engineer gating online VLM-TTA. Units: ECE (pp), worst/bottom-5\% recall (pp), regret (pp). & Public code + 1 GPU (\texttt{CIFAR-100-C} + clean fine-grained). \textbf{Deferred pending \texttt{O1} PDF \& §7 sign-off.} \\
-\textbf{XG01} \textit{(Tier 3 · Local Track)} & Partial \texttt{[Rep/Open]}: 2/15 lighter pairs fail at 5~pp, but \texttt{runs.csv} missing and \texttt{dim-4} vs \texttt{joint-20} confounded. & \texttt{ProtoNN}, \texttt{Pareto}, \texttt{GuideBO}, \texttt{Kuboyama} cover parts; narrow $\Delta S = \Delta A - \Delta M$ open, but ICLR'27 \texttt{Certified Stopping} (\texttt{O2}) unread. & Edge engineer verifying compressed k-NN under byte cap $B$ \& paid labels $q$. Units: $\Delta S$ (pp), $q$, $B$. & \texttt{XG03}/\texttt{XG02} CPU-ready; \texttt{XG01} needs \texttt{runs.csv}, CSV promotion, grounded $B$. \textbf{Out-of-ledger / Deferred pending \texttt{O2}.} \\
+\textbf{Pathway A · G1} \textit{(Tier 1 · Held in \texttt{D4} \#1)} & Partial \texttt{[Rep/Rec]}: \texttt{P06-C1}, \texttt{P13-C1} ($+0.9/+1.0$~pp vs balanced), \texttt{P15-C1} (12/24 VIBES ties), \texttt{P68-C1} (\texttt{ImageNet-X} 99.9999\% $W=0$ at $m=4$, 1,000 classes). & \textbf{Narrowed post-\texttt{S30}:} close partial precedents (\texttt{P50 v2}, \texttt{P59}--\texttt{P67}); open: $A \ne B$ at $K \le 100$ post-refit, \texttt{B$-$C} inside $S$, and \texttt{Rule D}/\texttt{E$_S$}/\texttt{E}. & ML engineer picking 1 frozen backbone under scarce labels. Units: paired test worst-class recall (pp) vs $\delta$, guardrail $-\varepsilon$. & \texttt{CIFAR-100} + 8 frozen backbones (use 5/10-Fold CV or Ridge Hat instead of 35.2M naive LOO fits). \textbf{Held in \texttt{D4} per \repo{FINAL.md} (pending $K\le 100$ \& \texttt{L4}).} \\
+\textbf{Pathway B · G6} \textit{(Tier 2 · §7 Exp \#1)} & Yes \texttt{[Rep]}: \texttt{P27-C1} (0.00 worst-class cov Sketch), \texttt{P28-C1} (2.5--5.5$\times$ gap), \texttt{P30-C1}, anchor \texttt{P03-C3}. & Cleanly separated from \texttt{SCRC} (\texttt{P44}), \texttt{Kandinsky} (\texttt{P45}), \texttt{CALCoDe} (\texttt{P30}), \texttt{PCC} (\texttt{P31}); \texttt{S28-3} returns 2 arXiv hits. & Safety/triage team using VLM reject option. Units: worst-class cov (pp), min-class accept (pp), set size. & 1 GPU; \texttt{CIFAR-100-C}, \texttt{ImageNet-R}, \texttt{Waterbirds} (abstention only). \textbf{Ready in Tier 2 (pending §7, D5 \& 2nd reader).} \\
+\textbf{Pathway C · G7} \textit{(Tier 2 · §7 Exp Co-\#1)} & Yes \texttt{[Rep]} across 5 venues: \texttt{P32} (12/12 ECE $+5.46..+46.88$~pp; 7/8 hurt SigLIP), \texttt{P33}, \texttt{P34}, \texttt{P47}. & \textbf{Narrowed post-\texttt{L2}:} \texttt{P46}, \texttt{P47}, \texttt{P53} have 0 ECE/worst-class/gating; \texttt{P54} reports \texttt{C100-C}, \texttt{MinR} (rarest 30\%) \& exposure-rate gating, yet 0 ECE, single worst-class, SigLIP or Adapt-vs-Keep-vs-Reset. & Edge vision engineer gating online VLM-TTA. Units: ECE (pp), worst/bottom-5\% recall (pp), regret (pp). & Public code + 1 GPU (\texttt{CIFAR-100-C} + clean fine-grained). \textbf{\texttt{O1} cleared; Ready in Tier 2 (narrowed; pending §7, D5 \& 2nd reader).} \\
+\textbf{Pathway E · G9} \textit{(Tier 2 · Prelim. \texttt{S29}/\texttt{S30})} & Yes \texttt{[Rep]} in \texttt{P55}--\texttt{P56}: \texttt{LipCache} hits fall $47.2\%\to 0.04\%$ ($12.4\%$ enhanced) at 50 classes, GuardNet-only cert; \texttt{SmallCNN} breaks under \texttt{CIFAR-C}. & \textbf{Prelim. \texttt{S29}/\texttt{S30}:} \texttt{P55}--\texttt{P58} have 0 \texttt{worst-class}/\texttt{ECE}; \texttt{P70-C1} differentiates \texttt{DeepCache}/\texttt{Semantic Memory}/\texttt{RetrievalGuard}. Needs full counterevidence \& EGM. & Edge engineer deciding if small-CNN caching safely skips \texttt{MainNet}. Units: worst-class drop (pp), hit error (\%), $S_{\text{time}}$. & 1 GPU; \texttt{CIFAR-10/100-C} + 1-Lip \texttt{GuardNet} vs \texttt{Gatekeeper}. \textbf{Preliminary Tier 2 (pending §7, full audit, EGM \& \texttt{L4}).} \\
+\textbf{Pathway D · XG01} \textit{(Tier 3 · Local Track)} & Partial \texttt{[Rep/Open]}: 2/15 lighter pairs fail at 5~pp, but \texttt{runs.csv} missing and \texttt{dim-4} vs \texttt{joint-20} confounded. & \texttt{ProtoNN}, \texttt{Pareto}, \texttt{GuideBO}, \texttt{Kuboyama} cover parts; $\Delta S = \Delta A - \Delta M$ open, but \texttt{O2} (\texttt{Certified Stopping}) unread. & Edge engineer verifying compressed k-NN under byte cap $B$ \& paid labels $q$. Units: $\Delta S$ (pp), $q$, $B$. & \texttt{XG03}/\texttt{XG02} CPU-ready; \texttt{XG01} needs \texttt{runs.csv}, CSV promotion, grounded $B$. \textbf{Out-of-ledger / Deferred pending \texttt{O2}.} \\
 \bottomrule
-\caption{\texttt{PLAN.md} §5 four-column Candidate Decision Table for all four active contenders.}\label{tab:d4decision}
+\caption{\texttt{PLAN.md} §5 four-column Candidate Decision Table for all five active contenders (updated post-\texttt{S30} \& \repo{FINAL.md}).}\label{tab:d4decision}
 \end{longtable}
 \endgroup
 
-\textbf{Summary of the remaining 11 items:} \texttt{XG02}/\texttt{XG03} = diagnostic modules inside Pathway~D; \texttt{G4} (Tier~1 \#2) = narrowed backup (\texttt{P21-C1} solves pretraining scale; \texttt{P48}--\texttt{P51} narrow downstream pruning/head reuse); \textbf{Deferred (8 items):} \texttt{G2} (overlaps \texttt{P11}/\texttt{P09}), \texttt{G3} (mapped by TMLR'25 \texttt{P51}/\texttt{P52} \& \texttt{CDIM} \texttt{P25}), \texttt{G5} (crowded by NeurIPS'26 \texttt{CDIM} \texttt{P25} \& $A^2$ \texttt{P26}), \texttt{G8} (covered by \texttt{P36}/\texttt{P37}, private \texttt{ReGT}), \texttt{H1}/\texttt{H2} (unscreened historical seeds), \texttt{XG04} (needs recurring weak class), and \texttt{XG05} (deployment evaluation lens).
+\section{Complete Sequential Audit (\texttt{G1}--\texttt{G9}, \texttt{H1}--\texttt{H2}, \texttt{XG01}--\texttt{XG05}) \& Inaccessible Registry}
+
+To make clear why Chapter~5 covers \texttt{G1}, \texttt{G6}, \texttt{G7}, \texttt{XG01}, and \texttt{G9} without omitting any candidate in the sequence, Table~\ref{tab:all15_en} accounts sequentially for all 16 screened IDs and the exact primary evidence governing each status:
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3.8pt}
+\begin{longtable}{L{1.8cm} L{3.6cm} L{2.4cm} L{7.4cm}}
+\toprule
+\textbf{ID (Tier)} & \textbf{Candidate Topic} & \textbf{Status} & \textbf{Decision Rationale \& Primary Evidence} \\
+\midrule
+\endhead
+\textbf{\texttt{G1}} (T1) & \texttt{Worst-class recall} \& validation ties ($m_{\text{val}}=2..8$) & \textbf{Open · A (Held in \texttt{D4})} & Narrowed post-\texttt{S30} (\texttt{P13} balanced $+0.9/+1.0$~pp, \texttt{P50 v2}, \texttt{P59}--\texttt{P67}, \texttt{ImageNet-X} \texttt{P68-C1}); held in \texttt{D4} per \repo{FINAL.md} pending $K \le 100$ \& \texttt{L4}. \\
+\textbf{\texttt{G2}} (T1) & \texttt{k-NN} vs.\ linear probe backbone selection & \textbf{Deferred} & Heavy prior-art overlap with \texttt{Renggli 2022} (\texttt{P11-C1}, 19 VTAB tasks) and \texttt{VIBES} (\texttt{P09-C1}, BMVC 2025). \\
+\textbf{\texttt{G3}} (T1) & Shift calibration (\texttt{ECE}) on \texttt{LAION-C} & \textbf{Deferred} & Mapped by two 2025 TMLR benchmarks (\texttt{P51-C1}, \texttt{P52-C1}) \& \texttt{CDIM} (\texttt{P25-C1}); dataset-swap alone fails \texttt{PLAN.md} D4.5. \\
+\textbf{\texttt{G4}} (T1) & Data curation vs.\ backbone choice for WGA & \textbf{Narrowed Backup} & Pretraining scale solved by \texttt{Sarridis 2026} (\texttt{P21-C1}, 194 VLMs); downstream pruning narrowed by \texttt{P48-C1}, \texttt{RCAP} (\texttt{P49-C1}), \texttt{P50-C1}. \\
+\textbf{\texttt{G5}} (T1) & \texttt{DINOv2+CLIP} fusion for OOD \& WGA & \textbf{Narrow / Drop} & Crowded in 2026: directly covered by NeurIPS'26 \texttt{CDIM} (\texttt{P25-C1}) and $A^2$ (\texttt{P26-C1}). \\
+\textbf{\texttt{G6}} (T2) & \texttt{Selective abstention} \& tail conformal (VLMs) & \textbf{Open · Pathway B} & Cleanly separated from \texttt{SCRC} (\texttt{P44}), \texttt{Kandinsky} (\texttt{P45}), \texttt{CALCoDe} (\texttt{P30}), \texttt{PCC} (\texttt{P31}); \texttt{S28-3} returns 2 arXiv hits. \\
+\textbf{\texttt{G7}} (T2) & Unlabeled \texttt{Adapt-vs-Keep-vs-Reset} (VLM-TTA) & \textbf{Open · C (Narrowed)} & \texttt{O1} cleared (\texttt{S28}); \texttt{P46}/\texttt{P47}/\texttt{P53} 0 ECE/worst-class/gating; \texttt{P54} tests \texttt{C100-C}/\texttt{MinR} + exposure gating, still 0 ECE/SigLIP/single worst-class/model-level gate. \\
+\textbf{\texttt{G8}} (T2) & Single-label vs.\ multi-label rank shift & \textbf{Narrow / Defer} & Heavily covered by \texttt{PatchML} (\texttt{P36-C1}, 315 DNNs) \& \texttt{ReGT} (\texttt{P37-C1}, labels not yet public). \\
+\textbf{\texttt{G9}} (T2) & Certified small-CNN feature caching (\texttt{LipCache}-style) & \textbf{Open · Pathway E (Prelim.)} & Clean 10-class caching solved by \texttt{LipCache} (\texttt{P55-C1}); \texttt{S30} (\texttt{P70-C1}) differentiates \texttt{DeepCache}/\texttt{Semantic Memory}/\texttt{RetrievalGuard}; needs §7, full audit, EGM \& \texttt{L4}. \\
+\textbf{\texttt{H1}, \texttt{H2}} (T1) & Historical seeds (\texttt{P02} writer; \texttt{P03} crop reject) & \textbf{Deferred} & No standalone D4 sweep; \texttt{H2} evolved directly into modern Pathway~B (\texttt{G6}). \\
+\textbf{\texttt{XG01}} (T3) & \texttt{dim} $\to$ \texttt{joint} k-NN search + active verify & \textbf{Out-of-Ledger · D} & Deferred pending \texttt{O2} (\texttt{Certified Stopping}), \texttt{runs.csv} recovery, \repo{evidence.csv} promotion \& byte cap $B$. \\
+\textbf{\texttt{XG02}, \texttt{XG03}} (T3) & Neighbor/margin invariance \& PCA--prototype order & \textbf{Diagnostics} & Retained as mechanistic diagnostic modules inside Pathway~D (\texttt{E11}--\texttt{E16}). \\
+\textbf{\texttt{XG04}, \texttt{XG05}} (T3) & Class-adaptive quota \& lifecycle break-even & \textbf{Deferred / Lens} & \texttt{XG04} awaits recurring weak class (\texttt{NUCS}/\texttt{REDUCR}); \texttt{XG05} kept as deployment cost lens (\texttt{E23}--\texttt{E25}). \\
+\bottomrule
+\caption{Complete sequential audit of all 16 screened candidate IDs (\texttt{G1}--\texttt{G9}, \texttt{H1}--\texttt{H2}, \texttt{XG01}--\texttt{XG05}) through \texttt{S30}.}\label{tab:all15_en}
+\end{longtable}
+\endgroup
 
 \textbf{Inaccessible Prior-Art Registry (\texttt{PLAN.md} §2 D1.2(4)):}
-\begin{enumerate}
-  \item \textbf{\texttt{O1}:} Wang et al., \textit{Long-tailed Test-Time Adaptation for Vision-Language Models} (\texttt{L-TTA}, ICLR 2026, OpenReview) --- behind anti-bot verification (not bypassed); mandatory manual audit before advancing \texttt{G7}.
-  \item \textbf{\texttt{O2}:} \textit{Certified Stopping for Active Model Selection} (ICLR 2027 submission, \nolinkurl{openreview.net/forum?id=n7HVyAoPNh}) --- behind anti-bot verification (not bypassed); mandatory manual audit before advancing \texttt{XG01}.
-\end{enumerate}
-
-% ==============================================================================
-% CHAPTER 6: FOUR CONCRETE RESEARCH ENTRY PATHWAYS
-% ==============================================================================
-\chapter[Four Concrete Entry Pathways]{Four Concrete Pathways to Start the Research}
-
-Under \repo{.tmb/PLAN.md} §5--§6, the team must select \textbf{at most ONE primary pathway} to lock into \texttt{proposal.md} (\texttt{D5}) before executing any experiment. Each Pilot-0 design below follows \textit{ponytail} minimalism (smallest rigorous test that can confirm or falsify the core hypothesis) and incorporates every methodological fix from our EGM Goldfish audit.
-
-\section{Pathway A (\texttt{G1} · Tier 1 In-Scope \#1): Low-Shot Worst-Class Recall \& Validation Ties}
-
-\begin{itemize}
-  \item \textbf{Research Question:} On non-saturated multiclass tasks under scarce per-class validation ($m_{\text{val}} \in \{2,4,8\}$), does max worst-class recall with mean-recall tie-breaking (\texttt{Rule B}) beat max mean recall (\texttt{Rule A}), uniform tie-breaking (\texttt{Rule C}), continuous worst-class validation loss (\texttt{Rule E}), and LOO-CV / full-data retraining?
-  \item \textbf{Pilot-0 Protocol (Post-D5 Approval; $\sim$2h 1-GPU embedding cache $\to$ minutes on CPU):}
-  \begin{enumerate}
-    \item \textit{Benchmarks:} Primary \textbf{\texttt{CIFAR-100}} ($K=100$, 100 test imgs/class; avoids \texttt{CIFAR-10} 95\%+ ceiling); secondary unpooled \textbf{\texttt{FGVC-Aircraft}} or \textbf{\texttt{DTD}}. Exact + \texttt{phash} duplicate checks before fitting.
-    \item \textit{Frozen Pool \& Standardization:} 8 public checkpoints (\texttt{convnext\_base}, \texttt{vit\_base\_patch16\_224}, \texttt{dinov2\_vitb14}, \texttt{dinov2\_vitl14}, \texttt{CLIP ViT-B/16}, \texttt{CLIP ViT-L/14}, \texttt{SigLIP ViT-B/16}, \texttt{resnet50}). Apply $L_2$-norm + train-fold \texttt{StandardScaler} strictly inside each training split before fitting fixed $L_2$ logistic regression.
-    \item \textit{Comparators \& Retraining Control:} 5 stratified 10-shot train splits $\times$ $N_{\text{resamp}}=200$ nested val resamples ($m_{\text{val}}\in\{1,2,4,8\}$), \textbf{plus} retraining the chosen backbone on all $10+m_{\text{val}}$ labels and LOO-CV over $10+m_{\text{val}}$ (\texttt{P14-C1}). Compare \texttt{Rule A} (mean recall), \texttt{Rule B} (min recall + mean tie-break), \texttt{Rule C} (min recall + exact uniform expectation over ties), \texttt{Rule D} (bottom-20\% recall), and \texttt{Rule E} (continuous $\max_c \widehat{\text{CE}}_c$ / Brier --- 0 discrete ties). Assert \texttt{Rule B == Rule A} identically at $m_{\text{val}}=1$ before inspecting test scores. Save full per-image predictions (closing \texttt{P15-C2}).
-    \item \textit{3-Way Statistical Rule \& True Kill-Gate:} Prespecify $\delta$ (e.g., 1.5~pp) before test access; estimate nested train+val+test uncertainty ($\text{LB}>\delta$ gain; $\text{UB}<\delta$ insufficient; crossing $\delta$ unresolved). \textbf{Kill-Gate:} Drop discrete \texttt{Rule B} if continuous \texttt{Rule E} or LOO-CV eliminates tie noise and outperforms \texttt{Rule B} by $\ge \delta$, or if pool backbones show zero worst-class vs mean-recall rank disagreement.
-  \end{enumerate}
-\end{itemize}
-
-\section{Pathway B (\texttt{G6} · Tier 2 §7 Expansion \#1): Selective Abstention \& Class-Tail Conformal Safety}
-
-\begin{itemize}
-  \item \textbf{Research Question:} For frozen or few-shot adapted VLMs (\texttt{CLIP}, \texttt{OpenCLIP}, \texttt{SigLIP}) under distribution shift and scarce target calibration ($m_{\text{cal}} \in \{0,1,2,5\}$), can geometry/density-aware abstention plus text-embedding-regularized class-tail conformal calibration jointly raise worst-class accepted coverage while bounding per-class abstention disparity?
-  \item \textbf{Pilot-0 Protocol (Post-§7 Sign-Off \& Post-D5 Approval; 1 consumer GPU):}
-  \begin{enumerate}
-    \item \textit{Decoupled Non-Degenerate Benchmarks:} Use binary \textbf{\texttt{Waterbirds}} ($K=2$, test groups 642--2,255) \textbf{strictly for selective abstention disparity} (never multi-class conformal sets). Use \textbf{\texttt{CIFAR-100-C}} ($K=100$, 100 test imgs/class) and \textbf{\texttt{ImageNet-R}} ($K=200$, multi-domain; report exact $\min n_c$ without silently dropping tail classes $<35$) for multi-class conformal + abstention safety.
-    \item \textit{Strict Disjoint Partitions (Zero Calibration Leakage):} Keep adaptation, abstention-threshold fitting, conformal calibration ($m_{\text{cal}}$), and evaluation strictly disjoint --- or apply transductive exchangeability-preserving \texttt{SCRC-T} correction when $m_{\text{cal}}$ cannot be split further.
-    \item \textit{Complete Baselines:} \texttt{Split-CP} (APS/RAPS), \texttt{Source-Mondrian CP}, \texttt{Conf-OT} (\texttt{P29}), \texttt{SCRC-I/T} (\texttt{P44}), \texttt{CALCoDe}-style partitioned gating (\texttt{P30}), \texttt{PCC} text-embedding geometry analogue (\texttt{P31}), \texttt{Max-Logit} \& \texttt{Softmax-Margin} abstention (\texttt{P28}), and \texttt{Oracle Target-Mondrian}.
-    \item \textit{Anti-Gaming \texttt{AND} Stop Gate:} At $\alpha=0.10$ and 80\% overall acceptance, require \textbf{all three}: (i) close $\ge 25\%$ of the best non-oracle $\to$ Oracle worst-class accepted coverage gap, (ii) maintain a hard \textbf{minimum per-class acceptance floor} ($\ge 50\%$ per class, blocking 100\%-hard-class abstention gaming), and (iii) match baseline mean set size.
-  \end{enumerate}
-\end{itemize}
-
-\section{Pathway C (\texttt{G7} · Tier 2 §7 Expansion Co-\#1): Unlabeled Adapt-vs-Keep Gating in VLM-TTA}
-
-\begin{itemize}
-  \item \textbf{Mandatory Pre-D5 Blocker:} Manually audit OpenReview-gated ICLR 2026 \textbf{\texttt{L-TTA}} (\texttt{O1}) first.
-  \item \textbf{Research Question:} Across mixed unlabeled streams (clean fine-grained tasks, image-processing corruptions, and Dirichlet temporally correlated streams) on \texttt{CLIP} and \texttt{SigLIP}, can a lightweight unlabeled gate (evaluated strictly leave-corruption-family-out and cross-backbone) choose \textbf{Adapt vs Keep Zero-Shot vs Reset} to prevent ECE blow-up and worst-class / bottom-5\% recall collapse?
-  \item \textbf{Pilot-0 Protocol (Post-\texttt{O1} Audit, Post-§7 Sign-Off \& Post-D5 Approval; 1 consumer GPU):}
-  \begin{enumerate}
-    \item \textit{Dual-Regime Testbed:} Include \textbf{both} \texttt{CIFAR-100-C} (clean + 15 corruptions, IID + Dirichlet correlated streams) \textbf{and} clean fine-grained \texttt{Flowers102}/\texttt{FGVC-Aircraft} (capturing clean \texttt{SigLIP} negative transfer in \texttt{P32-C1}).
-    \item \textit{Zero-Leakage Controls:} Separate legal \textbf{source-fitted Temperature Scaling (TS)} from \textbf{target-fitted TS} (oracle upper bound only). Any \texttt{ORDER11}-style meta-gate (\texttt{P35-C1}) must hold out entire corruption families and backbones; collapse detectors must be class-prior-aware (measuring false-trigger rates on non-collapsing Dirichlet streams).
-    \item \textit{Numeric Kill-Gate:} Drop \texttt{G7} immediately if \texttt{CLIPTTA} (\texttt{P46}) or \texttt{LMR} (\texttt{P34}) + legal source-fitted TS keep ECE increase $< +3$~pp and worst-class / bottom-5\% recall drop $< 2$~pp on \texttt{SigLIP} across both clean fine-grained and Dirichlet-corrupted streams.
-  \end{enumerate}
-\end{itemize}
-
-\section{Pathway D (\texttt{XG01}+\texttt{XG03}/\texttt{XG02} · Tier 3 Local Track): Constrained k-NN Compression}
-
-\begin{itemize}
-  \item \textbf{Mandatory Pre-D5 Blockers:} (1) Audit OpenReview-gated ICLR 2027 \texttt{Certified Stopping} (\texttt{O2}); (2) recover \texttt{runs.csv}/\texttt{X1\_X2.html} (or declare fresh rebuild); (3) promote verified \texttt{E01}--\texttt{E25} rows into \repo{notes/evidence.csv}; (4) lock byte-cap boundary $B$ (pre-embedded vector-index bytes excluding shared encoder, OR total encoder + PCA basis + k-NN bank bytes).
-  \item \textbf{Pilot-0 Protocol (Post-Blockers \& Post-D5 Approval; CPU-only):}
-  \begin{enumerate}
-    \item \textit{Step 1 (\texttt{XG03} 4-Branch Mechanism Matrix):} Fix prototype selector (\texttt{farthest-first} and \texttt{class-balanced k-medoids} tested separately), $k$, distance metric, and train-fold scaling on \texttt{MNIST} and bounded \texttt{CIFAR-10}. Run \textbf{Branch~1} (orig.\ geometry IDs + full-train PCA), \textbf{Branch~2} (PCA geometry IDs + full-train PCA; isolates ID shift), \textbf{Branch~3} (Branch~1 IDs + subset-refit PCA; isolates refit), \textbf{Branch~4} (Branch~2 IDs + subset-refit PCA), and identical-ID \textbf{Control}.
-    \item \textit{Step 2 (\texttt{XG02} Diagnostic):} Test if \texttt{overlap + vote margin} predicts per-class \texttt{correct $\to$ wrong} flips better than \texttt{margin} alone.
-    \item \textit{Step 3 (\texttt{XG01} Constrained Selection):} Compare nested and equal-count (\texttt{dim-$M$} vs \texttt{joint-$M$}) grids using disagreement-aware importance-weighted estimators (plus uniform random baseline), explicit Type~I risk $\alpha$, and separate \texttt{known $N_c$} vs \texttt{unknown $N_c$} modes.
-    \item \textit{Hard Stop Criteria:} Stop active-search development if (a) \texttt{dim} alone already satisfies $D(f)\le \tau$ within byte cap $B$, (b) \texttt{O2} already solves the exact stopping problem, or (c) the simple rule \textit{``expand to \texttt{joint} only when \texttt{dim} fails $D(f)\le \tau$ within $B$''} matches adaptive search.
-  \end{enumerate}
-\end{itemize}
+(i)~\textbf{\texttt{O1}} (\texttt{L-TTA}, ICLR 2026): \textbf{RESOLVED in \texttt{S28-1}} (\texttt{P53-C1});
+(ii)~\textbf{\texttt{O2}} (\textit{Certified Stopping for Active Model Selection}, ICLR 2027, \nolinkurl{openreview.net/forum?id=n7HVyAoPNh}): behind anti-bot verification (blocks \texttt{XG01});
+(iii)~\textbf{\texttt{O3}} (Bitterwolf et al., \nolinkurl{openreview.net/pdf?id=QxIXCVYJ2WP}, logged in \texttt{S30}): direct PDF blocked (indexed snippets only; not used to exclude prior art).
 
 \section{Compact Comparison Matrix \& Mutually Exclusive Decision Tree}
 
 \begin{table}[h]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabularx}{\textwidth}{L{2.2cm} Y Y Y Y}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\textwidth}{L{1.75cm} Y Y Y Y Y}
 \toprule
-\textbf{Criterion} & \textbf{Pathway A (\texttt{G1})} & \textbf{Pathway B (\texttt{G6})} & \textbf{Pathway C (\texttt{G7})} & \textbf{Pathway D (\texttt{XG01})} \\
+\textbf{Criterion} & \textbf{Pathway A (\texttt{G1})} & \textbf{Pathway B (\texttt{G6})} & \textbf{Pathway C (\texttt{G7})} & \textbf{Pathway E (\texttt{G9})} & \textbf{Pathway D (\texttt{XG01})} \\
 \midrule
-\textbf{Governance} & Tier 1 (In-scope) & Tier 2 (Needs §7) & Tier 2 (\textbf{Deferred}: \texttt{O1}) & Tier 3 (\textbf{Out-of-ledger}) \\
-\textbf{Compute} & 1 GPU (2h) $\to$ CPU & 1 consumer GPU & 1 consumer GPU & CPU-only \\
-\textbf{Key Asset} & 0 overlaps (\texttt{S1}--\texttt{S27}) & Highest venue ceiling & 5 peer-reviewed anchors & Deep k-NN mechanics \\
-\textbf{Kill Risk} & \texttt{Rule E}/LOO beats \texttt{B} & Set size / $<50\%$ accept & Source-TS + \texttt{CLIPTTA} & \texttt{O2} overlap / free labels \\
+\textbf{Governance} & Tier 1 (Held in \texttt{D4}) & Tier 2 (Needs §7) & Tier 2 (§7; \texttt{O1} cleared) & Tier 2 Prelim. (§7 + EGM) & Tier 3 (Out-of-ledger: \texttt{O2}) \\
+\textbf{Compute} & 1 GPU (2h) $\to$ CPU & 1 consumer GPU & 1 consumer GPU & 1 GPU (1-Lip CNN) & CPU-only \\
+\textbf{Key Asset} & Lowest GPU; fits \texttt{TAO} Q1--2 (\texttt{S30} narrowed) & Highest venue ceiling & 6 peer-reviewed anchors & Fits \texttt{TAO} Q1 + \texttt{LipCache} limits & Deep k-NN mechanics \\
+\textbf{Kill Risk} & $A=B$ / \texttt{Rule D,E,CV} beats \texttt{B} & Set size / $<50\%$ accept & Source-TS + \texttt{CLIPTTA} & $K=100$ collapse / \texttt{Gatekeeper} & \texttt{O2} overlap / free labels \\
 \bottomrule
 \end{tabularx}
-\caption{Side-by-side comparison of the four concrete research entry pathways.}
+\caption{Side-by-side comparison of the five candidate research pathways post-\texttt{S30} \& \repo{FINAL.md}.}
 \end{table}
 
+\clearpage
 \begin{figure}[h]
 \centering
-\resizebox{\linewidth}{!}{%
+\resizebox{0.75\linewidth}{!}{%
 \begin{tikzpicture}[
   q/.style={rectangle, rounded corners=2mm, draw=primary, fill=lightbg,
-            text width=4.8cm, align=center, font=\footnotesize, minimum height=1.1cm},
+            text width=4.8cm, align=center, font=\footnotesize, minimum height=0.92cm},
   ans/.style={rectangle, rounded corners=2mm, draw=okgreen, fill=okbg,
-              text width=4.5cm, align=center, font=\footnotesize, minimum height=1.05cm},
+              text width=4.8cm, align=center, font=\footnotesize, minimum height=0.88cm},
   def/.style={rectangle, rounded corners=2mm, draw=accent, fill=warnbg,
-              text width=4.5cm, align=center, font=\footnotesize, minimum height=1.05cm},
+              text width=4.8cm, align=center, font=\footnotesize, minimum height=0.88cm},
   arr/.style={-{Stealth[length=2.2mm]}, thick, color=primary},
-  lbl/.style={font=\scriptsize\bfseries, fill=white, inner sep=1.5pt}
+  lbl/.style={font=\scriptsize\bfseries, fill=white, inner sep=1.2pt}
 ]
   \node[q] (q1) {\textbf{Q1:} Stay strictly in-scope (no §7 vote) OR lowest-GPU fastest first paper?};
-  \node[ans, right=2.2cm of q1] (pa) {\textbf{Choose Pathway A (\texttt{G1})}\\In-scope \#1 · 2h GPU $\to$ CPU\\(Fallback if killed $\to$ Q2)};
+  \node[ans, right=2.95cm of q1] (pa) {\textbf{Hold Pathway A (\texttt{G1} · \texttt{RQ-A}) in \texttt{D4}}\\Check $K\le 100$ \& \texttt{L4} before D5 (\texttt{FINAL.md})\\(Fallback if killed $\to$ Q2)};
 
-  \node[ans, below=0.55cm of pa] (pb) {\textbf{Choose Pathway B (\texttt{G6})}\\Recommended B/C tie-breaker\\(\texttt{SCRC} \& \texttt{Kandinsky} audited)};
-  \node[q] (q2) at (q1 |- pb) {\textbf{Q2:} §7 expansion + 1 GPU approved? Safety/abstention vs corruption TTA?};
+  \node[ans, below=0.26cm of pa] (pb) {\textbf{Choose Pathway B (\texttt{G6} · \texttt{RQ-B})}\\Selective safety \& tail conformal\\(\texttt{SCRC} \& \texttt{Kandinsky} audited)};
+  \node[q] (q2) at (q1 |- pb) {\textbf{Q2:} §7 expansion + 1 GPU approved? Which Tier-2 priority fits the advisor's target?};
 
-  \node[def, below=0.55cm of pb] (pc) {\textbf{Audit \texttt{O1} (\texttt{L-TTA}) $\to$ Pathway C (\texttt{G7})}\\Online corruption gating\\(Fallback if killed $\to$ \texttt{G6})};
+  \node[ans, below=0.26cm of pb] (pc) {\textbf{Choose Pathway C (\texttt{G7} · \texttt{RQ-C})}\\Online VLM-TTA gating\\(\texttt{L-TTA} cleared in \texttt{S28}; fallback $\to$ \texttt{G6})};
 
-  \node[def, below=0.55cm of pc] (pd) {\textbf{Audit \texttt{O2} + \texttt{runs.csv} $\to$ Pathway D}\\Start \texttt{XG03} $\to$ \texttt{XG02} $\to$ \texttt{XG01}\\(Promote CSV + lock byte cap $B$)};
+  \node[ans, below=0.26cm of pc] (pe) {\textbf{Choose Pathway E (\texttt{G9} · \texttt{RQ-E})}\\Certified small-CNN cache (\texttt{LipCache})\\(\texttt{S30} checked MM'21/ICML'22; needs EGM)};
+
+  \node[def, below=0.26cm of pe] (pd) {\textbf{Audit \texttt{O2} + \texttt{runs.csv} $\to$ Pathway D (\texttt{RQ-D})}\\Start \texttt{XG03} $\to$ \texttt{XG02} $\to$ \texttt{XG01}\\(Promote CSV + lock byte cap $B$)};
   \node[q] (q3) at (q1 |- pd) {\textbf{Q3:} Advisor mandates Dec 26 \texttt{X1$\times$X2} k-NN compression study?};
 
+  \coordinate (bus) at ($(q2.east)+(0.32,0)$);
   \draw[arr] (q1) -- node[lbl, above]{YES} (pa);
   \draw[arr] (q1) -- node[lbl, left]{NO} (q2);
-  \draw[arr] (q2) -- node[lbl, above]{Safety / CP} (pb);
-  \draw[arr] (q2.south east) -- ++(0.35,0) |- node[lbl, pos=0.76, above]{Corruptions / TTA} (pc.west);
+  \draw[thick, color=primary] (q2.east) -- (bus);
+  \draw[arr] (bus) -- node[lbl, above]{Safety / CP} (pb.west);
+  \draw[arr] (bus) |- node[lbl, pos=0.73, above]{Corruptions / TTA} (pc.west);
+  \draw[arr] (bus) |- node[lbl, pos=0.76, above]{Small-CNN Cache} (pe.west);
   \draw[arr] (q2) -- node[lbl, left]{NO} (q3);
   \draw[arr] (q3) -- node[lbl, above]{YES} (pd);
 \end{tikzpicture}%
 }
-\caption{Mutually exclusive Day-1 decision tree for the team (\texttt{tducn}, Tony, Ân) and advisor meeting.}
+\caption{Mutually exclusive Day-1 decision tree for the team (\texttt{tducn}, Tony, Ân) and advisor meeting (updated post-\texttt{S30} \& \repo{FINAL.md}).}
 \end{figure}
 
-\textbf{Day-1 Pre-Meeting Zero-GPU Checklist:} (1)~Assign one human second reader in \repo{.tmb/DELEGATES.md} to verify anchor evidence rows of the leading pathway; (2)~manually download and audit \texttt{O1} (\texttt{L-TTA}) if considering \texttt{G7}, or \texttt{O2} (\texttt{Certified Stopping}) if considering \texttt{XG01}; (3)~check exact per-class test counts on \texttt{ImageNet-R}/\texttt{ImageNet-Sketch} (for \texttt{G6}) or locate \texttt{runs.csv} + real byte cap $B$ (for \texttt{XG01}); (4)~lock $\delta$ before viewing any test metric.
+\textbf{Day-1 Pre-Meeting Zero-GPU Checklist:} (1)~Complete the focused 5-item human \texttt{L4} second-reader package in \repo{.tmb/DELEGATES.md} §3.1 and verify $A \ne B$ frequency at $K \le 100$ before moving \texttt{G1} to D5 (\repo{FINAL.md}); (2)~if considering Pathway~E (\texttt{G9}), complete full counterevidence review (beyond \texttt{P70-C1}) plus an EGM review; (3)~if considering Pathway~D (\texttt{XG01}), manually audit \texttt{O2} (\texttt{Certified Stopping}) and recover \texttt{runs.csv} + byte cap $B$; (4)~lock $\delta$ and guardrail $-\varepsilon$ before viewing any test metric.
+
+\section{Single-RQ Transition Template for Phase D5 (\texorpdfstring{\repo{proposal.md}}{proposal.md})}\label{sec:d5template_en}
+
+\begin{summarybox}[Mandatory Structure for Phase D5 (\texttt{proposal.md}) or a Paper Once 1 Pathway Is Chosen]
+This \repo{main.pdf} volume serves Phases \texttt{D1}--\texttt{D4} and therefore keeps five independent open pathways (\texttt{RQ-A}--\texttt{RQ-E}) side by side; the authoritative pre-\texttt{D4.5} verdict (holding \texttt{G1} in \texttt{D4} post-\texttt{S30}) lives in \repo{FINAL.md}, while the original \texttt{S29} rationale mapping \texttt{TAO.md} and \texttt{Rule E} lives in \repo{D5_reason.md}. Once the team and advisor \textbf{lock at most ONE pathway} and pass Gate \texttt{D4.5}, \repo{topics/03_model_selection_and_research_gaps/proposal.md} (\texttt{D5}) switches to a strictly linear, single-topic academic structure:
+\begin{enumerate}
+  \item \textbf{One Locked Falsifiable Research Question at the Top:} Prespecify data, constraints, intervention, comparator, and metric with unit.
+  \item \textbf{Focused Related Work for That Single RQ:} Retain only studies directly addressing the selected question (omitting unrelated historical or alternative candidate branches).
+  \item \textbf{Exact Research Gap Statement:} Pinpoint what remains unanswered and why existing evidence is insufficient under the AHRQ/Robinson taxonomy.
+  \item \textbf{Falsifiable Experimental Protocol \& Stop Rules:} Lock datasets, leakage-free splits, baselines, compute budget, and \texttt{Kill-Gate} before running any model.
+\end{enumerate}
+\end{summarybox}
 
 % ==============================================================================
 % CHAPTER 7: EGM AUDIT, EVIDENCE LEDGER & BIBLIOGRAPHY
@@ -612,7 +796,7 @@ Under \repo{.tmb/PLAN.md} §5--§6, the team must select \textbf{at most ONE pri
 
 \section{Independent Adversarial Audit (EGM Goldfish Review --- 27 December 2026)}
 
-Three fresh-context Goldfish subagents independently audited \repo{research-pathways.md} against \repo{notes/evidence.csv}, \repo{logs/source-search-history.md}, \repo{.tmb/PLAN.md}, and \repo{tasks/task2612/} without prior conversation context. Every P0, Major, and Comprehension defect was resolved before compiling this report:
+Three fresh-context Goldfish subagents independently audited \repo{research-pathways.md} against \repo{notes/evidence.csv}, \repo{logs/source-search-history.md}, \repo{.tmb/PLAN.md}, and \repo{tasks/task2612/} without prior conversation context. Every P0, Major, and Comprehension defect was resolved:
 
 \begingroup\footnotesize\setlength{\tabcolsep}{4.5pt}
 \begin{longtable}{L{3.55cm} L{5.9cm} L{5.9cm}}
@@ -620,15 +804,15 @@ Three fresh-context Goldfish subagents independently audited \repo{research-path
 \textbf{Goldfish Role} & \textbf{Key Defects Caught} & \textbf{Exact Resolution Applied} \\
 \midrule
 \endhead
-\textbf{Hostile Design Critic}\newline{\scriptsize(\texttt{egm-design})} & Scope conflation \& pre-D5 GPU contradictions; \texttt{G6} binary \texttt{Waterbirds} degeneracy, omitted \texttt{PCC}/\texttt{CALCoDe}/\texttt{SCRC} baselines, calibration leakage, \& 100\%-hard-class abstention loophole; \texttt{G7} leaky target-TS kill-test, \texttt{ORDER11} meta-leakage, \& missing clean fine-grained \texttt{SigLIP}; \texttt{G1} \texttt{CIFAR-10} saturation \& omitted continuous loss/LOO-CV; \texttt{XG01} uncounted encoder bytes. & Enforced strict 3-tier governance \& uniform pre-D5 gate; downgraded \texttt{G7}/\texttt{XG01} to Deferred pending \texttt{O1}/\texttt{O2}; added \texttt{PLAN.md} §5 4-column table; fixed all four Pilot-0 protocols, baselines, disjoint splits, and \texttt{AND}/3-way kill-gates. \\
-\textbf{Traceability Auditor}\newline{\scriptsize(\texttt{egm-codebase-details})} & Verified \textbf{63/63} \texttt{evidence.csv} rows and all \texttt{D3.1}--\texttt{D3.4}/\texttt{S27} numbers exact; caught \texttt{25+3} local row split (\texttt{E01}--\texttt{E25} vs \texttt{N01}--\texttt{N03}), stale \texttt{gap-synthesis.md} §7 index, \texttt{G6} \texttt{AND}/\texttt{OR} drift, \texttt{P32-C1} rounding, and unlogged \texttt{TTABC}/\texttt{CLIPTTA} links. & Corrected local counts and paths; updated \texttt{gap-synthesis.md} §7 \& §6.3; restored exact \texttt{P32-C1} numbers (\texttt{+5.46..+46.88}~pp) and \texttt{TPT} scoping; logged \texttt{O1}/\texttt{O2} and official code links in \texttt{source-search-history.md}. \\
-\textbf{Naive Reader Auditor}\newline{\scriptsize(\texttt{egm-comprehension})} & Undefined Pathway~D symbols ($f_0, D(f), \Delta S = \Delta A - \Delta M$, $>2r$, denominator counterexample); unexpanded acronyms; overloaded symbols (\texttt{A--D}, $R$, $m$, $k$); non-exclusive decision tree; wide tables for bilingual LaTeX. & Added Chapter~1 Pipeline Spine \& Notation Glossary; disambiguated $m_{\text{val}}$/$m_{\text{cal}}$, $N_{\text{resamp}}$, \texttt{Branch 1--4}, \texttt{dim-$M$}; defined all Pathway~D math inline; built mutually exclusive decision tree and compact tables. \\
+\textbf{Hostile Design Critic}\newline{\scriptsize(\texttt{egm-design})} & Scope conflation \& pre-D5 GPU contradictions; \texttt{G6} binary \texttt{Waterbirds} degeneracy, omitted \texttt{PCC}/\texttt{CALCoDe}/\texttt{SCRC} baselines, calibration leakage, \& 100\%-hard-class abstention loophole; \texttt{G7} leaky target-TS kill-test, \texttt{ORDER11} meta-leakage, \& missing clean fine-grained \texttt{SigLIP}; \texttt{G1} \texttt{CIFAR-10} saturation \& omitted continuous loss/LOO-CV; \texttt{XG01} uncounted encoder bytes. & Enforced strict 3-tier governance \& uniform pre-D5 gate; kept \texttt{XG01} deferred pending \texttt{O2} (former \texttt{O1} resolved in \texttt{S28}); added \texttt{PLAN.md} §5 4-column table; fixed all four Pilot-0 protocols, baselines, disjoint splits, and \texttt{AND}/3-way kill-gates. \\
+\textbf{Traceability Auditor}\newline{\scriptsize(\texttt{egm-codebase-details})} & Verified all \texttt{evidence.csv} rows and \texttt{D3.1}--\texttt{D3.4}/\texttt{S27} numbers exact; caught \texttt{25+3} local row split (\texttt{E01}--\texttt{E25} vs \texttt{N01}--\texttt{N03}), stale \texttt{gap-synthesis.md} §7 index, \texttt{G6} \texttt{AND}/\texttt{OR} drift, \texttt{P32-C1} rounding, and unlogged \texttt{TTABC}/\texttt{CLIPTTA} links. & Corrected local counts and paths; updated \texttt{gap-synthesis.md} §7 \& §6.3; restored exact \texttt{P32-C1} numbers (\texttt{+5.46..+46.88}~pp) and \texttt{TPT} scoping; logged \texttt{O2} and official code links and synced \texttt{S28} (\texttt{P53}--\texttt{P54}). \\
+\textbf{Naive Reader Auditor}\newline{\scriptsize(\texttt{egm-comprehension})} & Undefined Pathway~D symbols ($f_0, D(f), \Delta S = \Delta A - \Delta M$, $>2r$, denominator counterexample); unexpanded acronyms; overloaded symbols (\texttt{A--D}, $R$, $m$, $k$); non-exclusive decision tree; wide tables for bilingual LaTeX. & Added Chapter~1 Pipeline Spine \& Notation Glossary; disambiguated $m_{\text{val}}$/$m_{\text{cal}}$/$n_{\text{test}}$, $N_{\text{resamp}}$, \texttt{Branch 1--4}, \texttt{dim-$M$}; defined all Pathway~D math inline; restructured Chapter~5 into self-contained RQ-first blocks. \\
 \bottomrule
 \caption{Summary of the 3-agent EGM Goldfish independent review (does not replace human second-reader sign-off).}
 \end{longtable}
 \endgroup
 
-\section{Complete Evidence Ledger Index (\texorpdfstring{\repo{notes/evidence.csv}}{notes/evidence.csv}: 63 Verified Rows)}
+\section{Complete Evidence Ledger Index (\texorpdfstring{\repo{notes/evidence.csv}}{notes/evidence.csv}: 81 Verified Rows)}
 
 \begingroup\footnotesize\setlength{\tabcolsep}{4.5pt}
 \begin{longtable}{L{3.0cm} L{2.1cm} L{10.4cm}}
@@ -641,9 +825,13 @@ Three fresh-context Goldfish subagents independently audited \repo{research-path
 \texttt{P16-C1..P26-C1} & \texttt{S25} & 11 rows: 5 \texttt{S24} leads (\texttt{LOVM}, \texttt{OOD-Chameleon}, \texttt{ACE}, \texttt{MARLA}, \texttt{ITM}) + Sarridis, LAION-C, SpuriVerse, MMVP, CDIM, $A^2$. \\
 \texttt{P27-C1..P39-C1} & \texttt{S26} & 13 rows: Expanded-scope \texttt{G6}--\texttt{G8} (\texttt{2608.19376}, \texttt{2611.00026}, \texttt{Conf-OT}, \texttt{CALCoDe}, \texttt{PCC}, \texttt{TTA-VLM}, \texttt{UnInfo}, \texttt{LMR}, \texttt{ORDER11}, \texttt{Anzaku}, \texttt{ReGT}, \texttt{REVEAL}, Herzog CVPR'26). \\
 \texttt{P40-C1..P52-C1} & \texttt{S27} & 14 rows (13 arXiv PDFs): \texttt{D3.1}--\texttt{D3.4} (Bruna--Mallat, ResNet, ConvNeXt, DINOv2) + \texttt{SCRC}, \texttt{Kandinsky CP}, \texttt{CLIPTTA}, \texttt{TTABC}, \texttt{2503.18258}, \texttt{RCAP}, \texttt{2610.06846}, TMLR'25 \texttt{2307.08187} \& \texttt{2507.07780}. \\
-\texttt{E01..E25, N01..N03} & \texttt{task2612*} & 25 CSV rows + 3 notes (local Tier~3 track, not yet promoted to \repo{notes/evidence.csv}): LDPP, ProtoNN, Müksch, Active Testing, CODA, Pareto Testing, GuideBO, Kuboyama, NCA, SqueezeFit, RAE, Kordos, NUCS, REDUCR, Li, Liu--Han, Edge CNN, ALT-MAS, Xu, PPAT. \\
+\texttt{P53-C1..P54-C1} & \texttt{S28} & 2 rows: \texttt{L-TTA} (official ICLR 2026 PDF, 39 pp., resolving former \texttt{O1} for \texttt{G7}) \& \texttt{arXiv:2612.32927} (Feng Dec 2026, \texttt{RA-LAST}/\texttt{PI-LAST}), plus arXiv sweeps \texttt{S28-3}/\texttt{S28-4}. \\
+\texttt{P55-C1..P58-C1} & \texttt{S29} & 4 rows (4 arXiv PDFs): \texttt{LipCache} (\texttt{2608.13144v1}), \texttt{CascadePerturb} (\texttt{2608.17711v2}), \texttt{GATEKEEPER} (NeurIPS'25 \texttt{2502.19335v3}), \texttt{Model Stitching} (CVPR'26 \texttt{2603.12433v3}) for prelim. \texttt{G9}. \\
+\texttt{P59-C1..P70-C1} & \texttt{S30} & 12 rows (\repo{FINAL.md}, 28 Dec): 3-wave OpenAlex (970$\to$97 IDs), \texttt{Zhang Boundary Mass}, \texttt{Marchenko--Somov}, \texttt{Liu}, \texttt{Nikolaou}, \texttt{ProME}, \texttt{CCDB}, \texttt{LaBonte}, \texttt{Narasimhan--Menon}, \texttt{CAPRA}/\texttt{Fisher-Glass}, \texttt{ImageNet-X}/\texttt{DS3Lab} DP, and \texttt{G9} mechanism check (\texttt{DeepCache}/\texttt{Semantic Memory}/\texttt{RetrievalGuard}). \\
+\texttt{L1--L3 Audit} & \texttt{PLAN1.md} & 62 PDFs + 3 GitHub code/CSV checks + 4 arXiv backups (\repo{notes/verification-audit.md}): 353 numeric tokens (0 fabricated), \texttt{P06}/\texttt{P13}/\texttt{P22}/\texttt{P32}/\texttt{P50 v2}/\texttt{P54}/\texttt{P55} patched. \texttt{L4} open in \repo{.tmb/DELEGATES.md} §3.1. \\
+\texttt{E01..E25, N01..N03} & \texttt{task2612*} & 25 CSV rows + 3 notes (local Tier~3 track, not yet promoted to \repo{notes/evidence.csv}): LDPP, ProtoNN, M\"uksch, Active Testing, CODA, Pareto Testing, GuideBO, Kuboyama, NCA, SqueezeFit, RAE, Kordos, NUCS, REDUCR, Li, Liu--Han, Edge CNN, ALT-MAS, Xu, PPAT. \\
 \bottomrule
-\caption{Consolidated traceability index across repository and local research records.}
+\caption{Consolidated traceability index across repository (81 rows \texttt{P01}--\texttt{P70}) and local research records (25+3 rows).}
 \end{longtable}
 \endgroup
 
@@ -684,9 +872,9 @@ Three fresh-context Goldfish subagents independently audited \repo{research-path
     H. Naganuma et al. (TMLR 04/2025), \textit{An Empirical Study of Pre-trained Model Selection for OOD Generalization and Calibration} (\url{https://arxiv.org/abs/2307.08187});
     M. Roschewitz et al. (TMLR 10/2025), \textit{Where Are We with Calibration Under Dataset Shift in Image Classification?} (\url{https://arxiv.org/abs/2507.07780}).
 
-  \item \textbf{VLM/OOD Failures \& Expanded Frontier (\texttt{P21}--\texttt{P39}, \texttt{P44}--\texttt{P47}):}
+  \item \textbf{VLM/OOD Failures \& Expanded Frontier (\texttt{P21}--\texttt{P39}, \texttt{P44}--\texttt{P47}, \texttt{P53}--\texttt{P54}):}
     I. Sarridis et al. (ACM MM 2026), \textit{Scaling Vision-Language Models Is Not Enough to Mitigate Bias} (\url{https://arxiv.org/abs/2607.28211});
-    Z. Li et al. (ICML 2025), \textit{LAION-C} (\url{https://proceedings.mlr.press/v267/li25x.html});
+    F. Li et al. (ICML 2025), \textit{LAION-C} (\url{https://proceedings.mlr.press/v267/li25aw.html});
     Yang et al. (NeurIPS 2025 D\&B), \textit{Escaping the SpuriVerse} (\url{https://arxiv.org/abs/2506.18322});
     S. Tong et al. (CVPR 2024), \textit{Eyes Wide Shut? (MMVP)} (\url{https://arxiv.org/abs/2401.06209});
     Kim et al. (NeurIPS 2026), \textit{Bridging CLIP with DINO (CDIM)} (\url{https://arxiv.org/abs/2611.04489});
@@ -703,11 +891,31 @@ Three fresh-context Goldfish subagents independently audited \repo{research-path
     Huang et al. (ACM MM 2026), \textit{Local Margin Restoration (LMR)} (\url{https://arxiv.org/abs/2608.02216});
     M. Lafon et al. (NeurIPS 2025), \textit{CLIPTTA: Robust Contrastive Vision-Language Test-Time Adaptation} (\url{https://arxiv.org/abs/2507.14312});
     J. Huang et al. (NeurIPS 2026), \textit{What Drives Test-Time Adaptation for CLIP? (TTABC)} (\url{https://arxiv.org/abs/2606.14299});
+    J. Wang et al. (ICLR 2026), \textit{Long-tailed Test-Time Adaptation for Vision-Language Models (L-TTA)} (\url{https://proceedings.iclr.cc/paper_files/paper/2026/file/4d4e0ab9d8ff180bf5b95c258842d16e-Paper-Conference.pdf});
+    Q. Feng (Dec 2026), \textit{Exposure-Gated Logit Standardization for Non-IID Test-Time Adaptation of VLMs} (\url{https://arxiv.org/abs/2612.32927});
     Jhawar \& Wang (2026), \textit{ORDER11 Stream-Order TTA Selection} (\url{https://arxiv.org/abs/2609.11235});
     Anzaku et al. (2025), \textit{PatchML / ImageNetV2-ML} (\url{https://arxiv.org/abs/2412.18409});
     Kisel et al. (2026), \textit{ReGT} (\url{https://arxiv.org/abs/2603.06578});
     Pang et al. (2025), \textit{REVEAL} (\url{https://arxiv.org/abs/2505.16149});
     Herzog \& M\"uller (CVPR 2026), \textit{Reevaluating the Intra-Modal Misalignment Hypothesis in CLIP} (\url{https://arxiv.org/abs/2603.16100}).
+
+  \item \textbf{Small-CNN Feature Reuse, Certified Caching \& Cascades (\texttt{S29}, \texttt{P55}--\texttt{P58}):}
+    Z. Xiang, Y. Chen, F. Ying, B. Zhou, H. Zhao \& S. Dustdar (Aug 2026), \textit{LipCache: A Local Inference Proxy with Certified Caching for Edge Image Classification Service} (\url{https://arxiv.org/abs/2608.13144});
+    P. Mitra, J. Kushwaha \& F. Bie\ss mann (Aug 2026), \textit{Accuracy and Robustness of Model Cascades Under Data Perturbations} (\url{https://arxiv.org/abs/2608.17711});
+    S. Rabanser et al. (NeurIPS 2025), \textit{GATEKEEPER: Improving Model Cascades Through Confidence Tuning} (\url{https://arxiv.org/abs/2502.19335});
+    Z. Mai et al. (CVPR 2026), \textit{Revisiting Model Stitching in the Foundation Model Era} (\url{https://arxiv.org/abs/2603.12433}).
+
+  \item \textbf{S30 G1 Adversarial Counterevidence \& Public-Prediction Diagnostics (\texttt{P59}--\texttt{P70}):}
+    S. Zhang et al. (NeurIPS 2026), \textit{Boundary Mass in Feature Space as a Label-Budget Diagnostic for Representations} (\url{https://arxiv.org/abs/2611.11525});
+    A. Marchenko \& O. Somov (2026), \textit{Inflated, Deflated, Model-Specific: What a Worst-Group Gain from Prompt Optimization Measures} (\url{https://arxiv.org/abs/2611.40858});
+    J. Liu et al. (2026), \textit{Reliability-Aware Checkpoint Selection for Domain Generalization} (\url{https://arxiv.org/abs/2609.39934});
+    N. Nikolaou (2026), \textit{Can We Skip Validation?} (\url{https://arxiv.org/abs/2612.00586});
+    Q. Wang et al. (2026), \textit{ProME} (\url{https://arxiv.org/abs/2608.13190});
+    Zhao et al. (2025), \textit{CCDB} (\url{https://arxiv.org/abs/2504.17314});
+    LaBonte et al. (NeurIPS 2024); Narasimhan \& Menon (NeurIPS 2021);
+    \textit{CAPRA} (\url{https://arxiv.org/abs/2607.09102}); E. M. Mansouri (2026), \textit{Fisher-Glass Learning} (\url{https://arxiv.org/abs/2611.12702});
+    B. Y. Idrissi et al. (ICLR 2023), \textit{ImageNet-X} (\url{https://arxiv.org/abs/2211.01866});
+    M. Xu et al. (MobiCom 2018, \textit{DeepCache}); Li et al. (2021, \textit{Semantic Memory}, \url{https://arxiv.org/abs/2112.02644}); Wu et al. (ICML 2022, \textit{RetrievalGuard}, \url{https://proceedings.mlr.press/v162/wu22o.html}).
 
   \item \textbf{Tier 3 Constrained k-NN \& Methodology (\texttt{E01}--\texttt{E25}, \texttt{N01}--\texttt{N03}):}
     Villegas \& Paredes (CVPR 2008, LDPP); Gupta et al. (ICML 2017, ProtoNN, \url{https://proceedings.mlr.press/v70/gupta17a.html});

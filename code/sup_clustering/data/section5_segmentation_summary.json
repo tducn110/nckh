@@ -1,0 +1,103 @@
+{
+  "image_size_used": [
+    96,
+    64
+  ],
+  "n_pixels": 6144,
+  "full_bsds_143090_stds_raw_xyYUV": [
+    138.85,
+    92.66,
+    41.75,
+    10.1,
+    9.54
+  ],
+  "full_bsds_143090_stds_scaled_xy3_YUV": [
+    46.28,
+    30.89,
+    41.75,
+    10.1,
+    9.54
+  ],
+  "runs": {
+    "paper_literal_r5_lam15_L1": {
+      "r": 5.0,
+      "lam": 15.0,
+      "metric": "manhattan",
+      "n_iter": 18,
+      "converged": true,
+      "n_clusters": 847,
+      "top5_cluster_sizes": [
+        174,
+        146,
+        135,
+        109,
+        90
+      ],
+      "elapsed_sec": 0.4
+    },
+    "swapped_r15_lam5_L1": {
+      "r": 15.0,
+      "lam": 5.0,
+      "metric": "manhattan",
+      "n_iter": 16,
+      "converged": true,
+      "n_clusters": 57,
+      "top5_cluster_sizes": [
+        638,
+        525,
+        456,
+        446,
+        412
+      ],
+      "elapsed_sec": 2.54
+    },
+    "macro_r18_lam15_L1": {
+      "r": 18.0,
+      "lam": 15.0,
+      "metric": "manhattan",
+      "n_iter": 65,
+      "converged": true,
+      "n_clusters": 25,
+      "top5_cluster_sizes": [
+        1253,
+        1005,
+        900,
+        626,
+        589
+      ],
+      "elapsed_sec": 27.24
+    },
+    "macro_r18_lam15_L2": {
+      "r": 18.0,
+      "lam": 15.0,
+      "metric": "euclidean",
+      "n_iter": 21,
+      "converged": true,
+      "n_clusters": 8,
+      "top5_cluster_sizes": [
+        2792,
+        1218,
+        924,
+        869,
+        270
+      ],
+      "elapsed_sec": 49.51
+    },
+    "bsds_295087_r18_lam15_L1": {
+      "r": 18.0,
+      "lam": 15.0,
+      "metric": "manhattan",
+      "n_iter": 16,
+      "converged": true,
+      "n_clusters": 59,
+      "top5_cluster_sizes": [
+        631,
+        517,
+        488,
+        452,
+        442
+      ],
+      "elapsed_sec": 6.15
+    }
+  }
+}

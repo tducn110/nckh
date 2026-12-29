@@ -1,7 +1,8 @@
-# Local personal task snapshots (PDFs, LaTeX drafts, HTML maps, notes)
-tasks/
-daily.md
-ytd.md
+# Python / virtualenv / bytecode
+code/sup_clustering/.venv/
+.venv/
+__pycache__/
+*.py[cod]
 
 # Local plugin / tool / credential directories
 .licenses/

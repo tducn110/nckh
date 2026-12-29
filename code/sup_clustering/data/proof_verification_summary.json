@@ -1,0 +1,53 @@
+{
+  "part_4_1_lemma1": {
+    "n_iter": 6,
+    "all_steps_strictly_nested": true,
+    "area_monotone_nonincreasing": true,
+    "area_t0": 40.4636,
+    "area_final": 20.3735,
+    "limit_clusters": 3
+  },
+  "part_4_2_lemma2": {
+    "all_other_projections_negative": true,
+    "f_j_strictly_lt_f_jp_all_active": true,
+    "proj_j_t": 0.16641,
+    "proj_jp_t": 0.05824,
+    "proj_j_next": -0.32828,
+    "proj_jp_next": -0.35091,
+    "cannot_overtake_verified": true,
+    "adversarial_10k_overtakes_cutoff_r15": 1,
+    "adversarial_10k_overtakes_smooth_no_cutoff": 0,
+    "adversarial_max_xjp_minus_xj": 0.000992,
+    "adversarial_counterexample": {
+      "delta": 0.03979,
+      "x_j_next": -0.24512,
+      "x_jp_next": -0.24413,
+      "xjp_minus_xj": 0.000992,
+      "boundary_straddling_indices": [
+        0
+      ]
+    }
+  },
+  "part_4_3_peeloff_C2": {
+    "n_omega1": 87,
+    "n_non_omega1": 9,
+    "c2_area_t0": 4.9396,
+    "c2_area_peak": 7.0273,
+    "c2_peak_iter": 1,
+    "c2_area_expanded_verified": true,
+    "first_zero_cross_influence_iter": 1,
+    "c2_area_final": 0.0,
+    "total_converged_clusters": 4
+  },
+  "part_4_4_theorem1": {
+    "paper_eq2_clusters": 3,
+    "paper_eq2_iters": 5,
+    "gaussian_strict_pos_clusters": 1,
+    "gaussian_strict_pos_iters": 45,
+    "gaussian_converged": true,
+    "zero_self_weight_converged": false,
+    "zero_self_weight_final_disp": 2.0,
+    "increasing_kernel_clusters": 1,
+    "increasing_kernel_iters": 11
+  }
+}

@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NCKH — Bản đồ tương tác VLM &amp; Generative Failure Modes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Exact design tokens from portfolioNew/src/styles/theme.css */
+      --canvas: #faf6f5;
+      --surface: #fdfcfb;
+      --ink: #1b1a1a;
+      --ink-2: #625d5b;
+      --red: #b90e12;
+      --red-deep: #a10f12;
+      --red-bright: #e51b23;
+      --border: #d8d1ce;
+
+      --green: #166534;
+      --green-bg: #f0fdf4;
+      --amber: #92400e;
+      --amber-bg: #fffbeb;
+      --red-bg: #fef2f2;
+      --ink-bg: #f3efed;
+
+      --font-heading: "Manrope", system-ui, sans-serif;
+      --font-body: "Inter", system-ui, sans-serif;
+      --font-display: "Anton", Impact, "Liberation Sans Narrow", var(--font-heading);
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+      --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+      --t-fast: 160ms;
+      --t-med: 280ms;
+      --press-icon: 0.94;
+      --press-surface: 0.98;
+
+      --header-h: 64px;
+      --drawer-w: 390px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* ---------------- Top Editorial Header ---------------- */
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--header-h);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 16px;
+      background: rgba(250, 246, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 0 0 auto;
+    }
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--red);
+      color: var(--surface);
+      font: 400 18px/1 var(--font-display);
+      letter-spacing: 0.04em;
+      flex: none;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-eyebrow {
+      font: 600 10px/1 var(--font-mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 3px;
+    }
+    .brand-title {
+      font: 800 15px/1.15 var(--font-heading);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 200px;
+      max-width: 300px;
+      min-width: 140px;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-2);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px 0 34px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      font-size: 13px;
+      transition: border-color var(--t-fast) var(--ease-out);
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--ink);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .pill {
+      height: 30px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--ink-2);
+      font: 600 12px/1 var(--font-body);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+    }
+    .pill:hover { color: var(--ink); }
+    .pill.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    .btn-tool {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      font: 600 12px/1 var(--font-body);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+    }
+    .btn-tool:hover { border-color: var(--ink); }
+    .btn-tool:active { transform: scale(var(--press-surface)); }
+
+    .btn-pin-drag {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+      cursor: grab;
+      user-select: none;
+    }
+    .btn-pin-drag:hover {
+      background: var(--red-deep);
+      border-color: var(--red-deep);
+    }
+    .btn-pin-drag:active { cursor: grabbing; }
+    .q-glyph {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.22);
+      font: 700 12px/1 var(--font-mono);
+    }
+
+    .icon-btn {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+    }
+    .icon-btn:hover { border-color: var(--ink); }
+    .icon-btn:active { transform: scale(var(--press-icon)); }
+
+    .zoom-readout {
+      min-width: 44px;
+      text-align: center;
+      font: 600 11px/1 var(--font-mono);
+      color: var(--ink-2);
+      user-select: none;
+    }
+
+    /* ---------------- Main Workspace ---------------- */
+    .workspace {
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      display: flex;
+    }
+
+    .canvas-viewport {
+      position: relative;
+      flex: 1 1 auto;
+      overflow: hidden;
+      cursor: grab;
+      background-color: var(--canvas);
+      background-image: radial-gradient(circle, rgba(98, 93, 91, 0.24) 1px, transparent 1px);
+      background-size: 24px 24px;
+      touch-action: none;
+    }
+    .canvas-viewport.panning { cursor: grabbing; }
+
+    .world {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2240px;
+      height: 1080px;
+      transform-origin: 0 0;
+    }
+
+    /* Subtle Column / Layer Bands */
+    .layer-band {
+      position: absolute;
+      top: 24px;
+      height: 980px;
+      border-radius: 16px;
+      border: 1px dashed var(--border);
+      background: rgba(253, 252, 251, 0.45);
+      pointer-events: none;
+    }
+    .layer-label {
+      position: absolute;
+      top: -1px;
+      left: 14px;
+      transform: translateY(-50%);
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font: 600 10px/1.2 var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    .layer-band.accent .layer-label {
+      color: var(--red);
+      border-color: rgba(185, 14, 18, 0.35);
+      background: var(--red-bg);
+    }
+
+    /* Edges SVG Layer */
+    .edges-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .edge-path {
+      fill: none;
+      stroke: #8f8784;
+      stroke-width: 1.75;
+      transition: stroke var(--t-fast) var(--ease-out), stroke-width var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out);
+    }
+    .edge-path.dashed {
+      stroke-dasharray: 6 5;
+      stroke: var(--red);
+    }
+    .edge-path.accent {
+      stroke: var(--red);
+      stroke-width: 2;
+    }
+    .edge-path.dimmed { opacity: 0.16; }
+    .edge-path.highlighted {
+      stroke: var(--ink);
+      stroke-width: 2.6;
+      opacity: 1;
+    }
+    .edge-path.dashed.highlighted,
+    .edge-path.accent.highlighted {
+      stroke: var(--red);
+    }
+    .edge-label-bg {
+      fill: var(--canvas);
+      stroke: var(--border);
+      stroke-width: 0.8;
+      opacity: 0.92;
+    }
+    .edge-label-text {
+      font: 600 10px/1 var(--font-mono);
+      fill: var(--ink-2);
+    }
+    .edge-group.dimmed { opacity: 0.15; }
+
+    /* Nodes */
+    .node {
+      position: absolute;
+      width: 270px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 2px 6px rgba(27, 26, 26, 0.04);
+      cursor: move;
+      user-select: none;
+      z-index: 4;
+      transition: border-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out);
+    }
+    .node:hover {
+      border-color: var(--ink);
+      box-shadow: 0 6px 18px rgba(27, 26, 26, 0.08);
+    }
+    .node.selected {
+      border: 2px solid var(--ink);
+      box-shadow: 0 10px 24px rgba(27, 26, 26, 0.12);
+    }
+    .node.drop-target {
+      border: 2px dashed var(--red) !important;
+      background: var(--red-bg);
+      box-shadow: 0 0 0 5px rgba(185, 14, 18, 0.14);
+    }
+    .node.dimmed { opacity: 0.22; }
+    .node.type-failure { border-left: 4px solid var(--red); }
+    .node.type-gap {
+      border: 1.5px solid var(--red);
+      background: #fffafa;
+    }
+    .node.type-solved { border-left: 4px solid var(--green); }
+    .node.type-conclusion { border-left: 4px solid var(--ink); background: #f7f3f1; }
+
+    .node-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .node-id {
+      font: 600 10px/1 var(--font-mono);
+      letter-spacing: 0.05em;
+      color: var(--ink-2);
+      background: var(--ink-bg);
+      padding: 4px 7px;
+      border-radius: 6px;
+    }
+    .node.type-failure .node-id,
+    .node.type-gap .node-id {
+      color: var(--red);
+      background: var(--red-bg);
+    }
+    .node.type-solved .node-id {
+      color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .node-badges {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .badge-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 18px;
+      padding: 0 6px;
+      border-radius: 99px;
+      font: 600 10px/1 var(--font-mono);
+    }
+    .badge-note {
+      background: var(--ink);
+      color: var(--surface);
+    }
+    .badge-q {
+      background: var(--red);
+      color: #fff;
+    }
+    .badge-src {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+    }
+
+    .node-title {
+      font: 800 13.5px/1.28 var(--font-heading);
+      color: var(--ink);
+      margin: 0 0 5px;
+    }
+    .node-sub {
+      font: 400 12px/1.42 var(--font-body);
+      color: var(--ink-2);
+      margin: 0;
+    }
+    .node-metric {
+      display: inline-block;
+      margin-top: 8px;
+      font: 600 10.5px/1.2 var(--font-mono);
+      color: var(--ink);
+      background: var(--ink-bg);
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+    .node.type-failure .node-metric,
+    .node.type-gap .node-metric {
+      color: var(--red-deep);
+      background: var(--red-bg);
+    }
+
+    /* ---------------- Floating Question Pins (?) ---------------- */
+    .qpin {
+      position: absolute;
+      z-index: 8;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px 5px 6px;
+      border-radius: 99px;
+      border: 2px solid #fff;
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(185, 14, 18, 0.28);
+      cursor: move;
+      user-select: none;
+      max-width: 230px;
+      transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+    }
+    .qpin:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(185, 14, 18, 0.36);
+    }
+    .qpin.selected {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+    .qpin.status-verified {
+      background: var(--green);
+      box-shadow: 0 6px 16px rgba(22, 101, 52, 0.28);
+    }
+    .qpin.status-refuted {
+      background: var(--ink-2);
+      box-shadow: 0 6px 16px rgba(27, 26, 26, 0.24);
+    }
+    .qpin-circle {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.24);
+      font: 700 13px/1 var(--font-mono);
+      flex: none;
+    }
+    .qpin-text {
+      font: 600 11.5px/1.2 var(--font-body);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Ghost Pin while dragging from toolbar */
+    .drag-ghost {
+      position: fixed;
+      z-index: 99;
+      pointer-events: none;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px 6px 7px;
+      border-radius: 99px;
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(185, 14, 18, 0.38);
+      font: 600 12px/1 var(--font-body);
+      transform: translate(-50%, -50%);
+    }
+
+    /* Floating hint bottom-left */
+    .canvas-hint {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(253, 252, 251, 0.94);
+      backdrop-filter: blur(6px);
+      font: 500 11.5px/1.2 var(--font-body);
+      color: var(--ink-2);
+    }
+    .hint-key {
+      font: 600 10px/1 var(--font-mono);
+      padding: 3px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    /* ---------------- Right Inspector Drawer ---------------- */
+    .drawer {
+      position: relative;
+      width: var(--drawer-w);
+      flex: 0 0 var(--drawer-w);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 20;
+      overflow: hidden;
+      transition: width var(--t-med) var(--ease-out), flex-basis var(--t-med) var(--ease-out);
+    }
+    .drawer.collapsed {
+      width: 0;
+      flex-basis: 0;
+      border-left: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      flex: none;
+    }
+    .drawer-eyebrow {
+      font: 600 10px/1 var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+    .drawer-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .d-title {
+      font: 800 19px/1.2 var(--font-heading);
+      color: var(--ink);
+      margin: 6px 0 8px;
+    }
+    .d-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font: 600 10.5px/1 var(--font-mono);
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      color: var(--ink-2);
+    }
+    .tag.red { color: var(--red); border-color: rgba(185, 14, 18, 0.35); background: var(--red-bg); }
+    .tag.green { color: var(--green); border-color: rgba(22, 101, 52, 0.3); background: var(--green-bg); }
+
+    .d-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      color: var(--ink);
+      font: 600 12px/1 var(--font-body);
+      text-decoration: none;
+      transition: border-color var(--t-fast) var(--ease-out);
+    }
+    .d-link:hover { border-color: var(--red); color: var(--red); }
+
+    .d-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .d-section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 700 11px/1 var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      margin: 0 0 10px;
+    }
+    .d-copy {
+      font: 400 13px/1.55 var(--font-body);
+      color: var(--ink);
+      margin: 0;
+    }
+    .d-copy strong { color: var(--ink); }
+
+    .conn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .conn-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 10px;
+      text-align: left;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--canvas);
+      cursor: pointer;
+      transition: border-color var(--t-fast) var(--ease-out);
+    }
+    .conn-item:hover { border-color: var(--ink); }
+    .conn-dir {
+      font: 600 10px/1.3 var(--font-mono);
+      color: var(--red);
+      flex: none;
+      margin-top: 1px;
+    }
+    .conn-name {
+      font: 600 12px/1.3 var(--font-body);
+      color: var(--ink);
+    }
+
+    /* Notes & Question Editor */
+    .field-label {
+      display: block;
+      font: 600 11px/1 var(--font-mono);
+      color: var(--ink-2);
+      margin: 0 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .textarea, .select, .text-input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--canvas);
+      font-size: 13px;
+      line-height: 1.45;
+      transition: border-color var(--t-fast) var(--ease-out);
+    }
+    .textarea { resize: vertical; min-height: 76px; }
+    .textarea:focus, .select:focus, .text-input:focus {
+      outline: none;
+      border-color: var(--ink);
+      background: #fff;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .btn-primary {
+      height: 36px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--red);
+      color: #fff;
+      font: 600 12.5px/1 var(--font-body);
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--red-deep); }
+    .btn-ghost {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--ink);
+      font: 600 12px/1 var(--font-body);
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--ink); }
+    .btn-danger {
+      height: 34px;
+      padding: 0 11px;
+      border: 1px solid rgba(185, 14, 18, 0.35);
+      border-radius: 9px;
+      background: var(--red-bg);
+      color: var(--red);
+      font: 600 12px/1 var(--font-body);
+      cursor: pointer;
+    }
+
+    .note-card, .q-card {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      margin-bottom: 8px;
+    }
+    .note-card-head, .q-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+      font: 600 10.5px/1 var(--font-mono);
+      color: var(--ink-2);
+    }
+    .note-card-text {
+      font: 400 12.5px/1.45 var(--font-body);
+      color: var(--ink);
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .mini-del {
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      cursor: pointer;
+      font: 600 11px/1 var(--font-mono);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    .mini-del:hover { color: var(--red); background: var(--red-bg); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 60;
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--surface);
+      font: 600 12.5px/1 var(--font-body);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .filter-pills { display: none; }
+      .search-wrap { max-width: 190px; }
+      .drawer { position: fixed; right: 0; top: var(--header-h); bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">Q?</div>
+      <div class="brand-text">
+        <span class="brand-eyebrow">NCKH · Interactive Research Map</span>
+        <span class="brand-title">VLM &amp; Generative Failure Modes</span>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" class="search-input" type="search" placeholder="Tìm node, arXiv, ghi chú..." />
+    </div>
+
+    <div class="controls">
+      <div class="filter-pills" id="filterPills" role="tablist" aria-label="Lọc nguồn">
+        <button class="pill active" data-filter="all">Tất cả</button>
+        <button class="pill" data-filter="nckh">Repo nckh</button>
+        <button class="pill" data-filter="arxiv">arXiv mới</button>
+        <button class="pill" data-filter="failure">Lỗi còn tồn tại</button>
+      </div>
+
+      <button id="dragPinBtn" class="btn-tool btn-pin-drag" title="Kéo thả lên canvas hoặc node để tạo dấu hỏi ?">
+        <span class="q-glyph">?</span>
+        <span>Kéo dấu hỏi</span>
+      </button>
+
+      <button id="zoomOutBtn" class="icon-btn" title="Thu nhỏ" aria-label="Thu nhỏ">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
+      </button>
+      <span id="zoomReadout" class="zoom-readout">75%</span>
+      <button id="zoomInBtn" class="icon-btn" title="Phóng to" aria-label="Phóng to">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button id="fitBtn" class="btn-tool" title="Căn vừa màn hình">Fit</button>
+      <button id="resetBtn" class="icon-btn" title="Đặt lại vị trí node mặc định" aria-label="Đặt lại bố cục">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button id="exportBtn" class="btn-tool" title="Xuất ghi chú &amp; dấu hỏi JSON">Export</button>
+      <button id="importBtn" class="btn-tool" title="Nhập JSON đã lưu">Import</button>
+      <input id="importFile" type="file" accept="application/json" hidden />
+      <button id="toggleDrawerBtn" class="icon-btn" title="Ẩn/hiện bảng chi tiết" aria-label="Ẩn/hiện bảng chi tiết">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section id="viewport" class="canvas-viewport" aria-label="Interactive research graph canvas">
+      <div id="world" class="world">
+        <!-- Layer bands injected by JS -->
+        <svg id="edgesSvg" class="edges-svg"></svg>
+        <!-- Nodes & Question pins injected by JS -->
+      </div>
+
+      <div class="canvas-hint">
+        <span><span class="hint-key">Kéo nền</span> Pan</span>
+        <span><span class="hint-key">Cuộn</span> Zoom</span>
+        <span><span class="hint-key">Kéo node</span> Di chuyển</span>
+        <span><span class="hint-key">Kéo ?</span> Gắn câu hỏi vào node/canvas</span>
+        <span><span class="hint-key">Tự động lưu</span> localStorage</span>
+      </div>
+    </section>
+
+    <aside id="drawer" class="drawer" aria-label="Chi tiết node, ghi chú và dấu hỏi">
+      <div class="drawer-header">
+        <span id="drawerEyebrow" class="drawer-eyebrow">Tổng quan</span>
+        <button id="drawerClearBtn" class="btn-ghost" style="height:28px;padding:0 9px;font-size:11px;">Tất cả ghi chú</button>
+      </div>
+      <div id="drawerBody" class="drawer-body"></div>
+    </aside>
+  </main>
+
+  <div id="dragGhost" class="drag-ghost">
+    <span class="q-glyph">?</span>
+    <span>Thả để tạo dấu hỏi</span>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "nckh_vlm_failure_map_v1";
+
+      const LAYERS = [
+        { id: "L1", x: 30,   w: 310, title: "1. Phân rã bài toán (repo nckh)", accent: false },
+        { id: "L2", x: 390,  w: 310, title: "2. Tiến hóa phương pháp (D3)", accent: false },
+        { id: "L3", x: 750,  w: 310, title: "3. Vấn đề đã giải quyết tốt", accent: false },
+        { id: "L4", x: 1110, w: 320, title: "4. 4 chế độ lỗi vẫn tồn tại", accent: true },
+        { id: "L5", x: 1480, w: 310, title: "5. Kết luận chung đã xác lập", accent: false },
+        { id: "L6", x: 1840, w: 330, title: "6. Điểm nối nckh (D4 - D5)", accent: true },
+      ];
+
+      const DEFAULT_NODES = [
+        // L1
+        {
+          id: "A1", layer: "L1", source: "nckh", type: "default", x: 50, y: 120,
+          badge: "P01 · 1957",
+          title: "Thu nhận & Số hóa",
+          sub: "SEAC quét 176×176 bit; nén ngang làm 2 hình khác hẳn trùng diện tích 142.",
+          metric: "46.9% RAM · Mất thông tin",
+          url: "topics/01_image_processing_and_recognition/origins.md",
+          urlLabel: "Mở ghi chú P01 (origins.md)",
+          solves: "Biến ảnh vật lý thành mảng nhị phân và các phép đo cơ bản (đếm vùng, căn tâm, tách biên 3×3).",
+          limits: "Khi nén dữ liệu hoặc gom thành 1 số vô hướng (area = 142), bộ phân loại phía sau không thể khôi phục khác biệt hình dạng."
+        },
+        {
+          id: "A2", layer: "L1", source: "nckh", type: "default", x: 50, y: 340,
+          badge: "P02 · P04 · P03 · P08",
+          title: "Biểu diễn & Bất biến vị trí",
+          sub: "Từ bảng tra cặp điểm (1959), Neocognitron S/C (1979–80) đến trọng số chia sẻ LeCun (1989/1998).",
+          metric: "9,760 params vs 64,660 kết nối",
+          url: "topics/01_image_processing_and_recognition/digits.md",
+          urlLabel: "Mở ghi chú P03/P04 (digits.md)",
+          solves: "Học đặc trưng cục bộ chia sẻ vị trí thay vì căn chỉnh thủ công từng mẫu chữ số.",
+          limits: "P03 chỉ kiểm trên chữ số đã cắt tách sẵn và đặt ngưỡng reject trên test; P04 không có mẫu số test độc lập."
+        },
+        {
+          id: "A3", layer: "L1", source: "nckh", type: "default", x: 50, y: 580,
+          badge: "P06 · P07",
+          title: "Dữ liệu, Nhãn & Đánh giá",
+          sub: "Bag of Keypoints (2004) & ImageNet (2009): lỗi tổng thể che khuất sự sụp đổ của một lớp.",
+          metric: "Phone recall: 70% → 55%",
+          url: "topics/02_datasets_and_evaluation/datasets.md",
+          urlLabel: "Mở ghi chú P06/P07 (datasets.md)",
+          solves: "Đưa bài toán từ chữ số đơn giản lên ảnh tự nhiên quy mô lớn (ImageNet 3.2M ảnh, 5,247 synsets).",
+          limits: "Ở P06, đổi NB→SVM giảm lỗi chung 28%→15% nhưng recall lớp phone tụt 70%→55% (nhầm thành mặt người tăng 4%→34%)."
+        },
+
+        // L2
+        {
+          id: "B1", layer: "L2", source: "nckh", type: "default", x: 410, y: 150,
+          badge: "D3.3–D3.4 · SSL",
+          title: "Discriminative & SSL",
+          sub: "ResNet, ConvNeXt, DINOv2: học đặc trưng thị giác tự giám sát giữ cấu trúc cục bộ tốt.",
+          metric: "DINOv2 k-NN +0.9 | linear −1.2",
+          url: "PLAN.md",
+          urlLabel: "Xem D3.3–D3.4 (PLAN.md)",
+          solves: "Tối ưu độ sâu, công thức huấn luyện và biểu diễn đặc trưng thị giác thuần túy.",
+          limits: "Chỉ số k-NN và linear probe có thể đảo chiều khi thay đổi công thức huấn luyện (DINOv2 Table 1)."
+        },
+        {
+          id: "B2", layer: "L2", source: "arxiv", type: "default", x: 410, y: 390,
+          badge: "arXiv:2212.07143",
+          title: "Contrastive VLM & Scaling",
+          sub: "Cherti et al. (CVPR 2023): OpenCLIP/LAION tới 2 tỷ cặp ảnh–chữ theo quy luật power-law.",
+          metric: "Up to 2B image-text pairs",
+          url: "https://arxiv.org/abs/2212.07143",
+          urlLabel: "Mở arXiv:2212.07143",
+          solves: "Chứng minh hiệu năng zero-shot, linear probe, fine-tune giảm lỗi đều đặn theo kích thước mô hình, dữ liệu và compute.",
+          limits: "Phân bố dữ liệu huấn luyện làm đổi độ dốc scaling; không tự động loại bỏ bias hay đảm bảo chịu nhiễu OOD thật."
+        },
+        {
+          id: "B3", layer: "L2", source: "arxiv", type: "default", x: 410, y: 630,
+          badge: "arXiv:2303.16203",
+          title: "Generative / MLLM Classifiers",
+          sub: "Li et al. (ICCV 2023): Diffusion Classifier + các MLLM lớn (GPT-4o, Gemini) suy luận đa phương thức.",
+          metric: "Zero-shot compositional",
+          url: "https://arxiv.org/abs/2303.16203",
+          urlLabel: "Mở arXiv:2303.16203",
+          solves: "Tái sử dụng mô hình sinh để phân loại zero-shot mà không cần head phân biệt; mạnh hơn về suy luận tổ hợp.",
+          limits: "Chi phí suy luận nặng (đánh giá lặp qua từng lớp ứng viên) và vẫn sinh lỗi mới đặc thù ngôn ngữ/sinh."
+        },
+
+        // L3
+        {
+          id: "C1", layer: "L3", source: "arxiv", type: "solved", x: 770, y: 180,
+          badge: "SOLVED · VLM",
+          title: "Mở rộng từ vựng nhãn",
+          sub: "Phân loại open-vocabulary / zero-shot thay thế đầu ra softmax cố định 1,000 lớp.",
+          metric: "Closed → Open vocab",
+          url: "https://arxiv.org/abs/2212.07143",
+          urlLabel: "Liên kết OpenCLIP",
+          solves: "Nhận dạng khái niệm mới qua mô tả ngôn ngữ mà không cần thu thập lại bộ nhãn đóng.",
+          limits: "Phụ thuộc mạnh vào câu prompt và thiên lệch tần suất trong văn bản web."
+        },
+        {
+          id: "C2", layer: "L3", source: "arxiv", type: "solved", x: 770, y: 400,
+          badge: "SOLVED · SCALING",
+          title: "Giảm lỗi trung bình nhờ Scale",
+          sub: "Tăng tham số + dữ liệu web kéo lỗi benchmark tổng thể (ImageNet, retrieval) xuống rất thấp.",
+          metric: "Power-law trên metric chung",
+          url: "https://arxiv.org/abs/2212.07143",
+          urlLabel: "Mở arXiv:2212.07143",
+          solves: "Cải thiện ổn định độ chính xác trung bình và phủ tốt khái niệm đuôi dài phổ biến trên web.",
+          limits: "Không đồng nghĩa với cải thiện công bằng ở các lớp/nhóm thiểu số."
+        },
+        {
+          id: "C3", layer: "L3", source: "arxiv", type: "default", x: 770, y: 620,
+          badge: "CAVEAT · BENCHMARK",
+          title: "Bão hòa benchmark quen thuộc",
+          sub: "ImageNet-C đạt điểm rất cao khiến dễ ngộ nhận mô hình lớn đã 'hết sai'.",
+          metric: "Web data đã chứa nhiễu cũ",
+          url: "https://arxiv.org/abs/2506.16950",
+          urlLabel: "Xem LAION-C (2506.16950)",
+          solves: "Đo tiến bộ lịch sử khi dữ liệu huấn luyện còn nhỏ và sạch.",
+          limits: "Ảnh web (LAION) vốn đã chứa sẵn ảnh mờ, nén JPEG → ImageNet-C không còn thực sự là OOD."
+        },
+
+        // L4
+        {
+          id: "D1", layer: "L4", source: "arxiv", type: "failure", x: 1135, y: 95,
+          badge: "arXiv:2401.06209 · 2404.12390",
+          title: "Điểm mù thị giác & hình học",
+          sub: "MMVP ('CLIP-blind pairs') & BLINK (14 tác vụ thị giác cơ bản: người 95.7% vs MLLM 45–51%).",
+          metric: "Human ~95.7% vs MLLM ~51%",
+          url: "https://arxiv.org/abs/2404.12390",
+          urlLabel: "Mở BLINK (2404.12390)",
+          solves: "Phơi bày điểm yếu cốt lõi của encoder kiểu CLIP và MLLM ở độ sâu, tương ứng thị giác và chi tiết tinh.",
+          limits: "Nén ngữ nghĩa giống P01 nhưng ở tầng embedding; ghép DINOv2+CLIP (MoF) mới giảm bớt được."
+        },
+        {
+          id: "D2", layer: "L4", source: "arxiv", type: "failure", x: 1135, y: 315,
+          badge: "arXiv:2506.16950 · ICML 2025",
+          title: "Nhiễu thực sự OOD (LAION-C)",
+          sub: "6 loại nhiễu mới ngoài phân bố LAION làm sụt giảm hiệu năng cả các MLLM hàng đầu.",
+          metric: "GPT-4o ~54.1% · Gemini ~50.2%",
+          url: "https://arxiv.org/abs/2506.16950",
+          urlLabel: "Mở LAION-C (2506.16950)",
+          solves: "Tạo thước đo OOD công bằng cho các mô hình quy mô web (kèm đối chiếu tâm lý học người).",
+          limits: "MLLM tổng quát thua các vision backbone chuyên biệt trên nhiễu OOD thuần pixel."
+        },
+        {
+          id: "D3", layer: "L4", source: "arxiv", type: "failure", x: 1135, y: 535,
+          badge: "arXiv:2506.18322 · 2025",
+          title: "Tương quan giả (SpuriVerse)",
+          sub: "124 kiểu shortcut thực tế từ lỗi GPT-4o + mẫu phản thực (1,364 câu hỏi trắc nghiệm).",
+          metric: "Closed-source LVLM max ~37%",
+          url: "https://arxiv.org/abs/2506.18322",
+          urlLabel: "Mở SpuriVerse (2506.18322)",
+          solves: "Đo khả năng tổng quát hóa ngoài các shortcut quen thuộc thay vì các benchmark tổng hợp hẹp.",
+          limits: "Chain-of-Thought không tự sửa được lỗi bám hậu cảnh; chỉ fine-tune với mẫu phản thực đa dạng mới đẩy lên ~78%."
+        },
+        {
+          id: "D4", layer: "L4", source: "arxiv", type: "failure", x: 1135, y: 755,
+          badge: "arXiv:2406.09358 · 2024",
+          title: "Ảo giác ngoài support (Diffusion)",
+          sub: "Mode interpolation: nội suy mượt qua vùng trống mật độ dữ liệu tạo cấu trúc vô lý.",
+          metric: "Trajectory variance lọc >95%",
+          url: "https://arxiv.org/abs/2406.09358",
+          urlLabel: "Mở arXiv:2406.09358",
+          solves: "Chứng minh cơ chế toán học sinh hallucination ở mô hình khuếch tán và cách phát hiện lúc suy luận.",
+          limits: "Hàm loss không liên tục khiến việc ước lượng xác suất tại vùng thưa dữ liệu bị sai lệch."
+        },
+
+        // L5
+        {
+          id: "E1", layer: "L5", source: "arxiv", type: "conclusion", x: 1500, y: 180,
+          badge: "arXiv:2607.28211 · 2026",
+          title: "Scaling ≠ Giảm bias / worst-group",
+          sub: "Sarridis et al. (2026): tương quan Spearman giữa model scale và hiệu năng sụp mạnh.",
+          metric: "rho: 0.68 → 0.48 → 0.05",
+          url: "https://arxiv.org/abs/2607.28211",
+          urlLabel: "Mở arXiv:2607.28211",
+          solves: "Kiểm định thực nghiệm quy mô lớn (~200 VLM) trên ImageNet (0.68), CelebA (0.48), UrbanCars (0.05).",
+          limits: "Tăng tham số đơn thuần thậm chí có thể làm giảm worst-group accuracy nếu không lọc dữ liệu."
+        },
+        {
+          id: "E2", layer: "L5", source: "nckh", type: "conclusion", x: 1500, y: 420,
+          badge: "P06 → P13 → 2607.28211",
+          title: "Trung bình che khuất lớp yếu",
+          sub: "Quy luật lặp lại xuyên suốt 20 năm: tối ưu accuracy tổng thể gây hại lớp/nhóm yếu nhất.",
+          metric: "Bất biến qua CNN → VLM",
+          url: "topics/03_model_selection_and_research_gaps/gaps.md",
+          urlLabel: "Mở gaps.md",
+          solves: "Kết nối trực tiếp phản ví dụ BoK (2004) với SubpopBench (2023) và VLM (2026).",
+          limits: "Đòi hỏi chỉ số đánh giá và luật chọn mô hình riêng cho lớp yếu."
+        },
+        {
+          id: "E3", layer: "L5", source: "arxiv", type: "conclusion", x: 1500, y: 660,
+          badge: "TỔNG HỢP",
+          title: "Curation & Chọn mô hình > Scale",
+          sub: "Chất lượng lọc dữ liệu và chọn đúng backbone theo tác vụ vượt trội hơn 'cứ chọn mô hình lớn nhất'.",
+          metric: "Task-aware selection",
+          url: "https://arxiv.org/abs/2607.28211",
+          urlLabel: "Xem kết quả curation",
+          solves: "Định hướng thiết kế thực nghiệm không phụ thuộc mù quáng vào kích thước mô hình.",
+          limits: "Cần quy trình chọn mô hình tin cậy ngay cả khi nhãn validation ít."
+        },
+
+        // L6
+        {
+          id: "F1", layer: "L6", source: "nckh", type: "default", x: 1865, y: 180,
+          badge: "P13 · Yang 2023",
+          title: "Chọn theo worst-class recall",
+          sub: "Table 5 (tr. 7): −1.8 vs −15.0 so với oracle; 0 lần nhắc tie-breaking trong 40 trang PDF.",
+          metric: "Val lớn · Phá tie ngầm",
+          url: "https://proceedings.mlr.press/v202/yang23s.html",
+          urlLabel: "Mở Yang 2023 (PMLR)",
+          solves: "Bác bỏ claim rộng rằng chọn mô hình theo worst-class chưa từng được nghiên cứu.",
+          limits: "SubpopBench phá hòa ngầm theo argmax/sort và chạy trên validation lớn, không phải pool backbone few-shot."
+        },
+        {
+          id: "F2", layer: "L6", source: "nckh", type: "default", x: 1865, y: 420,
+          badge: "P15 · VIBES 6e350f0",
+          title: "Ít mẫu val gây hòa điểm (Ties)",
+          sub: "12/24 nhóm có nhiều mô hình đồng hạng nhất; CIFAR-10 10-shot có 39 model tie (biên test 4.62 pp).",
+          metric: "Chỉ có CSV aggregate",
+          url: "topics/03_model_selection_and_research_gaps/vibes-ties.csv",
+          urlLabel: "Mở vibes-ties.csv",
+          solves: "Chứng minh thực nghiệm sự phổ biến của hòa điểm khi dữ liệu validation ít.",
+          limits: "Audit P15-C2 xác nhận repo không lưu per-image predictions → không tính được worst-class recall trực tiếp."
+        },
+        {
+          id: "F3", layer: "L6", source: "nckh", type: "gap", x: 1865, y: 660,
+          badge: "ỨNG VIÊN G1 · D4 OPEN",
+          title: "Finite-sample ties & Tie-breaking",
+          sub: "Khi m > 1 ảnh val/lớp, chọn backbone theo worst-class recall khác mean thế nào và khi nào do luật phá hòa quyết định?",
+          metric: "Chờ per-image data & 5 bài S24",
+          url: "topics/03_model_selection_and_research_gaps/gaps.md",
+          urlLabel: "Mở thiết kế phản bác G1",
+          solves: "Đặt giả thuyết bác bỏ được (B−A tách ưu tiên lớp yếu, B−C tách tie-breaking).",
+          limits: "Chưa vượt cổng D4.5: cần đọc full-text 5 bài dẫn OpenAlex 2025–2026 và sinh dự đoán từng ảnh trên frozen split."
+        }
+      ];
+
+      const EDGES = [
+        { from: "A1", to: "A2", label: "" },
+        { from: "A2", to: "A3", label: "" },
+        { from: "A2", to: "B1", label: "" },
+        { from: "A2", to: "B2", label: "" },
+        { from: "A3", to: "B2", label: "" },
+        { from: "B1", to: "B3", label: "MoF" },
+        { from: "B2", to: "B3", label: "encoder" },
+        { from: "B2", to: "C1", label: "" },
+        { from: "B2", to: "C2", label: "" },
+        { from: "B3", to: "C1", label: "" },
+        { from: "C2", to: "C3", label: "" },
+
+        { from: "B2", to: "D1", label: "nén ngữ nghĩa", kind: "dashed" },
+        { from: "B3", to: "D2", label: "nhiễu mới", kind: "dashed" },
+        { from: "B3", to: "D3", label: "ưu tiên chữ", kind: "dashed" },
+        { from: "B3", to: "D4", label: "loss gián đoạn", kind: "dashed" },
+
+        { from: "D1", to: "E3", label: "" },
+        { from: "D2", to: "E1", label: "" },
+        { from: "D3", to: "E1", label: "" },
+        { from: "D4", to: "E3", label: "" },
+        { from: "A3", to: "E2", label: "tái diễn", kind: "dashed" },
+        { from: "C3", to: "E1", label: "ngụy tạo", kind: "dashed" },
+
+        { from: "E1", to: "F1", label: "", kind: "accent" },
+        { from: "E2", to: "F1", label: "", kind: "accent" },
+        { from: "E3", to: "F2", label: "", kind: "accent" },
+        { from: "F1", to: "F3", label: "", kind: "accent" },
+        { from: "F2", to: "F3", label: "", kind: "accent" },
+      ];
+
+      // ---------------- State ----------------
+      const defaultState = () => ({
+        positions: Object.fromEntries(DEFAULT_NODES.map(n => [n.id, { x: n.x, y: n.y }])),
+        notes: [
+          {
+            id: "note-seed-1",
+            nodeId: "F3",
+            text: "Cần đọc full-text arXiv:2610.34685 và 2410.02735 từ S24 trước khi chốt R4.",
+            createdAt: "25/12/2026"
+          }
+        ],
+        pins: [
+          {
+            id: "q-seed-1",
+            nodeId: "D2",
+            x: 1150,
+            y: 268,
+            text: "GPT-4o ~54.1% có ổn định nếu đổi prompt không?",
+            status: "open",
+            note: "Kiểm lại bảng gốc trong PDF arXiv:2506.16950."
+          }
+        ],
+        view: { x: 24, y: 24, scale: 0.72 }
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          const base = defaultState();
+          return {
+            positions: { ...base.positions, ...(parsed.positions || {}) },
+            notes: Array.isArray(parsed.notes) ? parsed.notes : base.notes,
+            pins: Array.isArray(parsed.pins) ? parsed.pins : base.pins,
+            view: parsed.view || base.view
+          };
+        } catch {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      let selected = null; // { kind: 'node'|'pin', id }
+      let activeFilter = "all";
+      let searchQuery = "";
+      let hoveredNodeId = null;
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      // ---------------- DOM refs ----------------
+      const viewport = document.getElementById("viewport");
+      const world = document.getElementById("world");
+      const edgesSvg = document.getElementById("edgesSvg");
+      const drawer = document.getElementById("drawer");
+      const drawerEyebrow = document.getElementById("drawerEyebrow");
+      const drawerBody = document.getElementById("drawerBody");
+      const zoomReadout = document.getElementById("zoomReadout");
+      const dragPinBtn = document.getElementById("dragPinBtn");
+      const dragGhost = document.getElementById("dragGhost");
+      const toastEl = document.getElementById("toast");
+
+      let toastTimer = null;
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+      }
+
+      function applyView() {
+        const { x, y, scale } = state.view;
+        world.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+        zoomReadout.textContent = `${Math.round(scale * 100)}%`;
+      }
+
+      function screenToWorld(clientX, clientY) {
+        const rect = viewport.getBoundingClientRect();
+        return {
+          x: (clientX - rect.left - state.view.x) / state.view.scale,
+          y: (clientY - rect.top - state.view.y) / state.view.scale
+        };
+      }
+
+      function nodeById(id) {
+        return DEFAULT_NODES.find(n => n.id === id);
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, c => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[c]));
+      }
+
+      // ---------------- Build Layer Bands ----------------
+      function renderLayers() {
+        world.querySelectorAll(".layer-band").forEach(el => el.remove());
+        LAYERS.forEach(l => {
+          const band = document.createElement("div");
+          band.className = "layer-band" + (l.accent ? " accent" : "");
+          band.style.left = `${l.x}px`;
+          band.style.width = `${l.w}px`;
+          const lbl = document.createElement("div");
+          lbl.className = "layer-label";
+          lbl.textContent = l.title;
+          band.appendChild(lbl);
+          world.appendChild(band);
+        });
+      }
+
+      // ---------------- Render Nodes ----------------
+      const nodeEls = new Map();
+
+      function matchesFilter(node) {
+        if (activeFilter === "nckh" && node.source !== "nckh") return false;
+        if (activeFilter === "arxiv" && node.source !== "arxiv") return false;
+        if (activeFilter === "failure" && node.type !== "failure" && node.type !== "gap") return false;
+        if (!searchQuery) return true;
+        const q = searchQuery.toLowerCase();
+        const noteText = state.notes.filter(nt => nt.nodeId === node.id).map(nt => nt.text).join(" ");
+        const pinText = state.pins.filter(p => p.nodeId === node.id).map(p => p.text).join(" ");
+        const blob = `${node.id} ${node.badge} ${node.title} ${node.sub} ${node.solves} ${node.limits} ${noteText} ${pinText}`.toLowerCase();
+        return blob.includes(q);
+      }
+
+      function renderNodes() {
+        nodeEls.forEach(el => el.remove());
+        nodeEls.clear();
+
+        DEFAULT_NODES.forEach(node => {
+          const pos = state.positions[node.id] || { x: node.x, y: node.y };
+          const el = document.createElement("div");
+          el.className = `node type-${node.type}`;
+          el.dataset.nodeId = node.id;
+          el.style.left = `${pos.x}px`;
+          el.style.top = `${pos.y}px`;
+
+          const noteCount = state.notes.filter(n => n.nodeId === node.id).length;
+          const pinCount = state.pins.filter(p => p.nodeId === node.id).length;
+
+          el.innerHTML = `
+            <div class="node-head">
+              <span class="node-id">${escapeHtml(node.id)} · ${escapeHtml(node.badge)}</span>
+              <span class="node-badges">
+                ${noteCount ? `<span class="badge-mini badge-note" title="Ghi chú">${noteCount} note</span>` : ""}
+                ${pinCount ? `<span class="badge-mini badge-q" title="Dấu hỏi">?${pinCount}</span>` : ""}
+              </span>
+            </div>
+            <h3 class="node-title">${escapeHtml(node.title)}</h3>
+            <p class="node-sub">${escapeHtml(node.sub)}</p>
+            <span class="node-metric">${escapeHtml(node.metric)}</span>
+          `;
+
+          el.addEventListener("mouseenter", () => {
+            hoveredNodeId = node.id;
+            updateHighlights();
+          });
+          el.addEventListener("mouseleave", () => {
+            hoveredNodeId = null;
+            updateHighlights();
+          });
+
+          // Drag node or select on click
+          el.addEventListener("pointerdown", e => {
+            if (e.button !== 0) return;
+            e.stopPropagation();
+            el.setPointerCapture(e.pointerId);
+            const startX = e.clientX;
+            const startY = e.clientY;
+            const origX = state.positions[node.id].x;
+            const origY = state.positions[node.id].y;
+            let moved = false;
+
+            const onMove = ev => {
+              const dx = (ev.clientX - startX) / state.view.scale;
+              const dy = (ev.clientY - startY) / state.view.scale;
+              if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+              state.positions[node.id] = { x: Math.round(origX + dx), y: Math.round(origY + dy) };
+              el.style.left = `${state.positions[node.id].x}px`;
+              el.style.top = `${state.positions[node.id].y}px`;
+              renderEdges();
+            };
+
+            const onUp = () => {
+              el.removeEventListener("pointermove", onMove);
+              el.removeEventListener("pointerup", onUp);
+              if (moved) {
+                saveState();
+              } else {
+                selected = { kind: "node", id: node.id };
+                drawer.classList.remove("collapsed");
+                updateSelectionClasses();
+                renderDrawer();
+              }
+            };
+            el.addEventListener("pointermove", onMove);
+            el.addEventListener("pointerup", onUp);
+          });
+
+          world.appendChild(el);
+          nodeEls.set(node.id, el);
+        });
+
+        updateSelectionClasses();
+        updateHighlights();
+      }
+
+      // ---------------- Render Edges ----------------
+      function renderEdges() {
+        const defs = `
+          <defs>
+            <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#8f8784" />
+            </marker>
+            <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b90e12" />
+            </marker>
+            <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1b1a1a" />
+            </marker>
+          </defs>
+        `;
+
+        const parts = [defs];
+        const focusId = hoveredNodeId || (selected && selected.kind === "node" ? selected.id : null);
+
+        EDGES.forEach(edge => {
+          const fromEl = nodeEls.get(edge.from);
+          const toEl = nodeEls.get(edge.to);
+          if (!fromEl || !toEl) return;
+
+          const p1 = state.positions[edge.from];
+          const p2 = state.positions[edge.to];
+          const w1 = fromEl.offsetWidth || 270;
+          const h1 = fromEl.offsetHeight || 130;
+          const w2 = toEl.offsetWidth || 270;
+          const h2 = toEl.offsetHeight || 130;
+
+          const sameCol = Math.abs(p1.x - p2.x) < 120;
+          let x1, y1, x2, y2, cx1, cy1, cx2, cy2;
+
+          if (sameCol) {
+            const goingDown = p2.y >= p1.y;
+            x1 = p1.x + w1 / 2;
+            y1 = goingDown ? p1.y + h1 : p1.y;
+            x2 = p2.x + w2 / 2;
+            y2 = goingDown ? p2.y : p2.y + h2;
+            const dy = Math.max(40, Math.abs(y2 - y1) * 0.45);
+            cx1 = x1; cy1 = goingDown ? y1 + dy : y1 - dy;
+            cx2 = x2; cy2 = goingDown ? y2 - dy : y2 + dy;
+          } else {
+            const goingRight = p2.x >= p1.x;
+            x1 = goingRight ? p1.x + w1 : p1.x;
+            y1 = p1.y + h1 / 2;
+            x2 = goingRight ? p2.x : p2.x + w2;
+            y2 = p2.y + h2 / 2;
+            const dx = Math.max(55, Math.abs(x2 - x1) * 0.48);
+            cx1 = goingRight ? x1 + dx : x1 - dx; cy1 = y1;
+            cx2 = goingRight ? x2 - dx : x2 + dx; cy2 = y2;
+          }
+
+          const isConnected = focusId && (edge.from === focusId || edge.to === focusId);
+          const isDim = focusId && !isConnected;
+          const cls = [
+            "edge-path",
+            edge.kind === "dashed" ? "dashed" : "",
+            edge.kind === "accent" ? "accent" : "",
+            isConnected ? "highlighted" : "",
+            isDim ? "dimmed" : ""
+          ].filter(Boolean).join(" ");
+
+          const marker = (edge.kind === "dashed" || edge.kind === "accent")
+            ? "url(#arrow-red)"
+            : (isConnected ? "url(#arrow-ink)" : "url(#arrow-muted)");
+
+          const d = `M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`;
+          let labelSvg = "";
+          if (edge.label) {
+            const mx = (x1 + cx1 + cx2 + x2) / 4;
+            const my = (y1 + cy1 + cy2 + y2) / 4;
+            const lw = edge.label.length * 6.5 + 12;
+            labelSvg = `
+              <rect class="edge-label-bg" x="${mx - lw / 2}" y="${my - 9}" width="${lw}" height="18" rx="6" />
+              <text class="edge-label-text" x="${mx}" y="${my + 3.5}" text-anchor="middle">${escapeHtml(edge.label)}</text>
+            `;
+          }
+          parts.push(`<g class="edge-group ${isDim ? "dimmed" : ""}"><path class="${cls}" d="${d}" marker-end="${marker}" />${labelSvg}</g>`);
+        });
+
+        edgesSvg.innerHTML = parts.join("");
+      }
+
+      // ---------------- Render Question Pins (?) ----------------
+      function renderPins() {
+        world.querySelectorAll(".qpin").forEach(el => el.remove());
+
+        state.pins.forEach((pin, idx) => {
+          const el = document.createElement("div");
+          const isSel = selected && selected.kind === "pin" && selected.id === pin.id;
+          el.className = `qpin status-${pin.status || "open"}${isSel ? " selected" : ""}`;
+          el.style.left = `${pin.x}px`;
+          el.style.top = `${pin.y}px`;
+          el.title = pin.text;
+
+          el.innerHTML = `
+            <span class="qpin-circle">?</span>
+            <span class="qpin-text">Q${idx + 1}: ${escapeHtml(pin.text || "Câu hỏi mới")}</span>
+          `;
+
+          el.addEventListener("pointerdown", e => {
+            if (e.button !== 0) return;
+            e.stopPropagation();
+            el.setPointerCapture(e.pointerId);
+            const startX = e.clientX;
+            const startY = e.clientY;
+            const origX = pin.x;
+            const origY = pin.y;
+            let moved = false;
+
+            const onMove = ev => {
+              const dx = (ev.clientX - startX) / state.view.scale;
+              const dy = (ev.clientY - startY) / state.view.scale;
+              if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+              pin.x = Math.round(origX + dx);
+              pin.y = Math.round(origY + dy);
+              el.style.left = `${pin.x}px`;
+              el.style.top = `${pin.y}px`;
+              highlightDropTarget(ev.clientX, ev.clientY);
+            };
+
+            const onUp = ev => {
+              el.removeEventListener("pointermove", onMove);
+              el.removeEventListener("pointerup", onUp);
+              const targetNode = findNodeAtScreenPoint(ev.clientX, ev.clientY);
+              clearDropTargets();
+              if (moved) {
+                pin.nodeId = targetNode || null;
+                saveState();
+                renderNodes();
+                renderPins();
+                toast(targetNode ? `Đã gắn dấu hỏi vào node ${targetNode}` : "Đã di chuyển dấu hỏi tự do");
+              } else {
+                selected = { kind: "pin", id: pin.id };
+                drawer.classList.remove("collapsed");
+                updateSelectionClasses();
+                renderDrawer();
+              }
+            };
+            el.addEventListener("pointermove", onMove);
+            el.addEventListener("pointerup", onUp);
+          });
+
+          world.appendChild(el);
+        });
+      }
+
+      function findNodeAtScreenPoint(clientX, clientY) {
+        for (const [id, el] of nodeEls.entries()) {
+          const r = el.getBoundingClientRect();
+          if (clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) {
+            return id;
+          }
+        }
+        return null;
+      }
+
+      function clearDropTargets() {
+        nodeEls.forEach(el => el.classList.remove("drop-target"));
+      }
+
+      function highlightDropTarget(clientX, clientY) {
+        clearDropTargets();
+        const hit = findNodeAtScreenPoint(clientX, clientY);
+        if (hit && nodeEls.has(hit)) nodeEls.get(hit).classList.add("drop-target");
+      }
+
+      function updateSelectionClasses() {
+        nodeEls.forEach((el, id) => {
+          el.classList.toggle("selected", !!(selected && selected.kind === "node" && selected.id === id));
+        });
+        world.querySelectorAll(".qpin").forEach((el, i) => {
+          const pin = state.pins[i];
+          if (pin) el.classList.toggle("selected", !!(selected && selected.kind === "pin" && selected.id === pin.id));
+        });
+      }
+
+      function updateHighlights() {
+        const focusId = hoveredNodeId || (selected && selected.kind === "node" ? selected.id : null);
+        const connected = new Set();
+        if (focusId) {
+          connected.add(focusId);
+          EDGES.forEach(e => {
+            if (e.from === focusId) connected.add(e.to);
+            if (e.to === focusId) connected.add(e.from);
+          });
+        }
+
+        nodeEls.forEach((el, id) => {
+          const n = nodeById(id);
+          const filterMatch = matchesFilter(n);
+          const dimByFocus = focusId && !connected.has(id);
+          el.classList.toggle("dimmed", !filterMatch || dimByFocus);
+        });
+        renderEdges();
+      }
+
+      // ---------------- Focus / Pan to Node ----------------
+      function focusNode(id) {
+        const pos = state.positions[id];
+        const el = nodeEls.get(id);
+        if (!pos || !el) return;
+        const vr = viewport.getBoundingClientRect();
+        const s = Math.max(state.view.scale, 0.8);
+        state.view.scale = s;
+        state.view.x = Math.round(vr.width / 2 - (pos.x + el.offsetWidth / 2) * s);
+        state.view.y = Math.round(vr.height / 2 - (pos.y + el.offsetHeight / 2) * s);
+        applyView();
+        selected = { kind: "node", id };
+        drawer.classList.remove("collapsed");
+        updateSelectionClasses();
+        updateHighlights();
+        renderDrawer();
+        saveState();
+      }
+
+      function focusPin(id) {
+        const pin = state.pins.find(p => p.id === id);
+        if (!pin) return;
+        const vr = viewport.getBoundingClientRect();
+        const s = Math.max(state.view.scale, 0.85);
+        state.view.scale = s;
+        state.view.x = Math.round(vr.width / 2 - (pin.x + 60) * s);
+        state.view.y = Math.round(vr.height / 2 - (pin.y + 18) * s);
+        applyView();
+        selected = { kind: "pin", id };
+        drawer.classList.remove("collapsed");
+        updateSelectionClasses();
+        renderDrawer();
+        saveState();
+      }
+
+      // ---------------- Right Drawer Rendering ----------------
+      function renderDrawer() {
+        if (!selected) {
+          drawerEyebrow.textContent = "Tổng quan ghi chú & dấu hỏi";
+          const allNotes = state.notes;
+          const allPins = state.pins;
+          drawerBody.innerHTML = `
+            <h2 class="d-title" style="margin-top:0;">Sổ tay nghiên cứu</h2>
+            <p class="d-copy" style="color:var(--ink-2);margin-bottom:14px;">
+              Bấm vào bất kỳ node nào để xem chi tiết bài báo, so sánh với <code>nckh</code> và thêm ghi chú. Hoặc kéo nút <strong>? Kéo dấu hỏi</strong> trên thanh công cụ thả trực tiếp lên bản đồ.
+            </p>
+
+            <div class="d-section" style="margin-top:0;">
+              <div class="d-section-title">
+                <span>Dấu hỏi đang mở (${allPins.length})</span>
+                <button id="quickAddPinBtn" class="btn-ghost" style="height:26px;padding:0 8px;font-size:11px;">+ Tạo ?</button>
+              </div>
+              ${allPins.length ? allPins.map((p, i) => `
+                <div class="q-card" style="cursor:pointer;" data-jump-pin="${escapeHtml(p.id)}">
+                  <div class="q-card-head">
+                    <span>Q${i + 1} · ${p.nodeId ? "Node " + escapeHtml(p.nodeId) : "Tự do"}</span>
+                    <span class="tag ${p.status === "verified" ? "green" : p.status === "refuted" ? "" : "red"}" style="padding:2px 6px;font-size:9.5px;">${escapeHtml(p.status || "open")}</span>
+                  </div>
+                  <p class="note-card-text">${escapeHtml(p.text)}</p>
+                </div>
+              `).join("") : `<p class="d-copy" style="color:var(--ink-2);">Chưa có dấu hỏi nào.</p>`}
+            </div>
+
+            <div class="d-section">
+              <div class="d-section-title"><span>Ghi chú cá nhân (${allNotes.length})</span></div>
+              ${allNotes.length ? allNotes.map(nt => `
+                <div class="note-card" style="cursor:pointer;" data-jump-node="${escapeHtml(nt.nodeId)}">
+                  <div class="note-card-head">
+                    <span>Node ${escapeHtml(nt.nodeId)} · ${escapeHtml(nt.createdAt || "")}</span>
+                  </div>
+                  <p class="note-card-text">${escapeHtml(nt.text)}</p>
+                </div>
+              `).join("") : `<p class="d-copy" style="color:var(--ink-2);">Chưa có ghi chú nào. Chọn một node để thêm.</p>`}
+            </div>
+          `;
+
+          const quickBtn = drawerBody.querySelector("#quickAddPinBtn");
+          if (quickBtn) quickBtn.addEventListener("click", () => spawnPinAtCenter(null));
+          drawerBody.querySelectorAll("[data-jump-pin]").forEach(el => {
+            el.addEventListener("click", () => focusPin(el.dataset.jumpPin));
+          });
+          drawerBody.querySelectorAll("[data-jump-node]").forEach(el => {
+            el.addEventListener("click", () => focusNode(el.dataset.jumpNode));
+          });
+          return;
+        }
+
+        if (selected.kind === "node") {
+          const n = nodeById(selected.id);
+          if (!n) return;
+          drawerEyebrow.textContent = `${n.layer} · Node ${n.id}`;
+
+          const incoming = EDGES.filter(e => e.to === n.id);
+          const outgoing = EDGES.filter(e => e.from === n.id);
+          const nodeNotes = state.notes.filter(nt => nt.nodeId === n.id);
+          const nodePins = state.pins.filter(p => p.nodeId === n.id);
+          const isExternal = /^https?:\/\//.test(n.url);
+
+          drawerBody.innerHTML = `
+            <h2 class="d-title">${escapeHtml(n.title)}</h2>
+            <div class="d-meta">
+              <span class="tag ${n.source === "arxiv" ? "red" : ""}">${escapeHtml(n.badge)}</span>
+              <span class="tag">${n.source === "arxiv" ? "arXiv 2022–2026" : "Repo nckh"}</span>
+              <span class="tag">${escapeHtml(n.metric)}</span>
+            </div>
+
+            <a class="d-link" href="${escapeHtml(n.url)}" ${isExternal ? 'target="_blank" rel="noopener"' : ""}>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              <span>${escapeHtml(n.urlLabel)}</span>
+            </a>
+
+            <div class="d-section" style="margin-top:4px;">
+              <div class="d-section-title"><span>Giải quyết được gì</span></div>
+              <p class="d-copy">${escapeHtml(n.solves)}</p>
+            </div>
+
+            <div class="d-section">
+              <div class="d-section-title"><span>Chế độ lỗi / Giới hạn</span></div>
+              <p class="d-copy">${escapeHtml(n.limits)}</p>
+            </div>
+
+            <div class="d-section">
+              <div class="d-section-title">
+                <span>Dấu hỏi gắn tại node (${nodePins.length})</span>
+                <button id="addPinOnNodeBtn" class="btn-ghost" style="height:26px;padding:0 8px;font-size:11px;">+ Thêm ?</button>
+              </div>
+              ${nodePins.map(p => `
+                <div class="q-card" style="cursor:pointer;" data-open-pin="${escapeHtml(p.id)}">
+                  <div class="q-card-head">
+                    <span>Trạng thái: ${escapeHtml(p.status || "open")}</span>
+                    <span style="color:var(--red);">Mở sửa</span>
+                  </div>
+                  <p class="note-card-text">${escapeHtml(p.text)}</p>
+                </div>
+              `).join("") || `<p class="d-copy" style="color:var(--ink-2);font-size:12px;">Chưa có dấu hỏi gắn vào node này.</p>`}
+            </div>
+
+            <div class="d-section">
+              <div class="d-section-title"><span>Ghi chú cá nhân (${nodeNotes.length})</span></div>
+              <textarea id="newNoteInput" class="textarea" placeholder="Viết ghi chú, phản biện hoặc số liệu cần kiểm lại ở PDF gốc..."></textarea>
+              <div class="btn-row">
+                <button id="saveNoteBtn" class="btn-primary">Lưu ghi chú</button>
+              </div>
+              <div style="margin-top:12px;">
+                ${nodeNotes.map(nt => `
+                  <div class="note-card">
+                    <div class="note-card-head">
+                      <span>${escapeHtml(nt.createdAt || "")}</span>
+                      <button class="mini-del" data-del-note="${escapeHtml(nt.id)}">Xóa</button>
+                    </div>
+                    <p class="note-card-text">${escapeHtml(nt.text)}</p>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="d-section">
+              <div class="d-section-title"><span>Liên kết trực tiếp (${incoming.length + outgoing.length})</span></div>
+              <div class="conn-list">
+                ${incoming.map(e => {
+                  const src = nodeById(e.from);
+                  return `<button class="conn-item" data-jump-node="${escapeHtml(e.from)}">
+                    <span class="conn-dir">← TỪ</span>
+                    <span class="conn-name">${escapeHtml(e.from)}: ${escapeHtml(src ? src.title : "")}${e.label ? ` (${escapeHtml(e.label)})` : ""}</span>
+                  </button>`;
+                }).join("")}
+                ${outgoing.map(e => {
+                  const dst = nodeById(e.to);
+                  return `<button class="conn-item" data-jump-node="${escapeHtml(e.to)}">
+                    <span class="conn-dir">→ ĐẾN</span>
+                    <span class="conn-name">${escapeHtml(e.to)}: ${escapeHtml(dst ? dst.title : "")}${e.label ? ` (${escapeHtml(e.label)})` : ""}</span>
+                  </button>`;
+                }).join("")}
+              </div>
+            </div>
+          `;
+
+          drawerBody.querySelector("#saveNoteBtn").addEventListener("click", () => {
+            const val = drawerBody.querySelector("#newNoteInput").value.trim();
+            if (!val) return;
+            state.notes.unshift({
+              id: "note-" + Date.now(),
+              nodeId: n.id,
+              text: val,
+              createdAt: new Date().toLocaleDateString("vi-VN")
+            });
+            saveState();
+            renderNodes();
+            renderDrawer();
+            toast("Đã lưu ghi chú");
+          });
+
+          drawerBody.querySelector("#addPinOnNodeBtn").addEventListener("click", () => {
+            const pos = state.positions[n.id];
+            spawnPinAtWorld(pos.x + 12, pos.y - 26, n.id);
+          });
+
+          drawerBody.querySelectorAll("[data-del-note]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              state.notes = state.notes.filter(nt => nt.id !== btn.dataset.delNote);
+              saveState();
+              renderNodes();
+              renderDrawer();
+              toast("Đã xóa ghi chú");
+            });
+          });
+          drawerBody.querySelectorAll("[data-open-pin]").forEach(el => {
+            el.addEventListener("click", () => focusPin(el.dataset.openPin));
+          });
+          drawerBody.querySelectorAll("[data-jump-node]").forEach(el => {
+            el.addEventListener("click", () => focusNode(el.dataset.jumpNode));
+          });
+          return;
+        }
+
+        if (selected.kind === "pin") {
+          const pin = state.pins.find(p => p.id === selected.id);
+          if (!pin) return;
+          drawerEyebrow.textContent = `Dấu hỏi ? · ${pin.nodeId ? "Node " + pin.nodeId : "Tự do"}`;
+
+          drawerBody.innerHTML = `
+            <h2 class="d-title" style="margin-top:0;">Chỉnh sửa dấu hỏi</h2>
+            <div style="margin-bottom:12px;">
+              <label class="field-label" for="pinText">Nội dung câu hỏi</label>
+              <textarea id="pinText" class="textarea" placeholder="Nhập câu hỏi phản biện hoặc điểm cần kiểm chứng...">${escapeHtml(pin.text)}</textarea>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label class="field-label" for="pinStatus">Trạng thái kiểm chứng</label>
+              <select id="pinStatus" class="select">
+                <option value="open" ${pin.status === "open" ? "selected" : ""}>Open — Chưa kiểm</option>
+                <option value="verified" ${pin.status === "verified" ? "selected" : ""}>Verified — Đã xác nhận</option>
+                <option value="refuted" ${pin.status === "refuted" ? "selected" : ""}>Refuted — Đã bác bỏ</option>
+              </select>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label class="field-label" for="pinNode">Gắn với node</label>
+              <select id="pinNode" class="select">
+                <option value="">(Đặt tự do trên canvas)</option>
+                ${DEFAULT_NODES.map(n => `<option value="${n.id}" ${pin.nodeId === n.id ? "selected" : ""}>${n.id} — ${escapeHtml(n.title)}</option>`).join("")}
+              </select>
+            </div>
+            <div style="margin-bottom:14px;">
+              <label class="field-label" for="pinNote">Ghi chú / Bằng chứng kèm theo</label>
+              <textarea id="pinNote" class="textarea" placeholder="Link arXiv, trang/bảng PDF, hoặc kết luận ngắn...">${escapeHtml(pin.note || "")}</textarea>
+            </div>
+            <div class="btn-row">
+              <button id="savePinBtn" class="btn-primary">Cập nhật</button>
+              <button id="deletePinBtn" class="btn-danger">Xóa dấu hỏi</button>
+            </div>
+          `;
+
+          drawerBody.querySelector("#savePinBtn").addEventListener("click", () => {
+            pin.text = drawerBody.querySelector("#pinText").value.trim() || "Câu hỏi mới";
+            pin.status = drawerBody.querySelector("#pinStatus").value;
+            pin.nodeId = drawerBody.querySelector("#pinNode").value || null;
+            pin.note = drawerBody.querySelector("#pinNote").value.trim();
+            saveState();
+            renderNodes();
+            renderPins();
+            toast("Đã cập nhật dấu hỏi");
+          });
+
+          drawerBody.querySelector("#deletePinBtn").addEventListener("click", () => {
+            state.pins = state.pins.filter(p => p.id !== pin.id);
+            selected = null;
+            saveState();
+            renderNodes();
+            renderPins();
+            renderDrawer();
+            toast("Đã xóa dấu hỏi");
+          });
+        }
+      }
+
+      // ---------------- Pin creation helpers ----------------
+      function spawnPinAtWorld(x, y, nodeId) {
+        const pin = {
+          id: "q-" + Date.now(),
+          nodeId: nodeId || null,
+          x: Math.round(x),
+          y: Math.round(y),
+          text: "Câu hỏi mới cần kiểm?",
+          status: "open",
+          note: ""
+        };
+        state.pins.push(pin);
+        selected = { kind: "pin", id: pin.id };
+        drawer.classList.remove("collapsed");
+        saveState();
+        renderNodes();
+        renderPins();
+        renderDrawer();
+        toast(nodeId ? `Đã tạo dấu hỏi gắn vào ${nodeId}` : "Đã tạo dấu hỏi trên canvas");
+      }
+
+      function spawnPinAtCenter(nodeId) {
+        const vr = viewport.getBoundingClientRect();
+        const pt = screenToWorld(vr.left + vr.width / 2, vr.top + vr.height / 2);
+        spawnPinAtWorld(pt.x - 60, pt.y - 16, nodeId);
+      }
+
+      // Drag-and-drop from toolbar "? Kéo dấu hỏi" button
+      dragPinBtn.addEventListener("pointerdown", e => {
+        if (e.button !== 0) return;
+        dragPinBtn.setPointerCapture(e.pointerId);
+        const startX = e.clientX;
+        const startY = e.clientY;
+        let dragged = false;
+
+        const onMove = ev => {
+          if (Math.abs(ev.clientX - startX) > 4 || Math.abs(ev.clientY - startY) > 4) dragged = true;
+          if (!dragged) return;
+          dragGhost.style.display = "inline-flex";
+          dragGhost.style.left = `${ev.clientX}px`;
+          dragGhost.style.top = `${ev.clientY}px`;
+          highlightDropTarget(ev.clientX, ev.clientY);
+        };
+
+        const onUp = ev => {
+          dragPinBtn.removeEventListener("pointermove", onMove);
+          dragPinBtn.removeEventListener("pointerup", onUp);
+          dragGhost.style.display = "none";
+          clearDropTargets();
+
+          if (!dragged) {
+            spawnPinAtCenter(selected && selected.kind === "node" ? selected.id : null);
+            return;
+          }
+          const vr = viewport.getBoundingClientRect();
+          if (ev.clientX >= vr.left && ev.clientX <= vr.right && ev.clientY >= vr.top && ev.clientY <= vr.bottom) {
+            const pt = screenToWorld(ev.clientX, ev.clientY);
+            const hitNode = findNodeAtScreenPoint(ev.clientX, ev.clientY);
+            spawnPinAtWorld(pt.x - 50, pt.y - 16, hitNode);
+          }
+        };
+
+        dragPinBtn.addEventListener("pointermove", onMove);
+        dragPinBtn.addEventListener("pointerup", onUp);
+      });
+
+      // ---------------- Pan & Zoom ----------------
+      viewport.addEventListener("pointerdown", e => {
+        if (e.button !== 0) return;
+        if (e.target.closest(".node") || e.target.closest(".qpin") || e.target.closest(".canvas-hint")) return;
+        viewport.classList.add("panning");
+        viewport.setPointerCapture(e.pointerId);
+        const startX = e.clientX;
+        const startY = e.clientY;
+        const origX = state.view.x;
+        const origY = state.view.y;
+        let moved = false;
+
+        const onMove = ev => {
+          const dx = ev.clientX - startX;
+          const dy = ev.clientY - startY;
+          if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+          state.view.x = origX + dx;
+          state.view.y = origY + dy;
+          applyView();
+        };
+
+        const onUp = () => {
+          viewport.classList.remove("panning");
+          viewport.removeEventListener("pointermove", onMove);
+          viewport.removeEventListener("pointerup", onUp);
+          if (moved) {
+            saveState();
+          } else {
+            selected = null;
+            updateSelectionClasses();
+            updateHighlights();
+            renderDrawer();
+          }
+        };
+        viewport.addEventListener("pointermove", onMove);
+        viewport.addEventListener("pointerup", onUp);
+      });
+
+      viewport.addEventListener("wheel", e => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.1 : 0.91;
+        const newScale = Math.min(1.6, Math.max(0.35, state.view.scale * factor));
+        const vr = viewport.getBoundingClientRect();
+        const mx = e.clientX - vr.left;
+        const my = e.clientY - vr.top;
+        const wx = (mx - state.view.x) / state.view.scale;
+        const wy = (my - state.view.y) / state.view.scale;
+        state.view.scale = newScale;
+        state.view.x = mx - wx * newScale;
+        state.view.y = my - wy * newScale;
+        applyView();
+        saveState();
+      }, { passive: false });
+
+      function fitView() {
+        const vr = viewport.getBoundingClientRect();
+        const pad = 28;
+        const sx = (vr.width - pad * 2) / 2200;
+        const sy = (vr.height - pad * 2) / 1020;
+        const s = Math.max(0.38, Math.min(1.0, Math.min(sx, sy)));
+        state.view.scale = s;
+        state.view.x = Math.round((vr.width - 2200 * s) / 2);
+        state.view.y = Math.round((vr.height - 1020 * s) / 2);
+        applyView();
+        saveState();
+      }
+
+      // ---------------- Toolbar Controls ----------------
+      document.getElementById("zoomInBtn").addEventListener("click", () => {
+        state.view.scale = Math.min(1.6, state.view.scale * 1.15);
+        applyView(); saveState();
+      });
+      document.getElementById("zoomOutBtn").addEventListener("click", () => {
+        state.view.scale = Math.max(0.35, state.view.scale / 1.15);
+        applyView(); saveState();
+      });
+      document.getElementById("fitBtn").addEventListener("click", fitView);
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        state.positions = Object.fromEntries(DEFAULT_NODES.map(n => [n.id, { x: n.x, y: n.y }]));
+        saveState();
+        renderNodes();
+        fitView();
+        toast("Đã đặt lại bố cục mặc định");
+      });
+      document.getElementById("toggleDrawerBtn").addEventListener("click", () => {
+        drawer.classList.toggle("collapsed");
+      });
+      document.getElementById("drawerClearBtn").addEventListener("click", () => {
+        selected = null;
+        updateSelectionClasses();
+        updateHighlights();
+        renderDrawer();
+      });
+
+      document.getElementById("searchInput").addEventListener("input", e => {
+        searchQuery = e.target.value.trim();
+        updateHighlights();
+      });
+
+      document.getElementById("filterPills").addEventListener("click", e => {
+        const btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll("#filterPills .pill").forEach(p => p.classList.toggle("active", p === btn));
+        updateHighlights();
+      });
+
+      // Export / Import JSON
+      document.getElementById("exportBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "vlm_failure_modes_notes.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        toast("Đã xuất file JSON ghi chú & dấu hỏi");
+      });
+
+      const importFile = document.getElementById("importFile");
+      document.getElementById("importBtn").addEventListener("click", () => importFile.click());
+      importFile.addEventListener("change", async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          if (parsed.positions) state.positions = { ...state.positions, ...parsed.positions };
+          if (Array.isArray(parsed.notes)) state.notes = parsed.notes;
+          if (Array.isArray(parsed.pins)) state.pins = parsed.pins;
+          if (parsed.view) state.view = parsed.view;
+          saveState();
+          renderNodes();
+          renderPins();
+          applyView();
+          renderDrawer();
+          toast("Đã nhập dữ liệu JSON");
+        } catch {
+          toast("File JSON không hợp lệ");
+        }
+        importFile.value = "";
+      });
+
+      // Keyboard shortcut: Esc deselects
+      window.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          selected = null;
+          updateSelectionClasses();
+          updateHighlights();
+          renderDrawer();
+        }
+      });
+
+      // ---------------- Init ----------------
+      renderLayers();
+      renderNodes();
+      renderPins();
+      renderDrawer();
+      if (!localStorage.getItem(STORAGE_KEY)) {
+        fitView();
+      } else {
+        applyView();
+      }
+    })();
+  </script>
+</body>
+</html>
